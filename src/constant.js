@@ -9,6 +9,11 @@ export const WEBSOCKET_URL = 'https://agentnetwork.co.in';
 
 export const API_VERSION = 'v1';
 
+
+export const PRIMARY_COLOR = '#1e1e1e'; 
+export const SECONDARY_COLOR = '#e8e8e8';   
+ 
+
 export const API_ENDPOINTS = {
   USERS: '/users',
   POSTS: '/posts',
