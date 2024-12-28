@@ -1,9 +1,8 @@
-  
+  import Hompage from "./components/Hompage/Hompage"
 function App() {
   return (
     <div >
-      <label className="text-black text-4xl">HELLO THERE</label>
-        
+      <Hompage />
     </div>
   );
 }
