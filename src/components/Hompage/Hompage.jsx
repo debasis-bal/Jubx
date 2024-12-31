@@ -1,11 +1,22 @@
 import React from 'react'
-import Faq from './Faq'
-import Testimonial from './Testimonial'
-const Hompage = () => {
+ import Testimonial from './Testimonial'
+import FAQs from './Faq'
+import CollabLogos from './CollabLogo'
+import Footer from './Footer'
+import Analytics from './Analytics'
+import NewsLetters from './Newsletters'
+import Pricing from './Pricing'
+import Steps3 from './Steps3'
+ const Hompage = () => {
   return (
     <div>
-       <Testimonial/>
-        <Faq />
+        <Analytics/>
+       <CollabLogos/>
+       <Steps3/>
+       <Pricing/>
+       <FAQs/>
+       <NewsLetters/>
+        <Footer />
     </div>
   )
 }
