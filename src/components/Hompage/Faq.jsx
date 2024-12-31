@@ -47,35 +47,38 @@ const FaqsCard = (props) => {
     )
 }
 
-export default () => {
+const FAQs = () => {
 
     const faqsList = [
         {
-            q: "What are some random questions to ask?",
-            a: "That's exactly the reason we created this random question generator. There are hundreds of random questions to choose from so you're able to find the perfect random question."
+            q: "What services do you provide as a real estate channel partner?",
+            a: "As a real estate channel partner, we specialize in digital marketing for specific projects in the city. We facilitate closures for builders and earn commission from each booking."
         },
         {
-            q: "Do you include common questions?",
-            a: "This generator doesn't include most common questions. The thought is that you can come up with common questions on your own so most of the questions in this generator."
+            q: "What types of properties are listed on your website?",
+            a: "Our website showcases listings for properties currently under construction and ready to move, offering a diverse range of options to suit every buyer's needs."
         },
         {
-            q: "Can I use this for 21 questions?",
-            a: "Yes! there are two ways that you can use this question generator depending on what you're after. You can indicate that you want 21 questions generated."
+            q: "How can I benefit from using your services?",
+            a: "By partnering with us, you gain access to exclusive projects and receive personalized assistance throughout the buying process. We streamline the journey from property search to closure, ensuring a seamless experience for our clients."
         },
         {
-            q: "Are these questions for girls or for boys?",
-            a: "The questions in this generator are gender neutral and can be used to ask either male of females (or any other gender the person identifies with)."
+            q: "Are there any fees associated with using your platform?",
+            a: " No, there are no fees for using our platform. We earn our commission from the builders upon successful closure, so there's no cost to you as a buyer."
         },
         {
-            q: "What do you wish you had more talent doing?",
-            a: "If you've been searching for a way to get random questions, you've landed on the correct webpage. We created the Random Question Generator to ask you as many random questions as your heart desires."
+            q: "How can I stay updated on new listings and market trends?",
+            a: "Subscribe to our newsletter to receive regular updates on new listings, market trends, and special offers. Stay informed and make confident decisions with our valuable insights."
+        },
+        {
+            q: "How do I get started with finding my dream property?",
+            a: "Simply browse our listings, explore various projects, and contact us for personalized assistance. Our team is here to guide you every step of the way towards finding your perfect home."
         }
     ]
   
     return (
         <section className="leading-relaxed max-w-screen-xl mt-12 mx-auto px-4 md:px-8">
-       
-          <div className="space-y-3 text-center">
+            <div className="space-y-3 text-center">
                 <h1 className="text-3xl text-gray-800 font-semibold">
                     Frequently Asked Questions
                 </h1>
@@ -87,13 +90,15 @@ export default () => {
                 {
                     faqsList.map((item, idx) => (
                         <FaqsCard
+                        key={idx}
                             idx={idx}
                             faqsList={item}
                         />
                     ))
                 }
             </div>
-           
         </section>
     )
 }
+
+export default FAQs;
