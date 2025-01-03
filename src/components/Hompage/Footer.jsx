@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer
       style={{
-        backgroundColor: "#293f66",
+        backgroundColor: PRIMARY_COLOR,
       }}
       className="pt-16"
     >
