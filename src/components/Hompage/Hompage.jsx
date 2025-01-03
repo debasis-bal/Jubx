@@ -7,10 +7,12 @@ import Analytics from './Analytics'
 import NewsLetters from './Newsletters'
 import Pricing from './Pricing'
 import Steps3 from './Steps3'
- const Hompage = () => {
+import Navbarx from '../Navbar'
+  const Hompage = () => {
   return (
     <div>
-        <Analytics/>
+      <Navbarx/>
+         <Analytics/>
        <CollabLogos/>
        <Steps3/>
        <Pricing/>
