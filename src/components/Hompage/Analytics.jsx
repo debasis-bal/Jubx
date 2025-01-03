@@ -5,10 +5,10 @@ const links = [
     { name: 'Meet our leadership', href: '#' },
   ]
   const stats = [
-    { name: 'Offices worldwide', value: '12' },
-    { name: 'Full-time colleagues', value: '300+' },
-    { name: 'Hours per week', value: '40' },
-    { name: 'Paid time off', value: 'Unlimited' },
+    { name: 'Verified Profile', value: '1000+' },
+    { name: 'Outsourced  Interviewer', value: '200+' },
+    { name: 'Active Jobs', value: '3000+' },
+    { name: 'Already Placed', value: '5500+' },
   ]
   
 const Analytics=()=> {

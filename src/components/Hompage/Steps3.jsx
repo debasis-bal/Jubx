@@ -1,51 +1,40 @@
 import React from "react";
+import { FileSliders, Filter, UserRoundSearch } from "lucide-react";
 
 const Steps3 = () => {
   return (
     <div>
-      <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto">
-          <div class="text-center mb-20">
-            <h1 class="sm:text-3xl text-2xl font-medium title-font text-gray-900 mb-4">
-              Raw Denim Heirloom Man Braid
+      <section className="text-gray-600 body-font">
+        <div className="container px-5 py-24 mx-auto">
+          <div className="text-center mb-20">
+            <h1 className="sm:text-3xl text-2xl font-medium title-font text-gray-900 mb-4">
+              What We Offer
             </h1>
-            <p class="text-base leading-relaxed xl:w-2/4 lg:w-3/4 mx-auto text-gray-500s">
-              Blue bottle crucifix vinyl post-ironic four dollar toast vegan
-              taxidermy. Gastropub indxgo juice poutine, ramps microdosing banh
-              mi pug.
+            <p className="text-base leading-relaxed xl:w-2/4 lg:w-3/4 mx-auto text-gray-500s">
+              At our organization, we are proud to offer a variety of
+              high-quality services to suit your specific needs. From one-on-one
+              advice to creative solutions, we aim to support both individuals
+              and businesses effectively.
             </p>
-            <div class="flex mt-6 justify-center">
-              <div class="w-16 h-1 rounded-full bg-indigo-500 inline-flex"></div>
+            <div className="flex mt-6 justify-center">
+              <div className="w-16 h-1 rounded-full bg-indigo-500 inline-flex"></div>
             </div>
           </div>
-          <div class="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4 md:space-y-0 space-y-6">
-            <div class="p-4 md:w-1/3 flex flex-col text-center items-center">
-              <div className=" h-auto w-auto p-6 rounded-full bg-indigo-100 text-indigo-500 mb-5 ">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-activity"
-                >
-                  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
-                </svg>
+
+          <div className="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4 md:space-y-0 space-y-6">
+            <div className="p-4 md:w-1/3 flex flex-col text-center items-center">
+              <div className="h-auto w-auto p-6 rounded-full bg-indigo-100 text-indigo-500 mb-5">
+                <UserRoundSearch width={35} height={35} />
               </div>
-              <div class="flex-grow">
-                <h2 class="text-gray-900 text-lg title-font font-medium mb-3">
-                  Shooting Stars
+              <div className="flex-grow">
+                <h2 className="text-gray-900 text-lg title-font font-medium mb-3">
+                  Unlimited Profile Views
                 </h2>
-                <p class="leading-relaxed text-base">
-                  Blue bottle crucifix vinyl post-ironic four dollar toast vegan
-                  taxidermy. Gastropub indxgo juice poutine, ramps microdosing
-                  banh mi pug VHS try-hard.
+                <p className="leading-relaxed text-base">
+                  Review endless profiles free-of-cost.Pay only When you want to
+                  contact suitable candidates
                 </p>
-                <a class="mt-3 text-indigo-500 inline-flex items-center">
+                <a className="mt-3 text-indigo-500 inline-flex items-center">
                   Learn More
                   <svg
                     fill="none"
@@ -53,7 +42,7 @@ const Steps3 = () => {
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="2"
-                    class="w-4 h-4 ml-2"
+                    className="w-4 h-4 ml-2"
                     viewBox="0 0 24 24"
                   >
                     <path d="M5 12h14M12 5l7 7-7 7"></path>
@@ -61,33 +50,19 @@ const Steps3 = () => {
                 </a>
               </div>
             </div>
-            <div class="p-4 md:w-1/3 flex flex-col text-center items-center">
-              <div className=" h-auto w-auto p-6 rounded-full bg-indigo-100 text-indigo-500 mb-5 ">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-activity"
-                >
-                  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
-                </svg>
+            <div className="p-4 md:w-1/3 flex flex-col text-center items-center">
+              <div className="h-auto w-auto p-6 rounded-full bg-indigo-100 text-indigo-500 mb-5">
+                <FileSliders width={35} height={35} />
               </div>
-              <div class="flex-grow">
-                <h2 class="text-gray-900 text-lg title-font font-medium mb-3">
-                  The Catalyzer
+              <div className="flex-grow">
+                <h2 className="text-gray-900 text-lg title-font font-medium mb-3">
+                  Auto Generated Resumes
                 </h2>
-                <p class="leading-relaxed text-base">
-                  Blue bottle crucifix vinyl post-ironic four dollar toast vegan
-                  taxidermy. Gastropub indxgo juice poutine, ramps microdosing
-                  banh mi pug VHS try-hard.
+                <p className="leading-relaxed text-base">
+                  Effortlessly generate downloadable resumes from JUBS profile
+                  for Seamless candidate review.
                 </p>
-                <a class="mt-3 text-indigo-500 inline-flex items-center">
+                <a className="mt-3 text-indigo-500 inline-flex items-center">
                   Learn More
                   <svg
                     fill="none"
@@ -95,7 +70,7 @@ const Steps3 = () => {
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="2"
-                    class="w-4 h-4 ml-2"
+                    className="w-4 h-4 ml-2"
                     viewBox="0 0 24 24"
                   >
                     <path d="M5 12h14M12 5l7 7-7 7"></path>
@@ -103,33 +78,19 @@ const Steps3 = () => {
                 </a>
               </div>
             </div>
-            <div class="p-4 md:w-1/3 flex flex-col text-center items-center">
-              <div className=" h-auto w-auto p-6 rounded-full bg-indigo-100 text-indigo-500 mb-5 ">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-activity"
-                >
-                  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
-                </svg>
+            <div className="p-4 md:w-1/3 flex flex-col text-center items-center">
+              <div className="h-auto w-auto p-6 rounded-full bg-indigo-100 text-indigo-500 mb-5">
+                <Filter width={35} height={35} />
               </div>
-              <div class="flex-grow">
-                <h2 class="text-gray-900 text-lg title-font font-medium mb-3">
-                  Neptune
+              <div className="flex-grow">
+                <h2 className="text-gray-900 text-lg title-font font-medium mb-3">
+                  Precision Filtering
                 </h2>
-                <p class="leading-relaxed text-base">
-                  Blue bottle crucifix vinyl post-ironic four dollar toast vegan
-                  taxidermy. Gastropub indxgo juice poutine, ramps microdosing
-                  banh mi pug VHS try-hard.
+                <p className="leading-relaxed text-base">
+                  Use 22+ Advanced Filters to fine-tune and very good candidate
+                  Searches.
                 </p>
-                <a class="mt-3 text-indigo-500 inline-flex items-center">
+                <a className="mt-3 text-indigo-500 inline-flex items-center">
                   Learn More
                   <svg
                     fill="none"
@@ -137,7 +98,7 @@ const Steps3 = () => {
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="2"
-                    class="w-4 h-4 ml-2"
+                    className="w-4 h-4 ml-2"
                     viewBox="0 0 24 24"
                   >
                     <path d="M5 12h14M12 5l7 7-7 7"></path>
@@ -146,9 +107,7 @@ const Steps3 = () => {
               </div>
             </div>
           </div>
-          <button class="flex mx-auto mt-16 text-white bg-indigo-500 border-0 py-2 px-8 focus:outline-none hover:bg-indigo-600 rounded text-lg">
-            Button
-          </button>
+  
         </div>
       </section>
     </div>
