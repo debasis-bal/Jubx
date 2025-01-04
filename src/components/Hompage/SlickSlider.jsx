@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import kiran from "../../assets/Images/kiran.jpg";
+import kiran from "../../assets/images/kiran.jpg";
+import { PRIMARY_COLOR } from "../../constant";
 
 const SlickList3 = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -30,9 +31,9 @@ const SlickList3 = () => {
           alignItems: "center",
           backgroundColor: "grey",
           borderRadius: 15,
-          width: 70, 
+          width: 70,
           height: 40,
-          zIndex: 2, 
+          zIndex: 2,
         }}
         onClick={onClick}
       />
@@ -96,7 +97,6 @@ const SlickList3 = () => {
           color: "white",
         }}
       >
-
         <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-[400px]">
           <a href="#">
             <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
@@ -291,15 +291,18 @@ const SlickList3 = () => {
                   }}
                 >
                   <button
+                    style={{
+                      backgroundColor: PRIMARY_COLOR,
+                    }}
                     type="button"
-                    class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+                    class="text-white  hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
                   >
                     Book Interview
                   </button>
 
                   <button
                     type="button"
-                    class="text-green-700 hover:text-white border border-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-green-600 dark:focus:ring-green-800"
+                    class="text-PRIMARY_COLOR hover:text-PRIMARY_COLOR border border-PRIMARY_COLOR focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-PRIMARY_COLOR dark:focus:ring-green-800"
                   >
                     View Profile
                   </button>

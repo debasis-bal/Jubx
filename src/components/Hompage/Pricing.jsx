@@ -1,5 +1,5 @@
 import React from "react";
-import kiran from "../../assets/Images/kiran.jpg";
+import kiran from "../../assets/images/kiran.jpg";
 import { MoveRight, Phone, Percent, LaptopMinimalCheck } from "lucide-react";
 
 const Pricing = () => {
@@ -107,7 +107,7 @@ const Pricing = () => {
               <div className="bg-gray-100 rounded flex p-4 h-full items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div>
-                    <LaptopMinimalCheck
+                    <LaptopMinimalCheck 
                       style={{
                         width: "40px",
                         height: "40px",

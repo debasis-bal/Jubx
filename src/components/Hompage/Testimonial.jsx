@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import kiran from "../../assets/Images/kiran.jpg";
+import kiran from "../../assets/images/kiran.jpg";
 import video1 from "../../assets/videos/video1.mp4";
 
 const Testimonial = () => {

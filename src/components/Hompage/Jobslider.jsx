@@ -1,10 +1,10 @@
 import React from "react";
-import jobsearch from "../../assets/Images/role-collection-ot.png";
+import jobsearch from "../../assets/images/role-collection-ot.png";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import kiran from "../../assets/Images/kiran.jpg";
-const Jobslider = () => {
+import { PRIMARY_COLOR } from "../../constant";
+ const Jobslider = () => {
   const JobList = [
     {
       name: "java fullstack",
@@ -114,7 +114,9 @@ const Jobslider = () => {
   };
   return (
     <div className="w-full max-w-7xl mx-auto p-4 relative mt-10">
-      <div className="bg-gray-500 h-auto flex items-start justify-start flex-col p-6 space-y-4">
+      <div style={{
+        backgroundColor:PRIMARY_COLOR
+      }} className=" h-auto flex items-start justify-start flex-col p-6 space-y-4">
         <img className="h-[200px] mb-2" src={jobsearch} alt="Job Search" />
         <h1 className="text-2xl font-bold text-black">
           Explore Real Estate Opportunities
@@ -127,9 +129,10 @@ const Jobslider = () => {
 
       <div
         style={{
+          backgroundColor:"gray",
           boxShadow: "0 4px 10px rgba(233, 241, 238, 0.9)",
         }}
-        className="bg-black w-[25vw] h-[450px] absolute -top-3 right-14 rounded-2xl "
+        className=" w-[25vw] h-[450px] absolute -top-3 right-14 rounded-2xl "
       >
         <div
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 justify-around items-center w-full max-w-7xl mx-auto"
