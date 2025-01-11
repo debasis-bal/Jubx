@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import kiran from "../../assets/images/kiran.jpg";
+import kiran from "../../assets/images/kiran.png";
 import video1 from "../../assets/videos/video1.mp4";
 
 const Testimonial = () => {
@@ -21,11 +21,10 @@ const Testimonial = () => {
       Name: "Debasis Bal",
       designation: "MERN Stack Developer",
     },
-  
   ];
 
   const handleImageClick = (index) => {
-    setVisibleIndex(index); 
+    setVisibleIndex(index);
   };
 
   return (
@@ -38,7 +37,11 @@ const Testimonial = () => {
         }}
       >
         <video
-          className="w-full max-w-4xl rounded-lg shadow-lg"
+          className="w-full max-w-4xl shadow-lg"
+          style={{
+            borderTopRightRadius: "250px",
+            borderBottomRightRadius: "250px",
+          }}
           controls
           autoPlay
           loop
@@ -54,13 +57,13 @@ const Testimonial = () => {
           justifyContent: "start",
           padding: "10px",
           flexDirection: "column",
-          paddingTop:"60px"
+          paddingTop: "60px",
+          fontFamily: "Poppins, sans-serif",
         }}
       >
         <h1 style={{ fontSize: "34px" }}>JUBS is Reliable, Fast and Helpful</h1>
         <p style={{ fontSize: "20px" }}>We didn't say it. Our customers did.</p>
 
-       
         <div className="flex space-x-4 pt-5">
           {status.map((project, index) => (
             <div
@@ -79,8 +82,12 @@ const Testimonial = () => {
 
         {visibleIndex !== null && (
           <div className="mt-4">
-            <h2 className="text-2xl font-semibold">{status[visibleIndex].Name}</h2>
-            <p className="text-lg text-gray-500">{status[visibleIndex].designation}</p>
+            <h2 className="text-2xl font-semibold">
+              {status[visibleIndex].Name}
+            </h2>
+            <p className="text-lg text-gray-500">
+              {status[visibleIndex].designation}
+            </p>
           </div>
         )}
       </div>

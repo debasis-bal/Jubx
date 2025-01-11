@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import personalDetails from "./PersonalDetails";
-import profileImg from "../../assets/Images/kiran.jpg"; // Default image
+import profileImg from "../../assets/images/kiran.png"; // Default image
 import { PhoneCall, Send } from "lucide-react";
 
 const CandidateProfile = () => {

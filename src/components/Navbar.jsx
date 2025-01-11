@@ -391,6 +391,7 @@ const Navbarx = () => {
               </button>
             </div>
           </div>
+          
           <div
             className={`nav-menu items-center mt-8 md:mt-0 md:flex ${
               state ? "block" : "hidden"

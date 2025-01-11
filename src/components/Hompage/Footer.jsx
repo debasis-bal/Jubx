@@ -652,6 +652,7 @@ const Footer = () => {
             </a>
           </div>
         </div>
+        
         <div className="py-10 flex flex-col md:flex-row justify-between items-center">
           <div
             className="duration-150 text-gray-300 mx-[15vw] md:mx[10vw]"

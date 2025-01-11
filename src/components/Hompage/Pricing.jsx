@@ -1,5 +1,5 @@
 import React from "react";
-import kiran from "../../assets/images/kiran.jpg";
+import kiran from "../../assets/images/kiran.png";
 import { MoveRight, Phone, Percent, LaptopMinimalCheck } from "lucide-react";
 
 const Pricing = () => {
