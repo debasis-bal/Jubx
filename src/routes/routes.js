@@ -1,0 +1,196 @@
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import { useAuth } from "../provider/AuthProvider";
+import { ProtectedRoute } from "./ProtectedRoute";
+// import LoginPage from "../components/Auth/LoginPage";
+import LogoutPage from "../components/Auth/LogoutPage";
+import Homepage from "../components/Hompage/Hompage";
+import NotFoundPage from "../components/404NotFoundPage";
+import Login1 from "../components/Auth/Login";
+import Signup from "../components/Auth/Signup";
+import SideBar from "../components/Sidebar/SideBar";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
+import AllMessages from "../components/Dashboard/AllMessages";
+import ContactUs from "../components/Contact";
+import AccountDetails from "../components/Candidates/AccountDetails";
+import Aboutus from "../components/Aboutus";
+import Pricing from "../components/Pricing";
+import FAQs from "../components/FAQs";
+  import BookDemo from "../components/BookDemo/BookDemo";
+
+const Routes = (props) => {
+  const { token } = useAuth();
+
+  // Define public routes accessible to all users
+
+  const routesForPublic = [
+    {
+      path: "/service",
+      element: <div>Service Page</div>,
+    },
+
+    {
+      path: "/about-us",
+      element: (
+        <div>
+          <Navbar />
+
+          <Aboutus />
+          <Footer />
+        </div>
+      ),
+    },
+    {
+      path: "/contact-us",
+      element: (
+        <div>
+          <Navbar />
+
+          <ContactUs />
+          <Footer />
+        </div>
+      ),
+    },
+    {
+      path: "/pricing",
+      element: (
+        <div>
+          <Navbar />
+
+          <Pricing />
+          <Footer />
+        </div>
+      ),
+    },
+    {
+      path: "/faqs",
+      element: (
+        <div>
+          <Navbar />
+
+          <FAQs />
+          <Footer />
+        </div>
+      ),
+    },
+   
+    {
+      path: "/book-demo",
+      element: (
+        <div>
+          <Navbar />
+          <BookDemo />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "*",
+      element: (
+        <div>
+          <NotFoundPage />
+        </div>
+      ),
+    },
+  ];
+
+  // Define routes accessible only to authenticated users
+
+  const routesForAuthenticatedOnly = [
+    {
+      path: "/",
+      element: <ProtectedRoute />, // Wrap the component in ProtectedRoute
+      children: [
+        {
+          path: "/",
+          element: (
+            <div>
+              <Homepage />
+            </div>
+          ),
+        },
+
+        {
+          path: "/user",
+          element: <div>user home page</div>,
+        },
+
+        {
+          path: "/user/my-account",
+          element: (
+            <div>
+              <Navbar />
+              {/* <SideBar> */}
+                <AccountDetails />
+              {/* </SideBar> */}
+              <div className="block lg:hidden">
+                <AccountDetails />
+              </div>
+
+              <Footer />
+            </div>
+          ),
+        },
+
+        {
+          path: "/user/chat",
+          element: (
+            <div>
+              <Navbar />
+
+              <SideBar>
+                <AllMessages />
+              </SideBar>
+              <div className="block lg:hidden">
+                <AllMessages />
+              </div>
+
+              <Footer />
+            </div>
+          ),
+        },
+
+        {
+          path: "/logout",
+          element: <LogoutPage />,
+        },
+      ],
+    },
+  ];
+
+  // Define routes accessible only to non-authenticated users
+
+  const routesForNotAuthenticatedOnly = [
+    {
+      path: "/",
+      element: (
+        <div>
+          <Homepage />
+        </div>
+      ),
+    },
+
+    {
+      path: "/login",
+      element: <Login1 />,
+    },
+    {
+      path: "/signup",
+      element: <Signup />,
+    },
+  ];
+
+  // Combine and conditionally include routes based on authentication status
+  const router = createBrowserRouter([
+    ...routesForPublic,
+    ...(!token ? routesForNotAuthenticatedOnly : []),
+    ...routesForAuthenticatedOnly,
+  ]);
+
+  // Provide the router configuration using RouterProvider
+  return <RouterProvider router={router} />;
+};
+
+export default Routes;

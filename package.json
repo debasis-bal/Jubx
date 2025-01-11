@@ -12,7 +12,7 @@
     "@material-tailwind/react": "^2.1.10",
     "@mui/icons-material": "^5.16.6",
     "@mui/material": "^5.16.6",
-    "@radix-ui/react-dialog": "^1.1.1",
+    "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-label": "^2.1.0",
     "@radix-ui/react-select": "^2.1.1",
     "@radix-ui/react-slot": "^1.1.0",
@@ -22,7 +22,11 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
+<<<<<<< HEAD
     "antd": "^5.22.7",
+=======
+    "antd-img-crop": "^4.24.0",
+>>>>>>> e09a3af3f461c01e8bf449aeb66cb460275029b6
     "autoprefixer": "^10.4.19",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
@@ -32,6 +36,7 @@
     "flowbite-react": "^0.10.2",
     "framer-motion": "^11.3.24",
     "input-otp": "^1.4.1",
+    "keen-slider": "^6.8.6",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.469.0",
     "moment": "^2.30.1",
@@ -46,8 +51,13 @@
     "react-select": "^5.9.0",
     "react-simple-maps": "^3.0.0",
     "react-slick": "^0.30.3",
+    "react-toastify": "^11.0.2",
     "slick-carousel": "^1.8.1",
+<<<<<<< HEAD
     "styled-components": "^6.1.14",
+=======
+    "socket.io-client": "^4.7.5",
+>>>>>>> e09a3af3f461c01e8bf449aeb66cb460275029b6
     "swiper": "^11.1.15",
     "web-vitals": "^4.2.4"
   },

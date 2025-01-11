@@ -30,7 +30,7 @@ import {
   MonitorCog,
   TrendingUpDown,
   Headset,
-  SlidersHorizontal,
+  SlidersHorizontal,ChevronRight
 } from "lucide-react";
 
 const Navbarx = () => {
@@ -79,47 +79,53 @@ const Navbarx = () => {
           path: "/",
         },
         {
-          title: "Job Search Alerts",
-          desc: "Personalized alerts for job openings matching candidates’ preferences and skills.",
-          icon: <Search />,
+          title: "Show All",
+          desc: "Job Search Alerts, Interview Prep Resources, Profile Visibility Booster, Career Counseling, Salary Calculator, Portfolio Showcase and Community Forums",
+          icon: <ChevronRight />,
           path: "/",
         },
-        {
-          title: "Interview Prep Resources",
-          desc: "Access to question banks, tips, and strategies tailored to different job roles and industries.",
-          icon: <BookOpenText />,
-          path: "/",
-        },
-        {
-          title: "Profile Visibility Booster",
-          desc: "Allow candidates to boost their profiles to top positions for better visibility to recruiters.",
-          icon: <Eye />,
-          path: "/",
-        },
-        {
-          title: "Career Counseling",
-          desc: "One-on-one counseling sessions to guide candidates on career paths, skill development, and job search strategies.",
-          icon: <GraduationCap />,
-          path: "/",
-        },
-        {
-          title: "Salary Calculator",
-          desc: "A tool that provides expected salary ranges based on role, experience, and location.",
-          icon: <Calculator />,
-          path: "/",
-        },
-        {
-          title: "Portfolio Showcase",
-          desc: "Enable candidates to build and display a portfolio of their work directly on their profile.",
-          icon: <SquareUserRound />,
-          path: "/",
-        },
-        {
-          title: "Community Forums",
-          desc: "A space for candidates to interact, share experiences, and seek advice from peers and professionals.",
-          icon: <UsersRound />,
-          path: "/",
-        },
+        // {
+        //   title: "Job Search Alerts",
+        //   desc: "Personalized alerts for job openings matching candidates’ preferences and skills.",
+        //   icon: <Search />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Interview Prep Resources",
+        //   desc: "Access to question banks, tips, and strategies tailored to different job roles and industries.",
+        //   icon: <BookOpenText />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Profile Visibility Booster",
+        //   desc: "Allow candidates to boost their profiles to top positions for better visibility to recruiters.",
+        //   icon: <Eye />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Career Counseling",
+        //   desc: "One-on-one counseling sessions to guide candidates on career paths, skill development, and job search strategies.",
+        //   icon: <GraduationCap />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Salary Calculator",
+        //   desc: "A tool that provides expected salary ranges based on role, experience, and location.",
+        //   icon: <Calculator />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Portfolio Showcase",
+        //   desc: "Enable candidates to build and display a portfolio of their work directly on their profile.",
+        //   icon: <SquareUserRound />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Community Forums",
+        //   desc: "A space for candidates to interact, share experiences, and seek advice from peers and professionals.",
+        //   icon: <UsersRound />,
+        //   path: "/",
+        // },
       ],
     },
 
@@ -146,47 +152,53 @@ const Navbarx = () => {
           path: "/",
         },
         {
-          title: "Feedback Analytics Dashboard",
-          desc: "A system that consolidates feedback from multiple interviewers to help companies make data-driven hiring decisions.",
-          icon: <LayoutDashboard />,
+          title: "Show All",
+          desc: "Analytics Dashboard, Interview Templates, Video Interview Platform, Progress Tracking, Market Insights and Salary Trends, Interviewer Marketplace and Bulk Resume Parsing",
+          icon: <ChevronRight />,
           path: "/",
         },
-        {
-          title: "Customized Interview Templates",
-          desc: "Provide pre-designed interview templates tailored to different roles and industries to standardize the process.",
-          icon: <ListVideo />,
-          path: "/",
-        },
-        {
-          title: "Video Interview Platform",
-          desc: "Integrated video conferencing tools with features like recording, AI-driven analysis, and transcription for post-interview reviews.",
-          icon: <Settings2 />,
-          path: "/",
-        },
-        {
-          title: "Candidate Progress Tracking",
-          desc: "Allow interviewers to track candidates’ progress throughout the hiring pipeline.",
-          icon: <MonitorCog />,
-          path: "/",
-        },
-        {
-          title: "Market Insights and Salary Trends",
-          desc: "Share insights about industry trends, salary benchmarks, and hiring patterns for better decision-making.",
-          icon: <TrendingUpDown />,
-          path: "/",
-        },
-        {
-          title: "Outsource Interviewer Marketplace",
-          desc: "A marketplace where companies can connect with experienced interviewers available for outsourcing.",
-          icon: <Headset />,
-          path: "/",
-        },
-        {
-          title: "Bulk Resume Parsing",
-          desc: "Offer tools that allow upload and parsing of bulk resumes to filter suitable candidates quickly.",
-          icon: <SlidersHorizontal />,
-          path: "/",
-        },
+        // {
+        //   title: "Feedback Analytics Dashboard",
+        //   desc: "A system that consolidates feedback from multiple interviewers to help companies make data-driven hiring decisions.",
+        //   icon: <LayoutDashboard />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Customized Interview Templates",
+        //   desc: "Provide pre-designed interview templates tailored to different roles and industries to standardize the process.",
+        //   icon: <ListVideo />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Video Interview Platform",
+        //   desc: "Integrated video conferencing tools with features like recording, AI-driven analysis, and transcription for post-interview reviews.",
+        //   icon: <Settings2 />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Candidate Progress Tracking",
+        //   desc: "Allow interviewers to track candidates’ progress throughout the hiring pipeline.",
+        //   icon: <MonitorCog />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Market Insights and Salary Trends",
+        //   desc: "Share insights about industry trends, salary benchmarks, and hiring patterns for better decision-making.",
+        //   icon: <TrendingUpDown />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Outsource Interviewer Marketplace",
+        //   desc: "A marketplace where companies can connect with experienced interviewers available for outsourcing.",
+        //   icon: <Headset />,
+        //   path: "/",
+        // },
+        // {
+        //   title: "Bulk Resume Parsing",
+        //   desc: "Offer tools that allow upload and parsing of bulk resumes to filter suitable candidates quickly.",
+        //   icon: <SlidersHorizontal />,
+        //   path: "/",
+        // },
       ],
     },
   ];
@@ -247,6 +259,7 @@ const Navbarx = () => {
     // { title: "Rent", path: "/", isDrapdown: true, navs: buy },
 
     {
+      id: 1,
       title: "Solutions",
       path: "/",
       isDrapdown: true,
@@ -254,6 +267,7 @@ const Navbarx = () => {
     },
 
     {
+      id: 2,
       title: "Services",
       path: "/",
       isDrapdown: true,
@@ -262,12 +276,12 @@ const Navbarx = () => {
     // { title: "Resources", path: "/", isDrapdown: false },
     { title: "Pricing", path: "/pricing", isDrapdown: false },
 
-    // {
-    //   title: "Features",
-    //   path: "/",
-    //   isDrapdown: true,
-    //   navs: dropdownNavs,
-    // },
+    {
+      title: "Contact us",
+      path: "/contact-us",
+      isDrapdown: false,
+      // navs: dropdownNavs,
+    },
   ];
 
   useEffect(() => {
@@ -407,7 +421,7 @@ const Navbarx = () => {
                         onClick={() =>
                           setDrapdownState({
                             idx,
-                            isActive: !drapdownState.isActive,
+                            isActive: true,
                           })
                         }
                       >
@@ -451,8 +465,10 @@ const Navbarx = () => {
                     {item.isDrapdown &&
                     drapdownState.idx === idx &&
                     drapdownState.isActive ? (
-                      <div className="mt-6 inset-x-0 top-20 w-full bg-white z-50 md:absolute md:border-y md:shadow-md md:mt-0">
-                        <ul className="max-w-screen-xl mx-auto grid items-start gap-6 md:p-8 md:grid-cols-1 lg:grid-cols-2">
+                      <div className="mt-6 inset-x-0 top-20 w-full  bg-white z-50 md:absolute md:border-y md:shadow-md md:mt-0">
+                        <ul
+                          className={`max-w-screen-xl mx-auto flex flex-col grid  items-start gap-6 md:p-8  md:grid-cols-1 lg:grid-cols-2`}
+                        >
                           {item?.navs.map((dropdownItem, idx) => (
                             <li key={idx}>
                               <p
@@ -498,11 +514,11 @@ const Navbarx = () => {
                                           style={{
                                             fontWeight: "bold",
                                           }}
-                                          className="text-gray  duration-200 group-hover:text-indigo-600 text-sm font-medium md:text-base"
+                                          className="text-gray  duration-200 group-hover:text-indigo-600 text-sm font-medium "
                                         >
                                           {navItem.title}
                                         </span>
-                                        <p className="text-sm text-gray-600 group-hover:text-gray-800  hover:cursor-default">
+                                        <p className="text-xs text-gray-600 group-hover:text-gray-800  hover:cursor-default">
                                           {navItem.desc}
                                         </p>
                                       </div>
@@ -530,7 +546,7 @@ const Navbarx = () => {
 
             <div className="flex-1 mb-4 sm:mb-0 gap-x-6 items-center justify-end mt-6 space-y-6 md:flex md:space-y-0 md:mt-0">
               <a
-                href="/contact"
+                href="/book-demo"
                 style={{
                   borderColor: PRIMARY_COLOR,
                   color: PRIMARY_COLOR,
