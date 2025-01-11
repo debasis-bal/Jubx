@@ -2,14 +2,15 @@ import React from "react";
 import Testimonial from "./Testimonial";
 import FAQs from "./Faq";
 import CollabLogos from "./CollabLogo";
-import Footer from "./Footer";
+import Footer from "../Footer";
 import Analytics from "./Analytics";
 import NewsLetters from "./Newsletters";
 import Pricing from "./Pricing";
 import Steps3 from "./Steps3";
 import Navbarx from "../Navbar";
 import Jobslider from "./Jobslider";
- import SlickList3 from "../Hompage/SlickSlider";
+import SlickList3 from "../Hompage/SlickSlider";
+import AvailableInMobile from "../Hompage/MobileFriendly";
 const Hompage = () => {
   return (
     <div>
@@ -20,8 +21,9 @@ const Hompage = () => {
       <CollabLogos />
       <Steps3 />
       <Pricing />
-      <FAQs />
       <NewsLetters />
+      <AvailableInMobile />
+      <FAQs />
       <Footer />
     </div>
   );

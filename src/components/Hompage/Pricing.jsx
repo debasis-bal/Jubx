@@ -31,6 +31,7 @@ const Pricing = () => {
                     src={kiran}
                     alt="Profile"
                   />
+
                   <div className="flex flex-col">
                     <span className="title-font font-medium text-black">
                       Request An Interviewer
@@ -107,7 +108,7 @@ const Pricing = () => {
               <div className="bg-gray-100 rounded flex p-4 h-full items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div>
-                    <LaptopMinimalCheck 
+                    <LaptopMinimalCheck
                       style={{
                         width: "40px",
                         height: "40px",

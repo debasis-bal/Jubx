@@ -1,16 +1,16 @@
-export const BASE_URL = 'https://agentnetwork.co.in/api';
-//export const BASE_URL = 'http://localhost:3000/api';
+//export const BASE_URL = 'https://agentnetwork.co.in/api';
+export const BASE_URL = 'http://localhost:3000/api';
 
-export const IMAGE_PATH = 'https://agentnetwork.co.in/';
-//export const IMAGE_PATH = 'http://localhost:3000/';
+//export const IMAGE_PATH = 'https://agentnetwork.co.in/';
+export const IMAGE_PATH = 'http://localhost:3000/';
 
-export const WEBSOCKET_URL = 'https://agentnetwork.co.in';
-//export const WEBSOCKET_URL = 'http://localhost:3000';
+//export const WEBSOCKET_URL = 'https://agentnetwork.co.in';
+export const WEBSOCKET_URL = 'http://localhost:3000';
 
 export const API_VERSION = 'v1';
 
 
-export const PRIMARY_COLOR = '#2a5296'; 
+export const PRIMARY_COLOR = '#2a5299'; 
 export const SECONDARY_COLOR = '#e8e8e8';   
  
 

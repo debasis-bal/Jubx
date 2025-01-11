@@ -1,14 +1,14 @@
 import React from "react";
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa";
 import { FaXTwitter, FaFacebookF, FaYoutube } from "react-icons/fa6";
-import { PRIMARY_COLOR } from "../../constant";
+import { PRIMARY_COLOR } from "../constant";
 
 const Footer = () => {
   return (
     <footer
-      style={{
-        backgroundColor: PRIMARY_COLOR,
-      }}
+    style={{
+      backgroundColor: PRIMARY_COLOR,
+    }}
       className="pt-16"
     >
       <div className="w-full mx-auto px-4 md:px-8">
@@ -89,7 +89,7 @@ const Footer = () => {
                 </div>
                 <button
                   style={{
-                    backgroundColor: PRIMARY_COLOR,
+                    backgroundColor: "grey",
                   }}
                   className="block w-auto py-3 px-4 font-medium text-sm text-center text-white  active:shadow-none shadow"
                 >
@@ -124,7 +124,7 @@ const Footer = () => {
               Mission
             </a>
             <a
-              href="/contact"
+              href="/contact-us"
               className="duration-150 text-gray-300"
               style={{
                 fontFamily: "Poppins, sans-serif",
@@ -195,18 +195,7 @@ const Footer = () => {
             >
               Blogs
             </a>
-            <a
-              href="/career"
-              className="duration-150 text-gray-300"
-              style={{
-                fontFamily: "Poppins, sans-serif",
-
-                marginTop: 10,
-                fontSize: 14,
-              }}
-            >
-              Career
-            </a>
+         
           </div>
 
           <div className="   mt-10 md:mt-0 flex flex-col space-y-6">

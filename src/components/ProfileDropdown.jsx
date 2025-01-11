@@ -6,9 +6,26 @@ const AvatarMenue = () => {
   const [state, setState] = useState(false);
   const profileRef = useRef(null);
 
-  const navigation = [
+  const navigationCandidate = [
     { title: "My Account", path: "/user/my-account" },
-    { title: "Wishlist", path: "/user/wish-list" },
+    { title: "My Bookmarks", path: "/user/my-bookmarks" },
+    { title: "My Plan", path: "/user/my-plan" },
+    { title: "Chat", path: "/user/chat" },
+  ];
+
+  const navigationEmployer = [
+    { title: "My Account", path: "/user/my-account-employer" },
+    { title: "My Bookmarks", path: "/user/my-bookmarks-employer" },
+    { title: "My Plan", path: "/user/my-plan-employer" },
+
+    { title: "Chat", path: "/user/chat" },
+  ];
+
+  const navigationInterviewer = [
+    { title: "My Account", path: "/user/my-account" },
+    { title: "My Bookmarks", path: "/user/my-bookmarks" },
+    { title: "My Plan", path: "/user/my-plan-employer" },
+
     { title: "Chat", path: "/user/chat" },
   ];
 
@@ -50,7 +67,7 @@ const AvatarMenue = () => {
           state ? "" : "lg:hidden sm:hidden md:hidden"
         }`}
       >
-        {navigation.map((item, idx) => (
+        {navigationCandidate.map((item, idx) => (
           <li key={idx}>
             <a
               className="block text-gray-600 hover:text-gray-900 lg:hover:bg-gray-50 lg:p-3"
