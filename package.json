@@ -22,11 +22,8 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
-<<<<<<< HEAD
     "antd": "^5.22.7",
-=======
     "antd-img-crop": "^4.24.0",
->>>>>>> e09a3af3f461c01e8bf449aeb66cb460275029b6
     "autoprefixer": "^10.4.19",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
@@ -53,11 +50,8 @@
     "react-slick": "^0.30.3",
     "react-toastify": "^11.0.2",
     "slick-carousel": "^1.8.1",
-<<<<<<< HEAD
-    "styled-components": "^6.1.14",
-=======
     "socket.io-client": "^4.7.5",
->>>>>>> e09a3af3f461c01e8bf449aeb66cb460275029b6
+    "styled-components": "^6.1.14",
     "swiper": "^11.1.15",
     "web-vitals": "^4.2.4"
   },
