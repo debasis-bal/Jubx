@@ -17,8 +17,13 @@ import AccountDetails from "../components/Candidates/AccountDetails";
 import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
 import FAQs from "../components/FAQs";
-  import BookDemo from "../components/BookDemo/BookDemo";
-
+import BookDemo from "../components/BookDemo/BookDemo";
+import Jobprofile from "../components/CreateJobProfile/CreateJob";
+import Content from "../components/InterviewLoginPage/InterviewLogin";
+import Loginpage from "../components/InterviewerStepper/Loginpage";
+import Interviewer from "../components/InterviewerStepper/Interviewer";
+import AssessmentPage from "../components/InterviewerStepper/Assessment";
+import AssessmentStepper from "../components/InterviewerStepper/AssessmentStepper";
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -27,7 +32,12 @@ const Routes = (props) => {
   const routesForPublic = [
     {
       path: "/service",
-      element: <div>Service Page</div>,
+      element: (
+        <div>
+          {" "}
+          <AccountDetails />
+        </div>
+      ),
     },
 
     {
@@ -35,7 +45,6 @@ const Routes = (props) => {
       element: (
         <div>
           <Navbar />
-
           <Aboutus />
           <Footer />
         </div>
@@ -46,18 +55,28 @@ const Routes = (props) => {
       element: (
         <div>
           <Navbar />
-
           <ContactUs />
           <Footer />
         </div>
       ),
     },
+
+    {
+      path: "/assessment-stepper",
+      element: (
+        <div>
+          <Navbar />
+          <Interviewer />
+          <Footer />
+        </div>
+      ),
+    },
+
     {
       path: "/pricing",
       element: (
         <div>
           <Navbar />
-
           <Pricing />
           <Footer />
         </div>
@@ -68,13 +87,29 @@ const Routes = (props) => {
       element: (
         <div>
           <Navbar />
-
           <FAQs />
           <Footer />
         </div>
       ),
     },
-   
+    {
+      path: "/",
+      element:(
+        <div>
+          <Homepage />
+        </div>
+      ),
+    },
+    {
+      path: "/book-interview",
+      element:(
+        <div>
+        <Navbar />
+        <Content/>
+        <Footer />
+      </div>
+      ),
+    },
     {
       path: "/book-demo",
       element: (
@@ -95,6 +130,7 @@ const Routes = (props) => {
       ),
     },
   ];
+  
 
   // Define routes accessible only to authenticated users
 
@@ -113,6 +149,17 @@ const Routes = (props) => {
         },
 
         {
+          path: "/jobprofile",
+          element: (
+            <div>
+              <Jobprofile />
+            </div>
+          ),
+        },
+
+
+
+        {
           path: "/user",
           element: <div>user home page</div>,
         },
@@ -123,7 +170,7 @@ const Routes = (props) => {
             <div>
               <Navbar />
               {/* <SideBar> */}
-                <AccountDetails />
+              <AccountDetails />
               {/* </SideBar> */}
               <div className="block lg:hidden">
                 <AccountDetails />

@@ -4,9 +4,15 @@ import Loginpage from "./Loginpage"
 import OtpVerification from './Otp'
 const Interviewer = () => {
   return (
-    <div>
+    <div style={{
+      height:"100%",
+      // marginBottom:"50px",
+      backgroundColor:"#e7f9f9",
+      // marginTop:"50px",
+      padding:"50px"
+    }}>
         {/* <Loginpage /> */}
-       <StepperPage /> 
+       < StepperPage /> 
        {/* <OtpVerification /> */}
     </div>
   )

@@ -2,34 +2,44 @@ import React from "react";
 
 const playstore = () => {
   return (
-    <div>
+    <div style={{
+      backgroundColor:"#2a1f2d",
+      borderRadius:"20px",
+      padding:"20px"
+    }} className="w-full max-w-7xl mx-auto">
       <div
         // style={{
         //   marginRight: "10vw",
         //   marginLeft: "10vw",
         // }}
         className=" mx-0 sm:mx-[10vw] gap-5 sm:gap-10  flex items-center md:items-start mt-6 sm:mt-0 justify-center md:justify-start    text-gray-400"
-      >
- 
-      </div>
+      ></div>
 
-      <div className="w-full max-w-7xl mx-auto mt-10 py-10 border-gray-400 items-center justify-between sm:flex">
-      <div>
-            <h1 style={{
-                fontSize:"26px",
-                color:"black",
-                fontWeight:"bold"
-            }}>Download the JUBS Partner app!
-            </h1>
-            <p style={{
-                fontSize:"18px"
-            }}>For seamless scheduling, payouts and tracking your schedule</p>
+      <div className="  p-10 border-gray-400 items-center justify-between sm:flex">
+        <div>
+          <h1
+            style={{
+              fontSize: "26px",
+              color: "white",
+              fontWeight: "bold",
+            }}
+          >
+            Download the JUBS Partner app!
+          </h1>
+          <p
+            style={{
+              fontSize: "18px",
+              color:"white"
+            }}
+          >
+            For seamless scheduling, payouts and tracking your schedule
+          </p>
         </div>
 
         <div
           style={{
-            marginLeft: "10vw",
-            marginRight: "10vw",
+            // marginLeft: "10vw",
+            // marginRight: "10vw",
           }}
           className="flex flex-row items-center md:items-start justify-center md:justify-start "
         >

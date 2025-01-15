@@ -4,95 +4,95 @@ import styled, { keyframes, css } from "styled-components";
 function App() {
   const row1 = [
     {
-      name: "java fullstack1",
+      name: "Asst Sales manager",
       like: "18k+jobs",
     },
     {
-      name: "python full stack2",
+      name: "Sales manager",
       like: "18k+jobs",
     },
     {
-      name: "java fullstack3",
+      name: "Sr sales manager",
       like: "18k+jobs",
     },
     {
-      name: "python full stack4",
+      name: "Team leader Sales",
       like: "18k+jobs",
     },
     {
-      name: "java fullstack5",
+      name: "AGM - Sales",
       like: "18k+jobs",
     },
     {
-      name: "python full stack6",
+      name: "DGM - Sales",
       like: "18k+jobs",
     },
     {
-      name: "java fullstack7",
+      name: "AVP - Sales",
       like: "18k+jobs",
     },
 
     {
-      name: "mern full stack8",
+      name: "VP - Sales",
       like: "18k+jobs",
     },
     {
-      name: "react js9",
+      name: "Director - Sales",
       like: "18k+jobs",
     },
     {
-      name: "HTML10",
+      name: "Manager CRM",
       like: "18k+jobs",
     },
     {
-      name: "CSS11",
+      name: "Operations Head",
       like: "18k+jobs",
     },
   ];
   const row2 = [
     {
-      name: "java fullstack",
+      name: "AGM - Sales",
+      like: "DGM - Sales",
+    },
+    {
+      name: "Digital Marketing",
       like: "18k+jobs",
     },
     {
-      name: "python full stack",
+      name: "Digital Marketing - Manager",
       like: "18k+jobs",
     },
     {
-      name: "java fullstack",
+      name: "Digital Marketing - Sr Executive",
       like: "18k+jobs",
     },
     {
-      name: "python full stack",
+      name: "Digital Marketing - Head",
       like: "18k+jobs",
     },
     {
-      name: "java fullstack",
+      name: "Cheif Marketing officer",
       like: "18k+jobs",
     },
     {
-      name: "python full stack",
-      like: "18k+jobs",
-    },
-    {
-      name: "java fullstack",
+      name: "Executive - CRM",
       like: "18k+jobs",
     },
 
     {
-      name: "mern full stack",
+      name: "Manager - CRM",
       like: "18k+jobs",
     },
     {
-      name: "react js",
+      name: "Operation Head",
       like: "18k+jobs",
     },
     {
-      name: "HTML",
+      name: "Cheif Operations Officer",
       like: "18k+jobs",
     },
     {
-      name: "CSS",
+      name: "Manager",
       like: "18k+jobs",
     },
   ];
