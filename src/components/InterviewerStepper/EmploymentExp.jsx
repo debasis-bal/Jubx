@@ -37,7 +37,7 @@ const EmploymentExperience = () => {
         <form className="space-y-6">
           {experienceData.map((experience, index) => (
             <div key={index} className="border p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-semibold mb-4">Job #{index + 1}</h3>
+              <h3 className="text-xl font-semibold mb-4">Employement Status</h3>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
@@ -129,17 +129,6 @@ const EmploymentExperience = () => {
             </div>
           ))}
 
-          <div className="mt-6">
-            <button
-              style={{
-                width: "30%",
-              }}
-              type="submit"
-              className="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-500"
-            >
-              Submit
-            </button>
-          </div>
         </form>
       </div>
     </div>

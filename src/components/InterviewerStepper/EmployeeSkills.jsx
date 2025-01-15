@@ -1,138 +1,138 @@
 import React, { useState } from "react";
-import Select from "react-select";
+import { PRIMARY_COLOR } from "../../constant";
 
-// Predefined skill options
-const skillOptions = [
-  { value: "JavaScript", label: "JavaScript" },
-  { value: "React", label: "React" },
-  { value: "Node.js", label: "Node.js" },
-  { value: "Python", label: "Python" },
-  { value: "Data Analysis", label: "Data Analysis" },
-  { value: "Project Management", label: "Project Management" },
-  { value: "Communication", label: "Communication" },
-];
+const EmploymentSkills = () => {
+  const [skills, setSkills] = useState([
+    "Sales executive",
+    "Asst sales manager",
+    "Sales manager",
+    "Sr sales manager",
+    "Team leader Sales",
+    "AGM-Sales",
+    "DGM-Sales",
+    "AVP-Sales",
+    "VP-Sales",
+    "Director-Sales",
+    "CEO",
+    "Executive-Channel Sales",
+    "Manager-Channel Sales",
+    "Sr Manager-Channel Sales",
+    "AGM-Channel Sales",
+    "DGM-Channel Sales",
+    "Channel Sales Head",
+    "Executive-CRM",
+    "Manager-CRM",
+    "Operation Head",
+    "Digital Marketing-Executive",
+    "Digital Marketing-Sr Executive",
+    "Digital Marketing-Manager",
+    "Digital Marketing-Head",
+    "Chief Marketing Officer",
 
-const EmployeeSkillsPage = () => {
-  const [skillsData, setSkillsData] = useState([]);
-  const [formData, setFormData] = useState({
-    selectedSkills: [],
-    proficiency: "",
-    yearsOfExperience: "",
-    certification: "",
-  });
+  ]);
+  const [selectedSkills, setSelectedSkills] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showAll, setShowAll] = useState(false);  
 
-  // Handle multi-select skill selection
-  const handleMultiSelectChange = (selectedOptions) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      selectedSkills: selectedOptions || [],
-    }));
+  const handleSkillClick = (skill) => {
+    if (!selectedSkills.includes(skill)) {
+      setSelectedSkills([...selectedSkills, skill]);
+    } else {
+      setSelectedSkills(selectedSkills.filter((s) => s !== skill)); 
+    }
   };
 
-  // Handle input changes for other form fields
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({ ...prevData, [name]: value }));
+  const handleAddSkill = (e) => {
+    if (e.key === "Enter" && e.target.value.trim() !== "") {
+      const newSkill = e.target.value.trim();
+      if (!skills.includes(newSkill)) {
+        setSkills([...skills, newSkill]);
+      }
+      e.target.value = "";
+    }
   };
 
-  // Submit form to add skill data
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSkillsData((prevData) => [...prevData, formData]);
-    setFormData({
-      selectedSkills: [],
-      proficiency: "",
-      yearsOfExperience: "",
-      certification: "",
-    });
+  const handleSearch = (e) => {
+    setSearchTerm(e.target.value.toLowerCase());
   };
+
+   const filteredSkills = skills.filter((skill) =>
+    skill.toLowerCase().includes(searchTerm)
+  );
+
+   const visibleSkills = showAll ? filteredSkills : filteredSkills.slice(0, 10);
 
   return (
-    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
-      <h1>Employee Skills Page</h1>
-      <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
-        <div style={{ marginBottom: "10px" }}>
-          <label>
-            Select Skills:
-            <Select
-              options={skillOptions}
-              isMulti
-              value={formData.selectedSkills}
-              onChange={handleMultiSelectChange}
-              placeholder="Select skills..."
-            />
-          </label>
-        </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>
-            Proficiency Level:
-            <select
-              name="proficiency"
-              value={formData.proficiency}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select</option>
-              <option value="Beginner">Beginner</option>
-              <option value="Intermediate">Intermediate</option>
-              <option value="Advanced">Advanced</option>
-              <option value="Expert">Expert</option>
-            </select>
-          </label>
-        </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>
-            Years of Experience:
-            <input
-              type="number"
-              name="yearsOfExperience"
-              value={formData.yearsOfExperience}
-              onChange={handleChange}
-              required
-            />
-          </label>
-        </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>
-            Certification (if any):
-            <input
-              type="text"
-              name="certification"
-              value={formData.certification}
-              onChange={handleChange}
-            />
-          </label>
-        </div>
-        <button type="submit">Add Skill</button>
-      </form>
+    <div style={{ fontFamily: "Arial, sans-serif", padding: "20px" }}>
+      <h2>Employment Skills</h2>
 
-      <h2>Employee Skills List</h2>
-      {skillsData.length > 0 ? (
-        <table border="1" cellPadding="10" style={{ width: "100%" }}>
-          <thead>
-            <tr>
-              <th>Skills</th>
-              <th>Proficiency</th>
-              <th>Years of Experience</th>
-              <th>Certification</th>
-            </tr>
-          </thead>
-          <tbody>
-            {skillsData.map((skill, index) => (
-              <tr key={index}>
-                <td>{skill.selectedSkills.map((s) => s.label).join(", ")}</td>
-                <td>{skill.proficiency}</td>
-                <td>{skill.yearsOfExperience}</td>
-                <td>{skill.certification || "N/A"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <p>No skills added yet.</p>
-      )}
+       <div>
+        <input
+          type="text"
+          placeholder="Search or add a skill..."
+          value={searchTerm}
+          onChange={handleSearch}
+          onKeyDown={handleAddSkill}
+          style={{
+            width: "100%",
+            padding: "12px",
+            marginBottom: "15px",
+            border: "1px solid #ccc",
+            borderRadius: "5px",
+            boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.1)",
+          }}
+        />
+      </div>
+
+       <div>
+        <h4>Skills:</h4>
+        <div>
+          {visibleSkills.map((skill, index) => (
+            <span
+              key={index}
+              onClick={() => handleSkillClick(skill)}
+              style={{
+                display: "inline-block",
+                margin: "5px",
+                padding: "8px 12px",
+                backgroundColor: selectedSkills.includes(skill)
+                  ? "black"
+                  : "white",
+                color: selectedSkills.includes(skill) ? "white" : "black",
+                borderRadius: "20px",
+                cursor: "pointer",
+                border: "1px solid black",
+                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+              }}
+            >
+              {skill}
+            </span>
+          ))}
+          {filteredSkills.length === 0 && (
+            <p style={{ color: "gray" }}>No skills found</p>
+          )}
+        </div>
+
+         {filteredSkills.length > 5 && (
+          <div style={{ marginTop: "10px" }}>
+            <button
+              onClick={() => setShowAll(!showAll)}
+              style={{
+                padding: "8px 16px",
+                
+                backgroundColor: PRIMARY_COLOR,
+                color: "white",
+                borderRadius: "10px",
+                cursor: "pointer",
+              }}
+            >
+              {showAll ? "Show Less" : "Show More"}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
-export default EmployeeSkillsPage;
+export default EmploymentSkills;

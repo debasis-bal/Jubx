@@ -6,13 +6,13 @@ import StepLabel from "@mui/material/StepLabel";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import InterviewerInfo from "./InterviewerInformation"
-import EmplomentExp from "./EmploymentExp"
+import InterviewerInfo from "./InterviewerInformation";
+import EmplomentExp from "./EmploymentExp";
 import { PRIMARY_COLOR } from "../../constant";
 import EmployeeSkills from "./EmployeeSkills";
+import Assessment from "./Assessment";
 const HorizontalLinearStepper = () => {
   const [activeStep, setActiveStep] = React.useState(0);
-
 
   const steps = [
     "Employee Information",
@@ -31,7 +31,9 @@ const HorizontalLinearStepper = () => {
     <div>
       <EmployeeSkills />
     </div>,
-    <div>Assessment content goes here.</div>,
+    <div>
+      <Assessment />
+    </div>,
   ];
 
   const handleNext = () => {
@@ -48,13 +50,14 @@ const HorizontalLinearStepper = () => {
 
   return (
     <div
+      className="w-full max-w-7xl mx-auto "
       style={{
         display: "flex",
         justifyContent: "center",
-        marginTop:"40px"
+        marginTop: "40px",
       }}
     >
-      <Box sx={{ width: "50%" }}>
+      <Box sx={{ width: "70%" }}>
         <Stepper activeStep={activeStep}>
           {steps.map((label) => (
             <Step key={label}>
@@ -75,33 +78,35 @@ const HorizontalLinearStepper = () => {
         ) : (
           <React.Fragment>
             <Typography sx={{ mt: 2, mb: 1 }}>{steps[activeStep]}</Typography>
-            {/* Display content based on active step */}
-            <div>{stepContent[activeStep]}</div>
+             <div>{stepContent[activeStep]}</div>
             <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
               <Button
-              style={{
-                border:"2px solid black",
-                padding:"10px 40px",
-                backgroundColor:PRIMARY_COLOR,
-                color:"white",
-                borderRadius:"10px"
-              }}
+                style={{
+                  border: `2px solid ${PRIMARY_COLOR}`,
+                  padding: "10px 40px",
+                  backgroundColor: "white",
+                  color: PRIMARY_COLOR,
+                  borderRadius: "10px",
+                }}
                 color="inherit"
                 disabled={activeStep === 0}
                 onClick={handleBack}
                 sx={{ mr: 1 }}
               >
-                Back
+                Save & Back
               </Button>
               <Box sx={{ flex: "1 1 auto" }} />
-              <Button style={{
-                border:"2px solid black",
-                padding:"10px 30px",
-                backgroundColor:PRIMARY_COLOR,
-                color:"white",
-                borderRadius:"10px"
-              }} onClick={handleNext}>
-                {activeStep === steps.length - 1 ? "Finish" : "Next"}
+              <Button
+                style={{
+                  border: `2px solid ${PRIMARY_COLOR}`,
+                  padding: "10px 40px",
+                  backgroundColor: PRIMARY_COLOR,
+                  color: "white",
+                  borderRadius: "10px",
+                }}
+                onClick={handleNext}
+              >
+                {activeStep === steps.length - 1 ? "Finish" : "Save & continue"}
               </Button>
             </Box>
           </React.Fragment>

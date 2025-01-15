@@ -14,23 +14,34 @@ import CandidateProfile from "../AllProfile/CandidateProfile";
 import InterviewLogin from "../InterviewLoginPage/InterviewLogin";
 import Interviewer from "../InterviewerStepper/Interviewer";
 import AvailableInMobile from "./MobileFriendly";
+import CreateJob from "../CreateJobProfile/CreateJob";
+import Alltable from "../AllCandidateTable/Alltable";
+import AssessmentPage from "../InterviewerStepper/Assessment";
+import Content from "../InterviewLoginPage/InterviewLogin";
+import Reviews from "./Reviews";
 const Hompage = () => {
   return (
     <div>
       <Navbarx />
+      
+
+      {/* <CreateJob /> */}
       {/* <CandidateProfile /> */}
-      <Interviewer />
-      <InterviewLogin />
-      <Analytics />
-      <Testimonial />
+      {/* <Interviewer /> */}
+      
+     
       <Jobslider />
       <SlickList3 />
-      <CollabLogos />
       <Steps3 />
+      
+      <Analytics />
+      <CollabLogos />
+      <Testimonial />
       <Pricing />
       <NewsLetters />
-      <AvailableInMobile />
+      {/* <AvailableInMobile /> */}
       <FAQs />
+      {/* <Alltable /> */}
       <Footer />
     </div>
   );

@@ -538,7 +538,7 @@ const Navbarx = () => {
               })}
 
               <li className="text-gray-700 hover:text-gray-900">
-                <a href="/referral" className="block">
+                <a href="/book-interview" className="block">
                   <AnimatedGradientTextDemo />
                 </a>
               </li>
