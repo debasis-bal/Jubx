@@ -18,8 +18,7 @@ import CreateJob from "../CreateJobProfile/CreateJob";
 import Alltable from "../AllCandidateTable/Alltable";
 import AssessmentPage from "../InterviewerStepper/Assessment";
 import Content from "../InterviewLoginPage/InterviewLogin";
-import Reviews from "./Reviews";
-const Hompage = () => {
+ const Hompage = () => {
   return (
     <div>
       <Navbarx />
