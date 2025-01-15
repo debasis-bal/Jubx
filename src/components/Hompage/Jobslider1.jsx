@@ -115,11 +115,13 @@ function App() {
   //   ];
 
   return (
-    <div >
+    <div style={{
+      width:"10vw"
+    }} className="p-8 w-full">
       <AppContainer>
         <Wrapper>
           <Text>Explore Realstate Opertunities</Text>
-          <Note>
+          <Note className="px-5 mr-20 md:mr-4">
             The world of real estate offers endless possibilities for those
             looking to invest, build, or find their dream property
           </Note>
@@ -128,6 +130,7 @@ function App() {
               display: "flex",
               gap: "20px",
             }}
+            className="p-4"
           >
             <MarqueeGroup>
               {row1.map((el) => (
