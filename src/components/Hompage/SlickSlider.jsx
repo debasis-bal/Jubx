@@ -12,42 +12,49 @@ const SlickList3 = () => {
     {
       cover_image: kiran,
       name: "Debasis Bal",
+      company:"TCS",
       role: "Sales Manager",
       YOE: "2Year",
     },
     {
       cover_image: kiran,
       name: "Kiran Nayak",
+      company:"TCS",
       role: "Sales Executive",
       YOE: "2.5Year",
     },
     {
       cover_image: kiran,
       name: "Rajesh Lenka",
+      company:"TCS",
       role: "Team Leader Sales",
       YOE: "3Year",
     },
     {
       cover_image: kiran,
       name: "Kishor Parida",
+      company:"TCS",
       role: "Sr Sales manager",
       YOE: "2Year",
     },
     {
       cover_image: kiran,
       name: "Sidhartha",
+      company:"TCS",
       role: "Team leader",
       YOE: "1Year",
     },
     {
       cover_image: kiran,
       name: "Viswajeet Rout",
+      company:"TCS",
       role: "Executive CRM",
       YOE: "3Year",
     },
     {
       cover_image: kiran,
       name: "Anshuman jena",
+      company:"TCS",
       role: "Channel Sales Head",
       YOE: "3Year",
     },
@@ -290,6 +297,18 @@ const SlickList3 = () => {
                     {project.name}
                   </h1>
                 </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    marginTop: "5px",
+                    gap: "10px",
+                  }}
+                >
+                  <h1 style={{ fontSize: "16px" }}>{project.company}</h1>
+                </div>
+
                 <div
                   style={{
                     display: "flex",
@@ -311,19 +330,9 @@ const SlickList3 = () => {
                       color: PRIMARY_COLOR,
                       border: "1px solid gray",
                     }}
-                    className="px-2 py-2 text-base rounded-full text-red-600"
+                    className="text-xs p-1 rounded-md text-red-600"
                   >
-                    Full Time
-                  </span>
-
-                  <span
-                    style={{
-                      color: PRIMARY_COLOR,
-                      border: "1px solid gray",
-                    }}
-                    className="px-2 py-2 text-base rounded-full text-red-600"
-                  >
-                    Part Time
+                    Full time
                   </span>
                 </div>
 
