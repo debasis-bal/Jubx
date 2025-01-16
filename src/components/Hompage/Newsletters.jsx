@@ -20,7 +20,12 @@ const NewsLetters = () => {
       <div className="mx-auto max-w-7xl px-6 lg:px-8 bg-transparent ">
         <div className="mx-auto grid max-w-2xl grid-cols-1 bg-transparent gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-2">
           <div className="max-w-xl lg:max-w-lg bg-transparent">
-            <h2 className="text-3xl font-bold tracking-tight bg-transparent text-white sm:text-4xl">
+            <h2
+              style={{
+                fontFamily: "Playfair Display,sans-serif",
+              }}
+              className="text-3xl font-bold tracking-tight bg-transparent text-white sm:text-4xl"
+            >
               Subscribe to our newsletter.
             </h2>
             <p className="mt-4 text-sm bg-transparent leading-8 text-gray-300">

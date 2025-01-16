@@ -139,7 +139,7 @@ const Signup = () => {
                 className="w-30 h-10 rounded-full border-2 border-white"
               />
               <p className="text-sm text-gray-400 font-medium translate-x-5 bg-transparent">
-                Booked 5000+ properties
+                Enrolled 5000+ users in 3 months 
               </p>
             </div>
           </div>
