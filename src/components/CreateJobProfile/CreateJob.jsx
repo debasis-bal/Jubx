@@ -27,7 +27,7 @@ const CreateJob = () => {
 
             <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
               <div className="sm:col-span-3">
-                <label
+                <label  
                   htmlFor="first-name"
                   className="block text-sm font-medium text-gray-900"
                 >
@@ -42,7 +42,7 @@ const CreateJob = () => {
                     className="block w-full sm:w-[20vw] md:w-[20vw] lg:w-[15vw] rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
                   />
                 </div> */}
-                <input type="text" name="" />
+                <input style={{borderRadius:"5px"}} type="text" name="" />
               </div>
 
               <div className="sm:col-span-4">
@@ -158,7 +158,7 @@ const CreateJob = () => {
                 </label>
                 <div>
                   <textarea
-                    className="w-full md:w-[60vw] lg:w-[40vw] border-2 rounded-lg"
+                    className="w-full md:w-[60vw] lg:w-[40vw] border-1 rounded-lg"
                     name=""
                     id=""
                     rows={4}
@@ -175,7 +175,7 @@ const CreateJob = () => {
                 </label>
                 <div>
                   <textarea
-                    className="w-full md:w-[60vw] lg:w-[40vw] border-2 rounded-lg"
+                    className="w-full md:w-[60vw] lg:w-[40vw] border-1 rounded-lg"
                     name=""
                     id=""
                     rows={4}

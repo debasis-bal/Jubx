@@ -8,6 +8,7 @@ const AvatarMenue = () => {
 
   const navigationCandidate = [
     { title: "My Account", path: "/user/my-account" },
+    // { title: "My Account", path: "/alltable" },
     { title: "My Bookmarks", path: "/user/my-bookmarks" },
     { title: "My Plan", path: "/user/my-plan" },
     { title: "Chat", path: "/user/chat" },

@@ -1,0 +1,8 @@
+{
+    "editor.cursorStyle": "line-thin",
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.guides.highlightActiveIndentation": true,
+    "workbench.tree.indent": 4,
+    "editor.tabSize": 4,
+    "editor.stickyScroll.defaultModel": "indentationModel"
+}

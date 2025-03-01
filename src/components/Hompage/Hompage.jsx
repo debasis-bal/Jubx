@@ -19,13 +19,12 @@ import Alltable from "../AllCandidateTable/Alltable";
 import AssessmentPage from "../InterviewerStepper/Assessment";
 import Content from "../InterviewLoginPage/InterviewLogin";
 import Reviews from "./Reviews";
+import CandidateCard from "../JobDetailsCard/CandidateCard";
 const Hompage = () => {
   return (
     <div>
       <Navbarx />
-      
-
-      {/* <CreateJob /> */}
+       {/* <CreateJob /> */}
       {/* <CandidateProfile /> */}
       {/* <Interviewer /> */}
       
@@ -39,7 +38,7 @@ const Hompage = () => {
       <Testimonial />
       <Pricing />
       <NewsLetters />
-      {/* <AvailableInMobile /> */}
+      <AvailableInMobile />
       <FAQs />
       {/* <Alltable /> */}
       <Footer />
