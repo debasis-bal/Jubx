@@ -6,7 +6,12 @@ const AvailableInMobile = () => {
         <h2 className="text-center text-base/7 font-semibold text-indigo-600">
           Hire/Get Hired Fast
         </h2>
-        <p className="mx-auto mt-2 max-w-lg text-balance text-center text-4xl font-semibold tracking-tight text-gray-950 sm:text-5xl">
+        <p
+          style={{
+            fontFamily: "Playfair Display,sans-serif",
+          }}
+          className="mx-auto mt-2 max-w-lg text-balance text-center text-4xl font-semibold tracking-tight text-gray-950 sm:text-5xl"
+        >
           Everything you need in one platform
         </p>
         <div className="mt-10 grid gap-4 sm:mt-16 lg:grid-cols-3 lg:grid-rows-2">
@@ -83,7 +88,7 @@ const AvailableInMobile = () => {
             <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.lg)+1px)] max-lg:rounded-b-[calc(2rem+1px)] lg:rounded-r-[calc(2rem+1px)]">
               <div className="px-8 pb-3 pt-8 sm:px-10 sm:pb-0 sm:pt-10">
                 <p className="mt-2 text-lg font-medium tracking-tight text-gray-950 max-lg:text-center">
-                Verified Profile
+                  Verified Profile
                 </p>
                 <p className="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">
                   Showcase your credentials confidently with a trusted and

@@ -5,95 +5,92 @@ function App() {
   const row1 = [
     {
       name: "Asst Sales manager",
-      like: "18k+jobs",
+      like: "200+ jobs",
     },
     {
       name: "Sales manager",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
     {
       name: "Sr sales manager",
-      like: "18k+jobs",
+      like: "50+ jobs",
     },
     {
       name: "Team leader Sales",
-      like: "18k+jobs",
+      like: "350+ jobs",
     },
     {
       name: "AGM - Sales",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
     {
       name: "DGM - Sales",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
     {
       name: "AVP - Sales",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
 
     {
       name: "VP - Sales",
-      like: "18k+jobs",
+      like: "50+ jobs",
     },
     {
       name: "Director - Sales",
-      like: "18k+jobs",
+      like: "50+ jobs",
     },
     {
       name: "Manager CRM",
-      like: "18k+jobs",
+      like: "200+ jobs",
     },
     {
       name: "Operations Head",
-      like: "18k+jobs",
+      like: "300+ jobs",
     },
   ];
   const row2 = [
-    {
-      name: "AGM - Sales",
-      like: "DGM - Sales",
-    },
+ 
     {
       name: "Digital Marketing",
-      like: "18k+jobs",
+      like: "500+ jobs",
     },
     {
       name: "Digital Marketing - Manager",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
     {
       name: "Digital Marketing - Sr Executive",
-      like: "18k+jobs",
+      like: "300+ jobs",
     },
     {
       name: "Digital Marketing - Head",
-      like: "18k+jobs",
+      like: "200+ jobs",
     },
     {
       name: "Cheif Marketing officer",
-      like: "18k+jobs",
+      like: "500+ jobs",
     },
     {
       name: "Executive - CRM",
-      like: "18k+jobs",
+      like: "300+ jobs",
     },
 
     {
       name: "Manager - CRM",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
     {
       name: "Operation Head",
-      like: "18k+jobs",
+      like: "100+ jobs",
     },
     {
       name: "Cheif Operations Officer",
-      like: "18k+jobs",
+      like: "200+ jobs",
     },
     {
       name: "Manager",
-      like: "18k+jobs",
+      like: "100 jobs",
     },
   ];
   //   const row1 = [
@@ -115,20 +112,55 @@ function App() {
   //   ];
 
   return (
+<<<<<<< HEAD
     <div>
+=======
+    <div
+     
+      className=" hidden lg:block"
+    >
+>>>>>>> 406ce86caa5fe41e916607e27adf6bb8d68cbb19
       <AppContainer>
         <Wrapper>
-          <Text>Explore Realstate Opertunities</Text>
-          <Note>
-            The world of real estate offers endless possibilities for those
-            looking to invest, build, or find their dream property
+          <Text
+            style={{
+              fontFamily: "Playfair Display,sans-serif",
+            }}
+          >
+            Unlock Limitless Sales Potential
+          </Text>
+          <Note className=" ">
+            Discover endless possibilities to grow your business, boost
+            conversions, and connect with your audience like never before.
           </Note>
+<<<<<<< HEAD
           <div >
             <Marquee>
               <MarqueeGroup>
                 {row1.map((el) => (
                   <ImageGroup>
                     <div
+=======
+          <Marquee
+            style={{
+              display: "flex",
+              gap: "20px",
+            }}
+            className="p-4"
+          >
+            <MarqueeGroup>
+              {row1.map((el) => (
+                <ImageGroup>
+                  <div
+                    style={{
+                      backgroundColor: "white",
+
+                      padding: "10px",
+                      borderRadius: "10px",
+                    }}
+                  >
+                    <h1
+>>>>>>> 406ce86caa5fe41e916607e27adf6bb8d68cbb19
                       style={{
                         backgroundColor: "white",
 
@@ -187,7 +219,7 @@ function App() {
 export default App;
 
 const AppContainer = styled.div`
-  width: 100vw;
+   
   height: 60vh;
   color: #000000;
 
