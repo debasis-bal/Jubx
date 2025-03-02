@@ -1,4 +1,6 @@
 import React from "react";
+import PerformanceImg from "../../assets/images/performanceImg.png"
+import SecurityImg from "../../assets/images/securityImg2.png"
 const AvailableInMobile = () => {
   return (
     <div className="bg-gray-50 py-24 sm:py-32">
@@ -52,11 +54,7 @@ const AvailableInMobile = () => {
                 </p>
               </div>
               <div className="flex flex-1 items-center justify-center px-8 max-lg:pb-12 max-lg:pt-10 sm:px-10 lg:pb-2">
-                <img
-                  className="w-full max-lg:max-w-xs"
-                  src="https://tailwindui.com/plus/img/component-images/bento-03-performance.png"
-                  alt=""
-                />
+              <img src={PerformanceImg} alt="" />
               </div>
             </div>
             <div className="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5 max-lg:rounded-t-[2rem]"></div>
@@ -74,11 +72,7 @@ const AvailableInMobile = () => {
                 </p>
               </div>
               <div className="flex flex-1 items-center [container-type:inline-size] max-lg:py-6 lg:pb-2">
-                <img
-                  className="h-[min(152px,40cqw)] object-cover"
-                  src="https://tailwindui.com/plus/img/component-images/bento-03-security.png"
-                  alt=""
-                />
+             <img src={SecurityImg} alt="" />
               </div>
             </div>
             <div className="pointer-events-none absolute inset-px rounded-lg shadow ring-1 ring-black/5"></div>

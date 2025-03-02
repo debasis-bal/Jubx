@@ -112,14 +112,7 @@ function App() {
   //   ];
 
   return (
-<<<<<<< HEAD
-    <div>
-=======
-    <div
-     
-      className=" hidden lg:block"
-    >
->>>>>>> 406ce86caa5fe41e916607e27adf6bb8d68cbb19
+    <div className="hidden lg:block">
       <AppContainer>
         <Wrapper>
           <Text
@@ -133,34 +126,12 @@ function App() {
             Discover endless possibilities to grow your business, boost
             conversions, and connect with your audience like never before.
           </Note>
-<<<<<<< HEAD
           <div >
             <Marquee>
               <MarqueeGroup>
                 {row1.map((el) => (
                   <ImageGroup>
                     <div
-=======
-          <Marquee
-            style={{
-              display: "flex",
-              gap: "20px",
-            }}
-            className="p-4"
-          >
-            <MarqueeGroup>
-              {row1.map((el) => (
-                <ImageGroup>
-                  <div
-                    style={{
-                      backgroundColor: "white",
-
-                      padding: "10px",
-                      borderRadius: "10px",
-                    }}
-                  >
-                    <h1
->>>>>>> 406ce86caa5fe41e916607e27adf6bb8d68cbb19
                       style={{
                         backgroundColor: "white",
 

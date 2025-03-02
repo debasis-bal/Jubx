@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Testimonial from "./Testimonial";
 import FAQs from "./Faq";
 import CollabLogos from "./CollabLogo";
 import Footer from "../Footer";
@@ -9,15 +8,17 @@ import Pricing from "./Pricing";
 import Steps3 from "./Steps3";
 import Navbarx from "../Navbar";
 import Jobslider from "./Jobslider1";
-import SlickList3 from "../Hompage/SlickSlider";
-import CandidateProfile from "../AllProfile/CandidateProfile";
-import InterviewLogin from "../InterviewLoginPage/InterviewLogin";
-import Interviewer from "../InterviewerStepper/Interviewer";
+
+import IMG1 from "../../assets/images/img1.jpeg";
+import IMG2 from "../../assets/images/img2.jpeg";
+import IMG3 from "../../assets/images/img3.jpeg";
+import IMG4 from "../../assets/images/img4.jpeg";
+import IMG5 from "../../assets/images/img5.jpeg";
+import "./CardStyle.css"
+import { LaptopMinimalCheck } from "lucide-react";
+
 import AvailableInMobile from "./MobileFriendly";
-import CreateJob from "../CreateJobProfile/CreateJob";
-import AssessmentPage from "../InterviewerStepper/Assessment";
-import Content from "../InterviewLoginPage/InterviewLogin";
-import Reviews from "./Reviews";
+ import SearchBarWithDropdown from "./DropdownStates";
 const Hompage = () => {
   const [val, setVal] = useState(0);
 
@@ -50,7 +51,6 @@ const Hompage = () => {
   return (
     <div>
       <Navbarx />
-      
 
       {/* <CreateJob /> */}
       {/* <CandidateProfile /> */}
@@ -97,83 +97,11 @@ const Hompage = () => {
             hire/get-hired
           </h2>
         </div>
-        <div
-          style={{
-            position: "absolute",
-
-            color: "white",
-            textAlign: "center",
-            // backgroundColor: "rgba(0, 0, 0, 0.5)", // for text background transparency
-
-            borderRadius: "10px",
-            // width: "80%",
-          }}
-          className="  top-[25%] md:top-[28%] lg:top-[34%]"
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              borderTopLeftRadius: 10,
-              borderTopRightRadius: 10,
-              backgroundColor: "white", // Just for visibility
-            }}
-            className="  max-w-7xl p-4"
-          >
-            {["Candidates", "Interviewers", "Employers"].map((item, idx) => (
-              <div
-                key={idx}
-                onClick={() => haldleChange(idx)}
-                style={{
-                  borderRadius: 5,
-                  // display: "flex",
-                  // flexDirection: "column",
-                  alignItems: "center",
-                  backgroundColor: val === idx ? PRIMARY_COLOR : "white",
-                  padding: "2px 25px",
-
-                  // backgroundColor: val === idx ? "black" : "white",
-                  // minWidth: 50, // Set a minimum width for each item to prevent them from collapsing
-                }}
-              >
-                <a
-                  href={idx !== 0 ? "/book-interview" : "/book-demo"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: "transparent",
-                    fontSize: 15,
-                    textAlign: "center",
-                    fontWeight: "450",
-                    color: val === idx ? "white" : "black",
-
-                    //  fontFamily: "sans-serif",
-                  }}
-                >
-                  {item}
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
 
         <div
           style={{
             position: "absolute",
             width: "100%",
-            background: "rgba(255, 255, 255, 0.1)" /* Semi-transparent white */,
-            backdropFilter: "blur(10px)" /* Blur effect */,
-            WebkitBackdropFilter: "blur(10px)" /* For Safari support */,
-            border: "1px solid rgba(255, 255, 255, 0.3)" /* Optional border */,
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-            borderBottomLeftRadius: "10px",
-            borderBottomRightRadius: "10px",
-            //  padding: "20px" /* Internal padding */,
-            color: "#ffffff" /* Text color */,
-            // "rgba(100, 89, 101, 0.8)" /* Color #645965 with 50% opacity */,
-
-            //  backgroundColor: "red", // Just for visibility
           }}
           className="  max-w-5xl mx-auto"
         >
@@ -182,6 +110,7 @@ const Hompage = () => {
             style={{ width: "100%", backgroundColor: "black" }}
           />
         </div>
+
         <div
           style={{
             position: "absolute",
@@ -190,7 +119,7 @@ const Hompage = () => {
 
             //  backgroundColor: "red", // Just for visibility
           }}
-          className=" top-[70%] lg:top-[64%]  "
+          className="top-[73%] lg:top-[70%]  "
         >
           <div className="relative flex-1 flex  items-center justify-center w-[50vw]    lg:flex">
             <div className="relative z-10 w-full  bg-transparent">
@@ -409,9 +338,9 @@ const Hompage = () => {
         </div>
       </div>
 
-      <Jobslider className="hidden lg:block" />
+      <Jobslider  />
       {/* <SlickList3 /> */}
-      <div className="p-4 mt-40 max-w-7xl mx-auto justify-center justify-items-center items-center grid grid-cols-1 md:grid-cols-2 gap-10 lg:grid-cols-3">
+      <div className="p-4 mt-20 max-w-7xl mx-auto justify-center justify-items-center items-center grid grid-cols-1 md:grid-cols-2 gap-10 lg:grid-cols-3">
         <div className="card">
           <div className="card__wrapper">
             <div className="card___wrapper-acounts">
@@ -447,7 +376,7 @@ const Hompage = () => {
             />
           </div>
         ))}
-      </div>
+      </div>
 
       <Steps3 />
 
