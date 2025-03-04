@@ -4,11 +4,9 @@ import Logo from "../../assets/images/Logo.png"; // Path to your image file
 import { useNavigate } from "react-router-dom";
 // import { useAuth } from "../../provider/AuthProvider";
 import adminContext from "../../context/AdminContext/AdminContext";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+ import "react-toastify/dist/ReactToastify.css";
 import { PRIMARY_COLOR } from "../../constant";
-import Navbar from "../Navbar";
-const CompanyLogin = () => {
+ const CompanyLogin = () => {
     const navigate = useNavigate();
     const context = useContext(adminContext);
     const { LoginUsers } = context;

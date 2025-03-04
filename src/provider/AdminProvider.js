@@ -1,7 +1,6 @@
 import { BASE_URL } from "../constant";
 import AdminContext from "../context/AdminContext/AdminContext";
-import { useState } from "react";
-import { toast } from "react-toastify";
+ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "../provider/AuthProvider";
 

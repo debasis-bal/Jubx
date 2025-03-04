@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CiUser } from "react-icons/ci";
-
+ 
 // Avatar with dropdown menu
 const AvatarMenue = () => {
   const [state, setState] = useState(false);
@@ -14,21 +13,9 @@ const AvatarMenue = () => {
     { title: "Chat", path: "/user/chat" },
   ];
 
-  const navigationEmployer = [
-    { title: "My Account", path: "/user/my-account-employer" },
-    { title: "My Bookmarks", path: "/user/my-bookmarks-employer" },
-    { title: "My Plan", path: "/user/my-plan-employer" },
+ 
 
-    { title: "Chat", path: "/user/chat" },
-  ];
-
-  const navigationInterviewer = [
-    { title: "My Account", path: "/user/my-account" },
-    { title: "My Bookmarks", path: "/user/my-bookmarks" },
-    { title: "My Plan", path: "/user/my-plan-employer" },
-
-    { title: "Chat", path: "/user/chat" },
-  ];
+ 
 
   useEffect(() => {
     const handleDropDown = (e) => {

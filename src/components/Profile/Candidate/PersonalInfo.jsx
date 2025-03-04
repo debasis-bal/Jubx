@@ -1,9 +1,7 @@
 import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import React, { useState, useEffect, useContext } from "react";
-import { Mail, UserRound } from "lucide-react";
-import { BASE_URL, IMAGE_PATH } from "../../../constant";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+ import { BASE_URL, IMAGE_PATH } from "../../../constant";
+ import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
 import adminContext from "../../../context/AdminContext/AdminContext";
 

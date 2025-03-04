@@ -1,9 +1,8 @@
 import { NavLink } from "react-router-dom";
-import {  FaUser, FaCity } from "react-icons/fa";
+import {  FaUser} from "react-icons/fa";
 import { useState } from "react";
 import { RiLogoutCircleRLine } from "react-icons/ri";
- import { FaBookmark } from "react-icons/fa";
-import { IoChatboxEllipses } from "react-icons/io5";
+ import { IoChatboxEllipses } from "react-icons/io5";
 
 import { AnimatePresence, motion } from "framer-motion";
  import "./styles.css";

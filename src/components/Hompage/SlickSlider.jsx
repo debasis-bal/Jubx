@@ -3,12 +3,11 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import kiran from "../../assets/images/kiran.png";
-import { PRIMARY_COLOR, SECONDARY_COLOR } from "../../constant";
-import MeetImg from "../../assets/images/eventsSwiperLeft-ot.png";
+ import MeetImg from "../../assets/images/eventsSwiperLeft-ot.png";
 import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 
 const SlickList3 = () => {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+  // const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const ImageList = [
     {

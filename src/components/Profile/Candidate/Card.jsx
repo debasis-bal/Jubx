@@ -4,8 +4,7 @@ import {
   Button,
   Card,
   CardBody,
-  Image,
-  CardHeader,
+   CardHeader,
   Typography,
 } from "@material-tailwind/react";
  import Img from "../../../assets/images/Prestige.png"

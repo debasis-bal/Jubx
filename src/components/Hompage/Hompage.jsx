@@ -22,11 +22,11 @@ import SearchBarWithDropdown from "./DropdownStates";
 import SlickList3 from "./SlickSlider";
 import CandidateSlider from "./CandidateSlider";
 const Hompage = () => {
-  const [val, setVal] = useState(0);
+  // const [val, setVal] = useState(0);
 
-  const haldleChange = (val) => {
-    setVal(val);
-  };
+  // const haldleChange = (val) => {
+  //   setVal(val);
+  // };
 
   const jobs_cat = [
     {
