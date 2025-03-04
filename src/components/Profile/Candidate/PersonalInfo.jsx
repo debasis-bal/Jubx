@@ -54,7 +54,7 @@ const PersonalInfo = () => {
   };
 
   const context = useContext(adminContext);
-  const { updateUser } = context;
+  const { UpdateUser } = context;
 
   const [data, setData] = useState({
     name: "",
@@ -158,9 +158,9 @@ const PersonalInfo = () => {
   };
 
   const updateUserX = async () => {
-    console.log("hiii")
+    console.log("hiii updatexx")
     try {
-      await updateUser({
+      await UpdateUser({
         data: data,
       });
     } catch (error) {
@@ -717,7 +717,7 @@ export default PersonalInfo;
 //   useEffect(() => {
 //     if (localStorage.getItem("token")) {
 //       const data = JSON.parse(localStorage.getItem("me"));
-      
+
 //       setData((prevData) => ({
 //         ...prevData,
 //         ...data,
@@ -725,7 +725,7 @@ export default PersonalInfo;
 //       if (data.image !== "") {
 //         loadImage(data.image);
 //       }
-//     }  
+//     }
 //   }, []);
 
 //   const [fileList, setFileList] = useState([]);
@@ -817,23 +817,18 @@ export default PersonalInfo;
 //     );
 //   };
 
-//   const updateUserX = async () => {
-//     console.log("hii")
-//     // console.log(data)
+//   const updateUserX = () => {
+//      // console.log(data)
 //     try {
-//       await UpdateUser({
-       
-//           name: data.name,
-//           email: data.email,
-//           phone: data.phone, 
-//           image: data.image, 
-//           address: data.address,
-//           id: data.id, 
-      
+//       UpdateUser({
+//         name: data.name,
+//         email: data.email,
+//         phone: data.phone,
+//         image: data.image,
+//         address: data.address,
+//         id: data.id,
 //       });
-//       toast.success("User updated successfully");
 //     } catch (error) {
-//       toast.error("Couldn't update user, Try again later");
 //       // Perform operations based on rejected error
 //     }
 //   };
@@ -844,7 +839,7 @@ export default PersonalInfo;
 //     <div className=" w-[85vw] lg:w-[83vw] p-6">
 //       <ToastContainer position="top-center" />
 
-//       <form onSubmit={handleSubmit}>
+//       <div>
 //         <div className="">
 //           <div className="border-b border-gray-900/10 pb-12">
 //             <h2 className="text-base/7 font-semibold text-gray-900">Profile</h2>
@@ -1046,13 +1041,13 @@ export default PersonalInfo;
 //         <div className="mt-6 flex items-center justify-end gap-x-6">
 //           <button
 //             type="submit"
-//             onClick={() => updateUserX()}
+//             onClick={updateUserX}
 //             className="rounded-md bg-[#6082B6] px-6 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
 //           >
 //             Update profile
 //           </button>
 //         </div>
-//       </form>
+//       </div>
 //     </div>
 //   );
 // };

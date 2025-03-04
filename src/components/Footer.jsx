@@ -601,7 +601,7 @@ const Footer = () => {
             className=" mx-0 sm:mx-[5vw] gap-5  flex items-center md:items-start mt-6 sm:mt-0 justify-center md:justify-start    text-gray-400"
           >
             <a
-              href="https://www.linkedin.com/company/homznoffiz/"
+              href="https://www.linkedin.com/company/jubs/about/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"
@@ -609,7 +609,7 @@ const Footer = () => {
               <FaLinkedinIn size={36} color="white" />
             </a>
             <a
-              href="https://www.instagram.com/homznoffiz/"
+              href="https://www.instagram.com/jubs.india/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"

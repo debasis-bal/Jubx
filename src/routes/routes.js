@@ -29,6 +29,9 @@ import CompanyDetails from "../components/Profile/Company/CompanyDetails";
 import CandidateCard from "../components/JobDetailsCard/CandidateCard";
 import CandidateDetails from "../components/JobDetailsCard/CandidateDetails";
 import CreateJob from "../components/CreateJobProfile/CreateJob";
+import CandidateLogin from "../components/Auth/CandidateLogin";
+import CompanyLogin from "../components/Auth/CompanyLogin";
+import InterviewerLogin from "../components/Auth/InterviewerLogin";
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -297,6 +300,18 @@ const Routes = (props) => {
     {
       path: "/login",
       element: <Login1 />,
+    },
+    {
+      path: "/candidate-login",
+      element: <CandidateLogin />,
+    },
+    {
+      path: "/company-login",
+      element: <CompanyLogin />,
+    },
+    {
+      path: "/interviewer-login",
+      element: <InterviewerLogin />,
     },
     {
       path: "/signup",
