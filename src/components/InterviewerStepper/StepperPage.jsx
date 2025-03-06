@@ -5,35 +5,27 @@ import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import TextField from "@mui/material/TextField";
 import InterviewerInfo from "./InterviewerInformation";
-import EmplomentExp from "./EmploymentExp";
-import { PRIMARY_COLOR } from "../../constant";
+import EmploymentExp from "./EmploymentExp";
 import EmployeeSkills from "./EmployeeSkills";
 import Assessment from "./Assessment";
+import { PRIMARY_COLOR } from "../../constant";
+
 const HorizontalLinearStepper = () => {
   const [activeStep, setActiveStep] = React.useState(0);
 
   const steps = [
     "Employee Information",
-    "Employmee Exp",
+    "Employment Experience",
     "Employee Skills",
     "Assessment",
   ];
 
   const stepContent = [
-    <div>
-      <InterviewerInfo />
-    </div>,
-    <div>
-      <EmplomentExp />
-    </div>,
-    <div>
-      <EmployeeSkills />
-    </div>,
-    <div>
-      <Assessment />
-    </div>,
+    <InterviewerInfo />,
+    <EmploymentExp />,
+    <EmployeeSkills />,
+    <Assessment />,
   ];
 
   const handleNext = () => {
@@ -49,68 +41,73 @@ const HorizontalLinearStepper = () => {
   };
 
   return (
-    <div
-      className="w-full max-w-7xl mx-auto "
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        marginTop: "40px",
-      }}
-    >
-      <Box sx={{ width: "70%" }}>
-        <Stepper activeStep={activeStep}>
+    <div className="flex justify-center mt-10 w-full">
+      <Box className="w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        <Stepper activeStep={activeStep} alternativeLabel>
           {steps.map((label) => (
             <Step key={label}>
               <StepLabel>{label}</StepLabel>
             </Step>
           ))}
         </Stepper>
-        {activeStep === steps.length ? (
-          <React.Fragment>
-            <Typography sx={{ mt: 2, mb: 1 }}>
-              All steps completed - you&apos;re finished
-            </Typography>
-            <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
-              <Box sx={{ flex: "1 1 auto" }} />
-              <Button onClick={handleReset}>Reset</Button>
-            </Box>
-          </React.Fragment>
-        ) : (
-          <React.Fragment>
-            <Typography sx={{ mt: 2, mb: 1 }}>{steps[activeStep]}</Typography>
-             <div>{stepContent[activeStep]}</div>
-            <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
-              <Button
-                style={{
-                  border: `2px solid ${PRIMARY_COLOR}`,
-                  padding: "10px 40px",
-                  backgroundColor: "white",
-                  color: PRIMARY_COLOR,
-                  borderRadius: "10px",
-                }}
-                color="inherit"
-                disabled={activeStep === 0}
-                onClick={handleBack}
-                sx={{ mr: 1 }}
-              >
-                Save & Back
-              </Button>
-              <Box sx={{ flex: "1 1 auto" }} />
-              <Button
-                style={{
-                  border: `2px solid ${PRIMARY_COLOR}`,
-                  padding: "10px 40px",
-                  backgroundColor: PRIMARY_COLOR,
-                  color: "white",
-                  borderRadius: "10px",
-                }}
-                onClick={handleNext}
-              >
-                {activeStep === steps.length - 1 ? "Finish" : "Save & continue"}
-              </Button>
-            </Box>
-          </React.Fragment>
-        )}
+        <div className="mt-6">
+          {activeStep === steps.length ? (
+            <>
+              <Typography className="text-center text-lg font-semibold">
+                All steps completed - you're finished
+              </Typography>
+              <div className="flex justify-center mt-4">
+                <Button
+                  className="border border-gray-500 px-6 py-2 rounded-lg"
+                  onClick={handleReset}
+                >
+                  Reset
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <Typography className="text-center text-lg font-semibold mb-4">
+                {steps[activeStep]}
+              </Typography>
+              <div className="w-full flex justify-center">
+                {stepContent[activeStep]}
+              </div>
+              <div className="flex justify-between mt-6">
+                <Button
+                  style={{
+                    border: "2px solid #2a5297",
+                    padding: "8px 24px", // px-6 (24px) and py-2 (8px)
+                    backgroundColor: "white", // Assuming you have a CSS variable for primary
+                    color: PRIMARY_COLOR,
+                    borderRadius: "8px",
+                  }}
+                  // className="border-2  px-6 py-2 bg-white text-primary rounded-lg"
+                  disabled={activeStep === 0}
+                  onClick={handleBack}
+                >
+                  Save & Back
+                </Button>
+                <Button
+                  style={{
+                    borderWidth: "2px",
+                    borderColor: "#60a5fa", // equivalent to blue-400 in Tailwind
+                    padding: "8px 24px", // px-6 (24px) and py-2 (8px)
+                    backgroundColor: PRIMARY_COLOR, // Assuming you have a CSS variable for primary
+                    color: "white",
+                    borderRadius: "8px",
+                  }}
+                  // className="border-2 border-blue-400 px-6 py-2 bg-primary text-white rounded-lg"
+                  onClick={handleNext}
+                >
+                  {activeStep === steps.length - 1
+                    ? "Finish"
+                    : "Save & Continue"}
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
       </Box>
     </div>
   );

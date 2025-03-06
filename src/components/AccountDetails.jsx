@@ -54,6 +54,7 @@ const AccountDetails = () => {
     setFileList(newFileList);
     console.log(newFileList);
   };
+  
   const loadImage = (imageUrl) => {
     setFileList([
       {

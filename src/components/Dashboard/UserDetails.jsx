@@ -477,7 +477,7 @@ const UserDetails = ({ userx }) => {
 
             <div className="flex flex-col  justify-center items-center lg:justify-end lg:items-end">
               <h1 style={{ color: "white" }} className="text-md mt-2 text-end">
-                +91 8884769695
+                +91 98802 69695
               </h1>
 
               <h1

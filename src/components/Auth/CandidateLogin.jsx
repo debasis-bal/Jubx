@@ -63,7 +63,7 @@ import { PRIMARY_COLOR } from "../../constant";
                   style={{
                     color: PRIMARY_COLOR,
                   }}
-                  href="/signup"
+                  href="/candidate-signup"
                   className="font-medium  "
                 >
                   Sign up

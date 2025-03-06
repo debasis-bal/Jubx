@@ -11,11 +11,14 @@ import { PRIMARY_COLOR } from "../../constant";
 import CommunityRound from "./CommunityRound";
 import BehaviouralRound from "./BehaviouralRound";
 import CompleteImg from "../../assets/images/completeImg.png";
+import { useMediaQuery } from "@mui/material";
 
 const AssessmentStepper = () => {
   const [activeStep, setActiveStep] = React.useState(0);
-  const [score, setScore] = React.useState(0); // State for score
-  const [error, setError] = React.useState(false); // State for showing retake message
+  const [score, setScore] = React.useState(0);
+  const [error, setError] = React.useState(false);
+
+  const isSmallScreen = useMediaQuery("(max-width: 1024px)");
 
   const steps = [
     "Technical section",
@@ -24,19 +27,17 @@ const AssessmentStepper = () => {
   ];
 
   const stepContent = [
-    <TechnicalRound setScore={setScore} />,
-    <CommunityRound setScore={setScore} />,
+    <TechnicalRound setScore={setScore} />, 
+    <CommunityRound setScore={setScore} />, 
     <BehaviouralRound setScore={setScore} />,
   ];
 
   const handleNext = () => {
     if (score >= 6) {
-      // Proceed to the next step if the score is 6 or more
       setError(false);
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
-      setScore(0); // Reset score for the next section
+      setScore(0);
     } else {
-      // Show retake message if the score is less than 6
       setError(true);
     }
   };
@@ -49,7 +50,7 @@ const AssessmentStepper = () => {
   const handleReset = () => {
     setError(false);
     setActiveStep(0);
-    setScore(0); // Reset score
+    setScore(0);
   };
 
   const progress = Math.min((activeStep / steps.length) * 100, 100);
@@ -57,28 +58,18 @@ const AssessmentStepper = () => {
   return (
     <div
       className="w-full max-w-7xl mx-auto"
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        marginTop: "40px",
-      }}
+      style={{ display: "flex", justifyContent: "center", marginTop: "40px", flexDirection: isSmallScreen ? "column" : "row" }}
     >
       <Box
         sx={{
-          width: "15vw",
-          marginRight: "20px",
+          width: isSmallScreen ? "90vw" : "15vw",
+          marginRight: isSmallScreen ? "0px" : "20px",
           backgroundColor: "#f9f9f9",
           borderRadius: "10px",
           padding: "20px",
         }}
       >
-        <Box
-          sx={{
-            position: "relative",
-            marginBottom: "20px",
-            padding: "10px 0",
-          }}
-        >
+        <Box sx={{ position: "relative", marginBottom: "20px", padding: "10px 0" }}>
           <LinearProgress
             variant="determinate"
             value={progress}
@@ -107,7 +98,7 @@ const AssessmentStepper = () => {
         </Box>
 
         <h1>Complete all assessments</h1>
-        <Stepper activeStep={activeStep} orientation="vertical">
+        <Stepper activeStep={activeStep} orientation={isSmallScreen ? "horizontal" : "vertical"}>
           {steps.map((label) => (
             <Step key={label}>
               <StepLabel>{label}</StepLabel>
@@ -118,78 +109,47 @@ const AssessmentStepper = () => {
 
       <Box
         sx={{
-          width: "45vw",
+          width: isSmallScreen ? "90vw" : "45vw",
           padding: "20px",
           border: "1px solid #ddd",
           borderRadius: "8px",
           backgroundColor: "#f9f9f9",
+          marginTop: isSmallScreen ? "20px" : "0px",
         }}
       >
         {activeStep < steps.length ? (
-          <React.Fragment>
+          <>
             {stepContent[activeStep]}
             {error && (
-              <Typography
-                sx={{
-                  color: "red",
-                  marginTop: "10px",
-                  textAlign: "center",
-                }}
-              >
+              <Typography sx={{ color: "red", marginTop: "10px", textAlign: "center" }}>
                 You need a minimum score of 6 to proceed. Please retake this step.
               </Typography>
             )}
-          
-          </React.Fragment>
+          </>
         ) : (
-          <React.Fragment>
-            <Typography variant="h5" sx={{ mb: 2 }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
+          <>
+            <Typography variant="h5" sx={{ mb: 2, textAlign: "center" }}>
+              You have successfully completed all assessments!
+            </Typography>
+            <div style={{ display: "flex", flexDirection: isSmallScreen ? "column" : "row", alignItems: "center", justifyContent: "center" }}>
+              <Typography
+                sx={{
+                  width: isSmallScreen ? "90%" : "15vw",
+                  textAlign: "center",
+                  fontSize: "20px",
+                  color: PRIMARY_COLOR,
+                  fontWeight: "bold",
                 }}
               >
-                <div
-                  style={{
-                    height: "30vh",
-                    width: "30vw",
-                    borderRadius: "20px",
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "15vw",
-                      height: "30vh",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      textAlign: "center",
-                      fontSize: "20px",
-                      color: PRIMARY_COLOR,
-                      fontWeight: "bold",
-                    }}
-                  >
-                    You have successfully completed all assessments!
-                  </div>
-                  <img
-                    style={{
-                      height: "30vh",
-                      width: "30vw",
-                      borderRadius: "20px",
-                      objectFit: "cover",
-                    }}
-                    src={CompleteImg}
-                    alt="Completed"
-                  />
-                </div>
-              </div>
-            </Typography>
-            <Box sx={{ display: "flex", justifyContent: "center" }}>
+                You have successfully completed all assessments!
+              </Typography>
+              <img
+                style={{ height: "30vh", width: isSmallScreen ? "90vw" : "30vw", borderRadius: "20px", objectFit: "cover" }}
+                src={CompleteImg}
+                alt="Completed"
+              />
+            </div>
+            <Box sx={{ display: "flex", justifyContent: "center", marginTop: "20px" }}>
               <Button
                 style={{
                   border: `2px solid ${PRIMARY_COLOR}`,
@@ -203,7 +163,7 @@ const AssessmentStepper = () => {
                 Reset Assessment
               </Button>
             </Box>
-          </React.Fragment>
+          </>
         )}
       </Box>
     </div>

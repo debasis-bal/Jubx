@@ -10,49 +10,49 @@ const CandidateSlider = () => {
     {
       cover_image: kiran,
       name: "Debasis Das",
-      company: "TCS",
+      company: "RE/MAX",
       role: "Sales Manager",
       YOE: "2Year",
     },
     {
       cover_image: kiran,
       name: "Kiran Nayak",
-      company: "TCS",
+      company: "Zillow Group",
       role: "Sales Executive",
       YOE: "2.5Year",
     },
     {
       cover_image: kiran,
       name: "Rajesh Lenka",
-      company: "TCS",
+      company: "Keller Williams Realty",
       role: "Team Leader Sales",
       YOE: "3Year",
     },
     {
       cover_image: kiran,
       name: "Kishor Parida",
-      company: "TCS",
+      company: "CBRE Group",
       role: "Sr Sales manager",
       YOE: "2Year",
     },
     {
       cover_image: kiran,
       name: "Sidhartha",
-      company: "TCS",
+      company: "JLL",
       role: "Team leader",
       YOE: "1Year",
     },
     {
       cover_image: kiran,
       name: "Viswajeet Rout",
-      company: "TCS",
+      company: "Cushman & Wakefield",
       role: "Executive CRM",
       YOE: "3Year",
     },
     {
       cover_image: kiran,
       name: "Anshuman jena",
-      company: "TCS",
+      company: "Colliers International",
       role: "Channel Sales Head",
       YOE: "3Year",
     },
@@ -128,7 +128,7 @@ const CandidateSlider = () => {
 
       <div className="flex flex-col lg:flex-row justify-center items-center gap-4 bg-[#E3EFF9] p-5 lg:p-10 min-h-[50vh]">
         <div className="hidden lg:flex flex-col justify-center w-[20%] rounded-lg">
-          <div className="max-w-sm p-4 bg-[#1848A0] rounded-lg shadow-lg h-[45vh] flex flex-col items-center">
+          <div className="max-w-sm p-4 bg-[#1848A0] rounded-lg shadow-lg h-[auto] flex flex-col items-center">
             <img
               className="h-[150px] w-[255px] object-contain rounded-md"
               src={MeetImg}
@@ -175,17 +175,17 @@ const CandidateSlider = () => {
                 className="flex items-center justify-center p-5 "
               >
                 <div className="w-full max-w-md h-auto   px-6 pt-6 pb-4 text-gray-800 bg-white rounded-lg shadow-lg dark:bg-gray-800 dark:text-gray-50">
-                  <div className="flex gap-6">
+                  <div className="flex gap-6 flex-col 2xl:flex-row">
                     <img
                       className="h-[90px] w-[90px] object-cover rounded-md"
                       src={project.cover_image}
                       alt="Project"
                     />
                     <div>
-                      <h3 className="text-2xl font-semibold text-gray-800">
+                      <h3 className="text-xl font-semibold text-gray-800">
                         {project.name}
                       </h3>
-                      <h3 className="text-lg text-gray-600">{project.role}</h3>
+                      <h3 className="text-md text-gray-600">{project.role}</h3>
                       <h3 className="text-md text-gray-500">
                         {project.company}
                       </h3>

@@ -35,7 +35,7 @@ const ContactForm = () => {
       </div>
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-          Interviewer Information
+          Employee Information
         </h2>
         <p className="mt-2 text-lg text-gray-600">
           This information will help us assess the candidate's suitability and ensure the interview process runs smoothly. Ensure accuracy to help us record the correct information.

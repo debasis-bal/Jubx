@@ -1,12 +1,74 @@
+"use client";
 import React from "react";
 import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import { Tabs } from "@chakra-ui/react";
-import Demo from "./switches";
+
 import Demo1 from "./Jobtype";
 import Demo2 from "./Employementtype";
 import Demo3 from "./Prefferedtype";
 
+import jubsContext from "../../context/JUBSContext/JUBSContext";
+
+import { SegmentedControl } from "../ui/segmented-control";
+import { useState, useContext } from "react";
+import { Provider } from "../ui/provider";
 const CreateJob = () => {
+  const context = useContext(jubsContext);
+  const { addJub } = context;
+
+  const [data, setData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    image: "",
+    age: 0,
+    gender: "",
+    address: "",
+    language: "",
+    experience: 0,
+
+    mid: 13,
+    job_title: "",
+    category: "",
+    jd: "",
+    benifits: "",
+    address: "",
+    latitude: 0.0,
+    longitude: 0.0,
+    min_pay: 0,
+    max_pay: 0,
+    skills: '',
+    official_notification: '{"data": []}',
+    emp_type: "",
+    work_mode: "",
+    experience_level: "",
+    years_of_experience: 0,
+    city: "",
+    state: "",
+    country: "",
+    applicants: "{}",
+  });
+
+  const handleData = (key, value) => {
+    setData((prevItem) => ({
+      ...prevItem,
+      [key]: value,
+    }));
+  };
+
+  const updateUserX = async () => {
+    try {
+      await addJub({
+        data: data,
+      });
+    } catch (error) {
+      // Perform operations based on rejected error
+    }
+  };
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
   return (
     <div
       style={{
@@ -18,34 +80,33 @@ const CreateJob = () => {
         <div className="space-y-12">
           <div className="border-b border-gray-900/10 pb-12">
             <h2 className="text-base/7 font-semibold text-gray-900">
-              Personal Information
+              Basic Information
             </h2>
 
-            <p className="mt-1 text-sm/6 text-gray-600">
-              Use a permanent address where you can receive mail.
+            <p className="mt-1 text-sm/6 text-gray-600 max-w-2xl">
+              "Please provide your basic details to proceed with the job
+              application. This section includes essential information and key
+              identifiers required for the hiring process."
             </p>
 
-            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-              <div className="sm:col-span-3">
-                <label  
+            <div className="mt-10 flex flex-col gap-6">
+              <div className="">
+                <label
                   htmlFor="first-name"
                   className="block text-sm font-medium text-gray-900"
                 >
                   Job Title:-
                 </label>
-                {/* <div className="mt-2">
-                  <input
-                    id="first-name"
-                    name="first-name"
-                    type="text"
-                    autoComplete="given-name"
-                    className="block w-full sm:w-[20vw] md:w-[20vw] lg:w-[15vw] rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
-                  />
-                </div> */}
-                <input style={{borderRadius:"5px"}} type="text" name="" />
+                <input
+                  id="job-title"
+                  name="job-title"
+                  type="text"
+                  placeholder="DGM Sales"
+                  className="block w-full mt-2 rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                />
               </div>
 
-              <div className="sm:col-span-4">
+              <div className="">
                 <label
                   htmlFor="email"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -53,11 +114,17 @@ const CreateJob = () => {
                   Job category:-
                 </label>
                 <div>
-                  <Demo />
+                  <Provider>
+                    <SegmentedControl
+                      value={value}
+                      onValueChange={(e) => setValue(e.value)}
+                      items={["Sales", "Digital marketing"]}
+                    />
+                  </Provider>
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="salary-range"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -87,7 +154,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="email"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -99,7 +166,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="email"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -111,7 +178,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="email"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -123,7 +190,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-3 w-full md:w-[30vw]">
+              <div className="  ">
                 <label
                   htmlFor="experience"
                   className="block text-sm font-medium text-gray-900"
@@ -149,7 +216,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="country"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -166,7 +233,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="country"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -183,7 +250,7 @@ const CreateJob = () => {
                 </div>
               </div>
 
-              <div className="sm:col-span-4">
+              <div className=" ">
                 <label
                   htmlFor="official-notification"
                   className="block text-sm font-medium text-gray-900"
@@ -200,58 +267,131 @@ const CreateJob = () => {
                   />
                 </div>
               </div>
-
-              <div className="sm:col-span-2 sm:col-start-1">
-                <label
-                  htmlFor="city"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  City
-                </label>
-                <div className="mt-2">
-                  <input
-                    id="city"
-                    name="city"
-                    type="text"
-                    autoComplete="address-level2"
-                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                  />
+              <div className="">
+                <div className="border-none border-gray-900/10">
+                  <h2 className="text-base/7 font-semibold text-gray-900">
+                    Enter Location Information
+                  </h2>
+                  <p className="mt-1 text-sm/6 text-gray-600">
+                    "Kindly fill in your corporate office address, ensuring it
+                    includes the full location details such as street, city,
+                    state, and postal code."
+                  </p>
+                            
                 </div>
-              </div>
+                <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                  <div className=" ">
+                    <label
+                      htmlFor="city"
+                      className="block text-sm/6 font-medium text-gray-900"
+                    >
+                      Enter City
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        id="city"
+                        name="city"
+                        type="text"
+                        placeholder="Bengaluru"
+                        autoComplete="address-level2"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                      />
+                    </div>
+                  </div>
 
-              <div className="sm:col-span-2">
-                <label
-                  htmlFor="region"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  State
-                </label>
-                <div className="mt-2">
-                  <input
-                    id="region"
-                    name="region"
-                    type="text"
-                    autoComplete="address-level1"
-                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                  />
-                </div>
-              </div>
+                  <div className=" ">
+                    <label
+                      htmlFor="region"
+                      className="block text-sm/6 font-medium text-gray-900"
+                    >
+                      Enter State
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        id="region"
+                        name="region"
+                        type="text"
+                        placeholder="Karnataka"
+                        autoComplete="address-level1"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                      />
+                    </div>
+                  </div>
 
-              <div className="sm:col-span-2">
-                <label
-                  htmlFor="postal-code"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Country
-                </label>
-                <div className="mt-2">
-                  <input
-                    id="postal-code"
-                    name="postal-code"
-                    type="text"
-                    autoComplete="postal-code"
-                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                  />
+                  <div className=" ">
+                    <label
+                      htmlFor="postal-code"
+                      className="block text-sm/6 font-medium text-gray-900"
+                    >
+                      Enter Country
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        id="postal-code"
+                        name="postal-code"
+                        type="text"
+                        placeholder="India"
+                        autoComplete="postal-code"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                      />
+                    </div>
+                  </div>
+                  <div className=" ">
+                    <label
+                      htmlFor="city"
+                      className="block text-sm/6 font-medium text-gray-900"
+                    >
+                      Enter Address
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        id="city"
+                        name="city"
+                        type="text"
+                        placeholder="koramongala, Bengaluru, India"
+                        autoComplete="address-level2"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                      />
+                    </div>
+                  </div>
+
+                  <div className=" ">
+                    <label
+                      htmlFor="region"
+                      className="block text-sm/6 font-medium text-gray-900"
+                    >
+                      Enter Latitude
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        id="region"
+                        name="region"
+                        type="number"
+                        placeholder="12.345677"
+                        autoComplete="address-level1"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                      />
+                    </div>
+                  </div>
+
+                  <div className=" ">
+                    <label
+                      htmlFor="postal-code"
+                      className="block text-sm/6 font-medium text-gray-900"
+                    >
+                      Enter Longitude
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        id="postal-code"
+                        name="postal-code"
+                        type="number"
+                        placeholder="72.565548"
+                        autoComplete="postal-code"
+                        className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
