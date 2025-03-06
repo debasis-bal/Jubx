@@ -5,8 +5,7 @@ import { PRIMARY_COLOR } from "../constant";
 import AnimatedGradientTextDemo from "./Refferal/TextAnimatedButton";
 
 import {
-  ChevronDown,
-  CalendarCheck,
+   CalendarCheck,
   Star,
   ShieldCheck,
   Wallet,
@@ -14,23 +13,11 @@ import {
   Brain,
   NotepadTextDashed,
   NotebookPen,
-  Search,
-  BookOpenText,
-  Eye,
-  GraduationCap,
-  Calculator,
-  SquareUserRound,
-  UsersRound,
+ 
   UserRoundCheck,
   Wrench,
   CalendarClock,
-  LayoutDashboard,
-  ListVideo,
-  Settings2,
-  MonitorCog,
-  TrendingUpDown,
-  Headset,
-  SlidersHorizontal,ChevronRight
+  ChevronRight
 } from "lucide-react";
 
 const Navbarx = () => {

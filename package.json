@@ -10,7 +10,7 @@
     "@headlessui/react": "^2.2.0",
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^3.9.1",
-    "@material-tailwind/react": "^2.1.10",
+    "@material-tailwind/react": "^2.0.5",
     "@mui/icons-material": "^5.16.6",
     "@mui/material": "^5.16.6",
     "@radix-ui/react-dialog": "^1.1.4",
@@ -56,6 +56,10 @@
     "swiper": "^11.1.15",
     "web-vitals": "^4.2.4"
   },
+  "overrides": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
@@ -81,6 +85,7 @@
     ]
   },
   "devDependencies": {
+    "ajv": "^7.2.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17"

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Testimonial from "./Testimonial";
 import FAQs from "./Faq";
 import CollabLogos from "./CollabLogo";
 import Footer from "../Footer";
@@ -9,24 +8,34 @@ import Pricing from "./Pricing";
 import Steps3 from "./Steps3";
 import Navbarx from "../Navbar";
 import Jobslider from "./Jobslider1";
+<<<<<<< HEAD
  
 import AvailableInMobile from "./MobileFriendly";
  
 import { LaptopMinimalCheck } from "lucide-react";
 import { PRIMARY_COLOR } from "../../constant";
 import SearchBarWithDropdown from "./DropdownStates";
+=======
+
+>>>>>>> 39c208439db27f28e983eb1ba09d371940e33873
 import IMG1 from "../../assets/images/img1.jpeg";
 import IMG2 from "../../assets/images/img2.jpeg";
 import IMG3 from "../../assets/images/img3.jpeg";
 import IMG4 from "../../assets/images/img4.jpeg";
 import IMG5 from "../../assets/images/img5.jpeg";
 import "./CardStyle.css";
-const Hompage = () => {
-  const [val, setVal] = useState(0);
+import { LaptopMinimalCheck } from "lucide-react";
 
-  const haldleChange = (val) => {
-    setVal(val);
-  };
+import AvailableInMobile from "./MobileFriendly";
+import SearchBarWithDropdown from "./DropdownStates";
+import SlickList3 from "./SlickSlider";
+import CandidateSlider from "./CandidateSlider";
+const Hompage = () => {
+  // const [val, setVal] = useState(0);
+
+  // const haldleChange = (val) => {
+  //   setVal(val);
+  // };
 
   const jobs_cat = [
     {
@@ -61,29 +70,24 @@ const Hompage = () => {
       <div
         style={{
           position: "relative",
-          // backgroundImage: `url(${Slider1})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          //backgroundColor: PRIMARY_COLOR,
           backgroundColor: "#b5c7e0",
         }}
-        className="h-[70vh] mb-[90vh]  sm:mb-[80vh] lg:mb-[20vh] "
+        className="h-[70vh] mb-[90vh] sm:mb-[60vh] md:mb-[40vh] lg:mb-[50vh] "
       >
         <div
           style={{
             position: "absolute",
-            // top: "20%",
             left: "50%",
             transform: "translate(-50%, -50%)",
             color: "white",
             textAlign: "center",
-            // backgroundColor: "rgba(0, 0, 0, 0.5)", // for text background transparency
             padding: "20px",
             borderRadius: "10px",
-            // width: "80%",
           }}
           className="w-full top-[12%] md:top-[18%]"
         >
@@ -99,100 +103,177 @@ const Hompage = () => {
             hire/get-hired
           </h2>
         </div>
+
         <div
           style={{
             position: "absolute",
-
-            color: "white",
-            textAlign: "center",
-            // backgroundColor: "rgba(0, 0, 0, 0.5)", // for text background transparency
-
-            borderRadius: "10px",
-            // width: "80%",
+            width: "100%",
           }}
-          className="  top-[25%] md:top-[28%] lg:top-[34%]"
+          className="  max-w-5xl mx-auto"
+        >
+          <SearchBarWithDropdown
+            style={{ width: "100%", backgroundColor: "black" }}
+          />
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            top: "80%",
+          }}
+          className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto gap-y-10 gap-x-20 px-10  "
         >
           <div
             style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              borderTopLeftRadius: 10,
-              borderTopRightRadius: 10,
-              backgroundColor: "white", // Just for visibility
+              borderRadius: "10px",
+              padding: "20px",
+
+              textAlign: "center",
+              zIndex: 2,
             }}
-            className="  max-w-7xl p-4"
+            className="flex  w-full lg:mt-10 bg-white  hover:bg-blue-50 justify-center items-center flex-col  border border-blue-300 border-1"
           >
-            {["Candidates", "Interviewers", "Employers"].map((item, idx) => (
-              <div
-                key={idx}
-                onClick={() => haldleChange(idx)}
-                style={{
-                  borderRadius: 5,
-                  // display: "flex",
-                  // flexDirection: "column",
-                  alignItems: "center",
-                  backgroundColor: val === idx ? PRIMARY_COLOR : "white",
-                  padding: "2px 25px",
+            <LaptopMinimalCheck />
+            <h2
+              style={{
+                marginTop: "10px",
+                fontWeight: 600,
 
-                  // backgroundColor: val === idx ? "black" : "white",
-                  // minWidth: 50, // Set a minimum width for each item to prevent them from collapsing
-                }}
-              >
-                <a
-                  href={idx !== 0 ? "/book-interview" : "/book-demo"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: "transparent",
-                    fontSize: 15,
-                    textAlign: "center",
-                    fontWeight: "450",
-                    color: val === idx ? "white" : "black",
+                fontFamily: "Playfair Display, sans-serif",
+              }}
+              className="text-xl md:text-2xl"
+            >
+              Candidates
+            </h2>
 
-                    //  fontFamily: "sans-serif",
-                  }}
-                >
-                  {item}
-                </a>
-              </div>
-            ))}
+            <p
+              style={{
+                margin: "10px 0px",
+                fontWeight: 500,
+                paddingLeft: 25,
+                paddingRight: 25,
+                fontFamily: "Poppins, sans-serif",
+                color: "#5f6063",
+              }}
+              className="text-sm"
+            >
+              Find your ideal job from our extensive listings, tailored to your
+              skills and preferences.
+            </p>
+            <a
+              href="/"
+              style={{
+                fontSize: 14,
+                fontFamily: "Poppins, sans-serif",
+              }}
+              className="text-sm md:text-xl flex items-center mt-10 mb-4 justify-center gap-x-1 py-2 px-4 text-black font-medium rounded-md border-black border-2 md:inline-flex"
+            >
+              BROWSE JUBS LISTING
+            </a>
+          </div>
+
+          <div
+            style={{
+              borderRadius: "10px",
+              padding: "20px",
+
+              textAlign: "center",
+              zIndex: 2,
+            }}
+            className="flex  w-full bg-white  hover:bg-blue-50  justify-center items-center flex-col   border border-blue-300 border-1"
+          >
+            <LaptopMinimalCheck />
+            <h2
+              style={{
+                marginTop: "10px",
+                fontWeight: 600,
+                fontFamily: "Playfair Display, sans-serif",
+              }}
+              className="text-xl md:text-2xl"
+            >
+              Interviewers
+            </h2>
+
+            <p
+              style={{
+                margin: "10px 0px",
+                fontWeight: 500,
+                paddingLeft: 25,
+                paddingRight: 25,
+                fontFamily: "Poppins, sans-serif",
+                color: "#5f6063",
+              }}
+              className="text-sm"
+            >
+              Discover top talent from our extensive candidate pool, tailored to
+              your hiring needs.
+            </p>
+            <a
+              href="/"
+              style={{
+                fontSize: 14,
+                fontFamily: "Poppins, sans-serif",
+              }}
+              className="text-sm md:text-xl flex items-center mt-10 mb-4 justify-center gap-x-1 py-2 px-4 text-black font-medium rounded-md border-black border-2 md:inline-flex"
+            >
+              OUTSOURCE INTERVIEWERS
+            </a>
+          </div>
+
+          <div
+            style={{
+              borderRadius: "10px",
+              padding: "20px",
+
+              textAlign: "center",
+              zIndex: 2,
+            }}
+            className="flex w-full bg-white  hover:bg-blue-50 lg:mt-10 justify-center items-center flex-col   border border-blue-300 border-1"
+          >
+            <LaptopMinimalCheck />
+            <h2
+              style={{
+                marginTop: "10px",
+                fontWeight: 600,
+                fontFamily: "Playfair Display, sans-serif",
+              }}
+              className="text-xl md:text-2xl"
+            >
+              Employers
+            </h2>
+
+            <p
+              style={{
+                margin: "10px 0px",
+                fontWeight: 500,
+                paddingLeft: 25,
+                paddingRight: 25,
+                fontFamily: "Poppins, sans-serif",
+                color: "#5f6063",
+              }}
+              className="text-sm"
+            >
+              Post your job openings effortlessly and connect with top talent to
+              build your dream team.
+            </p>
+            <a
+              href="/"
+              style={{
+                fontSize: 14,
+                fontFamily: "Poppins, sans-serif",
+              }}
+              className="text-sm md:text-xl flex items-center mt-10 mb-4 justify-center gap-x-1 py-2 px-4 text-black font-medium rounded-md border-black border-2 md:inline-flex"
+            >
+              LIST MY JUB
+            </a>
           </div>
         </div>
 
         <div
           style={{
             position: "absolute",
-            width: "100%",
-            background: "rgba(255, 255, 255, 0.1)" /* Semi-transparent white */,
-            backdropFilter: "blur(10px)" /* Blur effect */,
-            WebkitBackdropFilter: "blur(10px)" /* For Safari support */,
-            border: "1px solid rgba(255, 255, 255, 0.3)" /* Optional border */,
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-            borderBottomLeftRadius: "10px",
-            borderBottomRightRadius: "10px",
-            //  padding: "20px" /* Internal padding */,
-            color: "#ffffff" /* Text color */,
-            // "rgba(100, 89, 101, 0.8)" /* Color #645965 with 50% opacity */,
-
-            //  backgroundColor: "red", // Just for visibility
           }}
-          className="  max-w-5xl mx-auto"
-        >
-          <SearchBarWithDropdown
-            //onDataReceived={handleDataReceived}
-            style={{ width: "100%", backgroundColor: "black" }}
-          />
-        </div>
-        <div
-          style={{
-            position: "absolute",
-
-            // "rgba(100, 89, 101, 0.8)" /* Color #645965 with 50% opacity */,
-
-            //  backgroundColor: "red", // Just for visibility
-          }}
-          className=" top-[70%] lg:top-[64%]  "
+          className="top-[73%] lg:top-[70%]  "
         >
           <div className="relative flex-1 flex  items-center justify-center w-[50vw]    lg:flex">
             <div className="relative z-10 w-full  bg-transparent">
@@ -228,192 +309,25 @@ const Hompage = () => {
           </div>
         </div>
 
-        <div
+        {/* <div
           style={{
             position: "absolute",
-            top: "80%",
-
-            //bottom: -200,
-            // marginBottom: 50,
           }}
-          className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto gap-y-10 gap-x-20 px-10"
+          className="bottom-[10%] "
         >
-          <div
-            style={{
-              borderRadius: "10px",
-              padding: "20px",
-              // width: "80%",
-              // maxWidth: "40vw",
-              textAlign: "center",
-              zIndex: 2,
-
-              //backdropFilter: "blur(5px)",
-              ///boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-              //color: "#fff",
-            }}
-            className="flex  w-full lg:mt-10 bg-white  hover:bg-blue-50 justify-center items-center flex-col  border border-blue-300 border-1"
-          >
-            <LaptopMinimalCheck />
-            {/* <img src={BuyHome} /> */}
-            <h2
-              style={{
-                marginTop: "10px",
-                //  fontSize: "30px",
-                fontWeight: 600,
-                //color:"#9379B8",
-
-                fontFamily: "Playfair Display, sans-serif",
-              }}
-              className="text-xl md:text-2xl"
-            >
-              Candidates
-            </h2>
-
-            <p
-              style={{
-                margin: "10px 0px",
-                // fontSize: "18px",
-                fontWeight: 500,
-                paddingLeft: 25,
-                paddingRight: 25,
-                fontFamily: "Poppins, sans-serif",
-                color: "#5f6063",
-              }}
-              className="text-sm"
-            >
-              Find your ideal job from our extensive listings, tailored to your
-              skills and preferences.
-            </p>
-            <a
-              href="/"
-              style={{
-                fontSize: 14,
-                fontFamily: "Poppins, sans-serif",
-              }}
-              className="text-sm md:text-xl flex items-center mt-10 mb-4 justify-center gap-x-1 py-2 px-4 text-black font-medium rounded-md border-black border-2 md:inline-flex"
-            >
-              BROWSE JUBS LISTING
-            </a>
-          </div>
-
-          <div
-            style={{
-              borderRadius: "10px",
-              padding: "20px",
-              // width: "80%",
-              // maxWidth: "40vw",
-              textAlign: "center",
-              zIndex: 2,
-              //backdropFilter: "blur(5px)",
-              ///boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-              //color: "#fff",
-            }}
-            className="flex  w-full bg-white  hover:bg-blue-50  justify-center items-center flex-col   border border-blue-300 border-1"
-          >
-            <LaptopMinimalCheck />
-            {/* <img src={BuyHome} /> */}
-            <h2
-              style={{
-                marginTop: "10px",
-                //  fontSize: "30px",
-                fontWeight: 600,
-                //color:"#9379B8",
-                fontFamily: "Playfair Display, sans-serif",
-              }}
-              className="text-xl md:text-2xl"
-            >
-              Interviewers
-            </h2>
-
-            <p
-              style={{
-                margin: "10px 0px",
-                // fontSize: "18px",
-                fontWeight: 500,
-                paddingLeft: 25,
-                paddingRight: 25,
-                fontFamily: "Poppins, sans-serif",
-                color: "#5f6063",
-              }}
-              className="text-sm"
-            >
-              Discover top talent from our extensive candidate pool, tailored to
-              your hiring needs.
-            </p>
-            <a
-              href="/"
-              style={{
-                fontSize: 14,
-                fontFamily: "Poppins, sans-serif",
-              }}
-              className="text-sm md:text-xl flex items-center mt-10 mb-4 justify-center gap-x-1 py-2 px-4 text-black font-medium rounded-md border-black border-2 md:inline-flex"
-            >
-              OUTSOURCE INTERVIEWERS
-            </a>
-          </div>
-
-          <div
-            style={{
-              borderRadius: "10px",
-              padding: "20px",
-              //marginLeft: 10,
-              // width: "80%",
-              // maxWidth: "40vw",
-              textAlign: "center",
-              zIndex: 2,
-              //backdropFilter: "blur(5px)",
-              ///boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-              //color: "#fff",
-            }}
-            className="flex w-full bg-white  hover:bg-blue-50 lg:mt-10 justify-center items-center flex-col   border border-blue-300 border-1"
-          >
-            <LaptopMinimalCheck />
-            {/* <img src={SellHome} /> */}
-            <h2
-              style={{
-                marginTop: "10px",
-                //  fontSize: "30px",
-                fontWeight: 600,
-                //color:"#9379B8",
-                fontFamily: "Playfair Display, sans-serif",
-              }}
-              className="text-xl md:text-2xl"
-            >
-              Employers
-            </h2>
-
-            <p
-              style={{
-                margin: "10px 0px",
-                // fontSize: "18px",
-                fontWeight: 500,
-                paddingLeft: 25,
-                paddingRight: 25,
-                fontFamily: "Poppins, sans-serif",
-                color: "#5f6063",
-              }}
-              className="text-sm"
-            >
-              Post your job openings effortlessly and connect with top talent to
-              build your dream team.
-            </p>
-            <a
-              href="/"
-              style={{
-                fontSize: 14,
-                fontFamily: "Poppins, sans-serif",
-              }}
-              className="text-sm md:text-xl flex items-center mt-10 mb-4 justify-center gap-x-1 py-2 px-4 text-black font-medium rounded-md border-black border-2 md:inline-flex"
-            >
-              LIST MY JUB
-            </a>
-          </div>
-        </div>
+          <Jobslider />
+        </div> */}
+      </div>
+      <Jobslider />
+      <div className="mt-[100vh] md:mt-[65vh] lg:mt-[0vh]">
+        <SlickList3 />
       </div>
 
-      <Jobslider className="hidden lg:block" />
-      {/* <SlickList3 /> */}
-      <div className="p-4 mt-40 max-w-7xl mx-auto justify-center justify-items-center items-center grid grid-cols-1 md:grid-cols-2 gap-10 lg:grid-cols-3">
+     <div className=" mt-[20vh] mb-[20vh]">
+     <CandidateSlider />
+     </div>
+
+      <div className="p-4 mt-20 max-w-7xl mx-auto justify-center justify-items-center items-center grid grid-cols-1 md:grid-cols-2 gap-10 lg:grid-cols-3">
         <div className="card">
           <div className="card__wrapper">
             <div className="card___wrapper-acounts">
@@ -449,6 +363,7 @@ const Hompage = () => {
             />
           </div>
         ))}
+              
       </div>
 
       <Steps3 />

@@ -3,10 +3,7 @@ import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import interviewImg from "../../assets/images/interviewerImg.png";
 const InterviewerTable = () => {
   return (
-    <div style={{
-      display:"flex",
-      flexDirection:"row"
-    }}>
+   
       <div>
         
         <div
@@ -155,17 +152,7 @@ const InterviewerTable = () => {
           </form>
         </div>
       </div> 
-
-      <div style={{
-        display:"flex",
-         objectFit:"cover"
-      }}>
-        <img style={{
-          height:"70vh",
-          // width:"50vw"
-        }} src={interviewImg} alt="" />
-      </div>
-    </div>
+  
   );
 };
 

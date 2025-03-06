@@ -19,7 +19,7 @@ const Footer = () => {
             justifyContent: "space-around",
             alignItems: "start",
           }}
-          className="md:flex md:flex-row flex-col"
+          className="md:flex lg:flex-row flex-col"
         >
           <div
             style={{
@@ -282,7 +282,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-10 py-10 border-t-2  border-b-2 border-gray-400 items-center justify-between sm:flex">
+        <div className="mt-10 py-10 border-t-2  border-b-2 border-gray-400 items-center justify-between md:flex">
           <div
             style={{
               marginLeft: "10vw",
@@ -597,10 +597,11 @@ const Footer = () => {
             //   marginRight: "10vw",
             //   marginLeft: "10vw",
             // }}
-            className=" mx-0 sm:mx-[10vw] gap-5 sm:gap-10  flex items-center md:items-start mt-6 sm:mt-0 justify-center md:justify-start    text-gray-400"
+            
+            className=" mx-0 sm:mx-[5vw] gap-5  flex items-center md:items-start mt-6 sm:mt-0 justify-center md:justify-start    text-gray-400"
           >
             <a
-              href="/"
+              href="https://www.linkedin.com/company/jubs/about/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"
@@ -608,7 +609,7 @@ const Footer = () => {
               <FaLinkedinIn size={36} color="white" />
             </a>
             <a
-              href="/"
+              href="https://www.instagram.com/jubs.india/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"
@@ -616,7 +617,7 @@ const Footer = () => {
               <FaInstagram size={36} color="white" />
             </a>
             <a
-              href="/"
+              href="https://x.com/homznoffiz"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"
@@ -624,7 +625,7 @@ const Footer = () => {
               <FaXTwitter size={36} color="white" />
             </a>
             <a
-              href="/"
+              href="https://www.youtube.com/c/HomznoffizBestPropertyAdvisorinIndia"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"
@@ -632,7 +633,7 @@ const Footer = () => {
               <FaYoutube size={36} color="white" />
             </a>
             <a
-              href="/"
+              href="https://www.facebook.com/homznoffiz/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 transition hover:opacity-75"
@@ -640,9 +641,10 @@ const Footer = () => {
               <FaFacebookF size={36} color="white" />
             </a>
           </div>
+          
         </div>
         
-        <div className="py-10 flex flex-col md:flex-row justify-between items-center">
+        <div className="py-10 flex flex-col lg:flex-row justify-between items-center">
           <div
             className="duration-150 text-gray-300 mx-[15vw] md:mx[10vw]"
             style={{
@@ -695,6 +697,7 @@ const Footer = () => {
             road, Koramangla
           </div>
         </div>
+
         <div
           style={{
             width: "100%",

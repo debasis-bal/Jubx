@@ -112,10 +112,7 @@ function App() {
   //   ];
 
   return (
-    <div
-     
-      className=" hidden lg:block"
-    >
+    <div className="hidden lg:block">
       <AppContainer>
         <Wrapper>
           <Text
@@ -129,112 +126,61 @@ function App() {
             Discover endless possibilities to grow your business, boost
             conversions, and connect with your audience like never before.
           </Note>
-          <Marquee
-            style={{
-              display: "flex",
-              gap: "20px",
-            }}
-            className="p-4"
-          >
-            <MarqueeGroup>
-              {row1.map((el) => (
-                <ImageGroup>
-                  <div
-                    style={{
-                      backgroundColor: "white",
-
-                      padding: "10px",
-                      borderRadius: "10px",
-                    }}
-                  >
-                    <h1
+          <div >
+            <Marquee>
+              <MarqueeGroup>
+                {row1.map((el) => (
+                  <ImageGroup>
+                    <div
                       style={{
-                        fontSize: "16px",
-                        fontWeight: "bold",
+                        backgroundColor: "white",
+
+                        padding: "10px",
+                        borderRadius: "10px",
                       }}
                     >
-                      {el.name}
-                    </h1>
-                    <h1>{el.like}</h1>
-                  </div>
-                </ImageGroup>
-              ))}
-            </MarqueeGroup>
-            {/* <MarqueeGroup>
-            {row1.map((el) => (
-              <ImageGroup>
-                <div
-                  style={{
-                    backgroundColor: "white",
+                      <h1
+                        style={{
+                          fontSize: "16px",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {el.name}
+                      </h1>
+                      <h1>{el.like}</h1>
+                    </div>
+                  </ImageGroup>
+                ))}
+              </MarqueeGroup>
+            </Marquee>
 
-                    padding: "10px",
-                    borderRadius: "10px",
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: "16px",
-                      fontWeight: "bold",
-                    }}
-                  >
-                    {el.name}
-                  </h1>
-                  <h1>{el.like}</h1>
-                </div>
-              </ImageGroup>
-            ))}
-          </MarqueeGroup> */}
-          </Marquee>
-
-          <Marquee>
-            <MarqueeGroup2>
-              {row2.map((el) => (
-                <ImageGroup>
-                  <div
-                    style={{
-                      backgroundColor: "white",
-
-                      padding: "10px",
-                      borderRadius: "10px",
-                    }}
-                  >
-                    <h1
+            <Marquee>
+              <MarqueeGroup2>
+                {row2.map((el) => (
+                  <ImageGroup>
+                    <div
                       style={{
-                        fontSize: "16px",
-                        fontWeight: "bold",
+                        backgroundColor: "white",
+
+                        padding: "10px",
+                        borderRadius: "10px",
                       }}
                     >
-                      {el.name}
-                    </h1>
-                    <h1>{el.like}</h1>
-                  </div>
-                </ImageGroup>
-              ))}
-            </MarqueeGroup2>
-            {/* <MarqueeGroup2>
-            {row2.map((el) => (
-              <ImageGroup>
-                <div
-                  style={{
-                    backgroundColor: "white",
-
-                    borderRadius: "10px",
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: "16px",
-                      fontWeight: "bold",
-                    }}
-                  >
-                    {el.name}
-                  </h1>
-                  <h1>{el.like}</h1>
-                </div>
-              </ImageGroup>
-            ))}
-          </MarqueeGroup2> */}
-          </Marquee>
+                      <h1
+                        style={{
+                          fontSize: "16px",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {el.name}
+                      </h1>
+                      <h1>{el.like}</h1>
+                    </div>
+                  </ImageGroup>
+                ))}
+              </MarqueeGroup2>
+            </Marquee>
+          </div>
         </Wrapper>
       </AppContainer>
     </div>

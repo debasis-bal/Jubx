@@ -1,7 +1,6 @@
 import { BASE_URL } from "../constant";
 import AdminContext from "../context/AdminContext/AdminContext";
-import { useState } from "react";
-import { toast } from "react-toastify";
+ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "../provider/AuthProvider";
 
@@ -105,6 +104,9 @@ const AdminState = (propsx) => {
   const UpdateUser = async (props) => {
     const { id, name, phone, email, image, address } = props;
  
+    console.log("data added")
+    console.log(props);
+ 
     return new Promise(async (resolve, reject) => {
       try {
         const response = await fetch(`${BASE_URL}/users/resell/update`, {
@@ -124,7 +126,7 @@ const AdminState = (propsx) => {
            
           }),
         });
-
+        console.log("check added")
         if (response.status === 200) {
           toast.success("User updated successfully");
           getAUserByID({id:id});

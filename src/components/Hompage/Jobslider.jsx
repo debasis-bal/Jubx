@@ -1,7 +1,6 @@
 import React from "react";
 import jobsearch from "../../assets/images/role-collection-ot.png";
-import { Carousel } from "antd";
-
+ 
 import { PRIMARY_COLOR } from "../../constant";
 const Jobslider = () => {
   const JobList = [

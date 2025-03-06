@@ -1,52 +1,59 @@
 import React from "react";
 import Slider from "react-slick";
-import DetailImg from "../../assets/images/interviewImg.jpeg";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import Men1 from "../../assets/images/interviewImg.jpeg";
+import Men2 from "../../assets/images/men2.jpg"
+import Men3 from "../../assets/images/men3.jpg"
+import Men4 from "../../assets/images/men4.jpg"
+import Women1 from "../../assets/images/women1.jpg"
 import { Star } from "lucide-react";
 
 const SlickSlider = (props) => {
   const DetailList = [
     {
-      cover_image: DetailImg,
+      cover_image: Men1,
       Name: "Rahul Swain",
       Rating: "4.5",
       Company: "Paytm",
       Role: "Senior Software Engineer",
     },
     {
-      cover_image: DetailImg,
+      cover_image: Men2,
       Name: "Kajal Kaushik",
       Rating: "4.70",
       Company: "Infosys",
       Role: "Senior Software Engineer",
     },
     {
-      cover_image: DetailImg,
+      cover_image: Men3,
       Name: "Sumit Nayak",
       Rating: "4.2",
       Company: "Accenture",
       Role: "Front-end Developer",
     },
     {
-      cover_image: DetailImg,
+      cover_image: Women1,
+      Name: "Riya Nayak",
+      Rating: "4.0",
+      Company: "TCS",
+      Role: "Senior Software Engineer",
+    },
+    {
+      cover_image: Men4,
       Name: "Amresh Parida",
       Rating: "4.6",
       Company: "Infosys",
       Role: "Senior Software Engineer",
     },
     {
-      cover_image: DetailImg,
+      cover_image: Men2,
       Name: "Sarbeswor Das",
       Rating: "3.5",
       Company: "Wipro",
       Role: "Junior Software Engineer",
     },
-    {
-      cover_image: DetailImg,
-      Name: "Debasis Mohanty",
-      Rating: "4.0",
-      Company: "TCS",
-      Role: "Senior Software Engineer",
-    },
+  
   ];
 
   const detailList = props.listData;

@@ -3,62 +3,92 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import kiran from "../../assets/images/kiran.png";
-import { PRIMARY_COLOR, SECONDARY_COLOR } from "../../constant";
-import MeetImg from "../../assets/images/eventsSwiperLeft-ot.png";
+ import MeetImg from "../../assets/images/eventsSwiperLeft-ot.png";
+import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
+
 const SlickList3 = () => {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+  // const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const ImageList = [
     {
-      cover_image: kiran,
-      name: "Debasis Bal",
-      company:"TCS",
-      role: "Sales Manager",
-      YOE: "2Year",
+      cover_image:kiran,
+      name: "Amit Sharma",
+      company: "CBRE Group",
+      role: "Real Estate Investment Analyst",
+      YOE: "10+ Years",
+      rating: 4.5,
     },
     {
       cover_image: kiran,
-      name: "Kiran Nayak",
-      company:"TCS",
-      role: "Sales Executive",
-      YOE: "2.5Year",
+      name: "Sophia Patel",
+      company: "JLL (Jones Lang LaSalle)",
+      role: "Commercial Real Estate Consultant",
+      YOE: "9 Years",
+      rating: 4,
     },
     {
       cover_image: kiran,
-      name: "Rajesh Lenka",
-      company:"TCS",
-      role: "Team Leader Sales",
-      YOE: "3Year",
+      name: "Rahul Mehta",
+      company: "Cushman & Wakefield",
+      role: "Real Estate Asset Manager",
+      YOE: "8 Years",
+      rating: 3.5,
     },
     {
       cover_image: kiran,
-      name: "Kishor Parida",
-      company:"TCS",
-      role: "Sr Sales manager",
-      YOE: "2Year",
+      name: "Emily Rodriguez",
+      company: "Colliers International",
+      role: "Luxury Property Specialist",
+      YOE: "7 Years",
+      rating: 5,
+    },
+    {
+      cover_image:kiran,
+      name: "Michael Johnson",
+      company: "Keller Williams Realty",
+      role: "Real Estate Broker",
+      YOE: "12 Years",
+      rating: 4.8,
     },
     {
       cover_image: kiran,
-      name: "Sidhartha",
-      company:"TCS",
-      role: "Team leader",
-      YOE: "1Year",
+      name: "Linda Carter",
+      company: "Zillow Group",
+      role: "Real Estate Market Analyst",
+      YOE: "6 Years",
+      rating: 3,
     },
     {
-      cover_image: kiran,
-      name: "Viswajeet Rout",
-      company:"TCS",
-      role: "Executive CRM",
-      YOE: "3Year",
-    },
-    {
-      cover_image: kiran,
-      name: "Anshuman jena",
-      company:"TCS",
-      role: "Channel Sales Head",
-      YOE: "3Year",
+      cover_image:kiran,
+      name: "Jason Lee",
+      company: "RE/MAX",
+      role: "Property Development Manager",
+      YOE: "8 Years",
+      rating: 4.2,
     },
   ];
+
+  const StarRating = ({ rating }) => {
+    const fullStars = Math.floor(rating);
+    const halfStar = rating % 1 !== 0;
+    const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+    return (
+      <div className="flex text-yellow-500">
+        {Array(fullStars)
+          .fill()
+          .map((_, i) => (
+            <FaStar key={`full-${i}`} />
+          ))}
+        {halfStar && <FaStarHalfAlt />}
+        {Array(emptyStars)
+          .fill()
+          .map((_, i) => (
+            <FaRegStar key={`empty-${i}`} />
+          ))}
+      </div>
+    );
+  };
 
   function SampleNextArrow(props) {
     const { className, style, onClick } = props;
@@ -70,9 +100,8 @@ const SlickList3 = () => {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "grey",
           borderRadius: 15,
-          width: 70,
+          width: 60,
           height: 40,
           zIndex: 2,
         }}
@@ -91,9 +120,8 @@ const SlickList3 = () => {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "grey",
           borderRadius: 15,
-          width: 70,
+          width: 60,
           height: 40,
           zIndex: 2,
         }}
@@ -105,267 +133,133 @@ const SlickList3 = () => {
   const settings = {
     infinite: false,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: 3,
     slidesToScroll: 1,
     nextArrow: <SampleNextArrow />,
     prevArrow: <SamplePrevArrow />,
     responsive: [
       { breakpoint: 1024, settings: { slidesToShow: 2, slidesToScroll: 1 } },
+      { breakpoint: 768, settings: { slidesToShow: 2, slidesToScroll: 1 } },
       { breakpoint: 600, settings: { slidesToShow: 1, slidesToScroll: 1 } },
     ],
   };
 
   return (
-    <div
-      style={{
-        padding: "15px",
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "center",
-        marginTop: 50,
-        gap: "10px",
-        backgroundColor: "#E3EFF9",
-        height: "60vh",
-        alignItems: "center",
-      }}
-    >
-      <div
-        className="hidden lg:flex flex-col justify-center "
-        style={{
-          width: "20%",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          borderRadius: "10px",
-        }}
-      >
-        <div
-          style={{
-             backgroundColor: "#1848A0",
-            //  backgroundColor: "#eaf8f4",
-            // backgroundColor:"#4a98bf",
-            
-          }}
-          className="max-w-sm p-6 bg-white border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-[59vh]"
+    <div>
+      <div className="w-full max-w-7xl mx-auto flex flex-col items-center text-center mb-6 px-[5vw]">
+        <h1
+          className="text-4xl font-semibold pb-3"
+          style={{ fontFamily: "Playfair Display, sans-serif" }}
         >
-          <img
-            style={{
-              height: "250px",
-              width: "255px",
-              objectFit: "cover",
-            }}
-            src={MeetImg}
-            alt=""
-          />
-          <a href="#">
-            <h5
-              style={{
-                color: "white",
-              }}
-              className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
-            >
-              Meet Our Industry-Expert
-            </h5>
-          </a>
-          <p
-            style={{
-              color: "white",
-            }}
-            className="mb-3 font-normal text-gray-700 dark:text-gray-400"
-          >
-            Outsourcing has dramatically reshaped the global job market,
-            offering new opportunities for professionals and changing the way
-            careers evolve.
-          </p>
-          <a
-            href="#"
-            className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-          >
-            View Jobs
-            <svg
-              className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 14 10"
-            >
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M1 5h12m0 0L9 1m4 4L9 9"
-              />
-            </svg>
-          </a>
-        </div>
+          Unlocking Career Growth Through Outsourcing
+        </h1>
+        <p className="text-lg text-gray-500 max-w-2xl">
+          Outsourcing connects businesses with skilled professionals, creating
+          new career opportunities and enhancing efficiency in a global market.
+        </p>
       </div>
 
-      <div
-        style={{
-          height: "auto",
-          overflow: "hidden",
-        }}
-        className="w-full lg:w-[80%]"
-      >
-        <Slider {...settings}>
-          {ImageList.map((project, index) => (
-            // <div
-            //   key={index}
-            //   style={{
-            //     border: "1px solid #fff",
-            //     borderRadius: "8px",
-            //     backgroundColor: "black",
-            //     width: "100%",
-            //     height: 400,
+      <div className="flex flex-col lg:flex-row justify-center items-center gap-4 bg-[#E3EFF9] p-5 lg:p-10 min-h-[50vh]">
+        <div className="hidden lg:flex flex-col justify-center w-[20%] rounded-lg">
+          <div className="max-w-sm p-4 bg-[#1848A0] rounded-lg shadow-lg h-[45vh] flex flex-col items-center">
+            <img
+              className="h-[150px] w-[255px] object-contain rounded-md"
+              src={MeetImg}
+              alt="Meet Our Expert"
+            />
 
-            //     cursor: "pointer",
-            //   }}
-            //   onMouseEnter={() =>
-            //     hoveredIndex !== index
-            //       ? setHoveredIndex(index)
-            //       : setHoveredIndex(null)
-            //   }
-            //   onMouseLeave={() => setHoveredIndex(null)}
-            // >
-            //   <div className="m-1 h-[400px]">
-            //     <div>
-            //       <img
-            //         style={{
-            //           height: "50px",
-            //           width: "50px",
-            //         }}
-            //         src={kiran}
-            //         alt=""
-            //       />
-            //     </div>
-            //     <div className="max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-[400px]">
-            //       <a href="#">
-            //         <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-            //           Noteworthy technology acquisitions 2021
-            //         </h5>
-            //       </a>
-            //       <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-            //         Here are the biggest enterprise technology acquisitions of
-            //         2021 so far, in reverse chronological order.
-            //       </p>
-            //       <a
-            //         href="#"
-            //         className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 "
-            //       >
-            //         Read more
-            //         <svg
-            //           className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-            //           aria-hidden="true"
-            //           xmlns="http://www.w3.org/2000/svg"
-            //           fill="none"
-            //           viewBox="0 0 14 10"
-            //         >
-            //           <path
-            //             stroke="currentColor"
-            //             strokeLinecap="round"
-            //             strokeLinejoin="round"
-            //             strokeWidth="2"
-            //             d="M1 5h12m0 0L9 1m4 4L9 9"
-            //           />
-            //         </svg>
-            //       </a>
-            //     </div>
-            //   </div>
-            // </div>
-            <div
-              style={{
-                backgroundColor:"#eaf8f4"
+            <h5 className="text-white text-sm xl:text-md  font-bold mt-4 text-center">
+              Meet Our Industry-Expert
+            </h5>
 
-              }}
-              className=" border flex items-center justify-center p-5 h-[410px]"
+            <p className="text-white text-xs xl:text-sm text-center mt-2">
+              Outsourcing has dramatically reshaped the global job market,
+              offering new opportunities for professionals and changing the way
+              careers evolve.
+            </p>
+
+            <a
+              href="#"
+              className="mt-4 inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300"
             >
-              <div
-                className="w-full max-w-xl px-5 pt-5 mx-auto text-gray-800 bg-white rounded-lg shadow-lg dark:bg-gray-800 dark:text-gray-50 m-10"
+              View Jobs
+              <svg
+                className="w-4 h-4 ml-2 rtl:rotate-180"
+                fill="none"
+                viewBox="0 0 14 10"
               >
-                <div className="w-full pt-1 pb-5 mx-auto -mt-16 flex justify-start">
-                  <a href="#" className="relative block">
+                <path
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M1 5h12m0 0L9 1m4 4L9 9"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div className="w-full lg:w-[80%]">
+          <Slider {...settings}>
+            {ImageList.map((project, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-center p-5 "
+              >
+                <div className="w-full max-w-md h-auto   px-6 pt-6 pb-4 text-gray-800 bg-white rounded-lg shadow-lg dark:bg-gray-800 dark:text-gray-50">
+                  <div className="flex gap-6">
                     <img
-                      alt="profile"
+                      className="h-[90px] w-[90px] object-cover rounded-md"
                       src={project.cover_image}
-                      className="object-cover h-28 w-28 rounded-lg"
+                      alt="Project"
                     />
-                  </a>
-                </div>
+                    <div>
+                      <h3 className="text-2xl font-semibold text-gray-800">
+                        {project.name}
+                      </h3>
+                      <h3 className="text-lg text-gray-600">{project.role}</h3>
+                      <h3 className="text-md text-gray-500">
+                        {project.company}
+                      </h3>
+                    </div>
+                  </div>
 
-                <div style={{ display: "flex", flexDirection: "row" }}>
-                  <h1 style={{ fontSize: "26px", fontWeight: "bold" }}>
-                    {project.name}
-                  </h1>
-                </div>
+                  <div className="flex flex-wrap items-center gap-3 mt-5">
+                  <StarRating rating={project.rating} />
+                  </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    marginTop: "5px",
-                    gap: "10px",
-                  }}
-                >
-                  <h1 style={{ fontSize: "16px" }}>{project.company}</h1>
-                </div>
+                  <div className="flex flex-wrap items-center gap-3 mt-5">
+                    <span className="text-xs p-1 px-2 rounded-md border border-gray-400 text-red-600">
+                      Full Time
+                    </span>
+                    <span className="text-xs p-1 px-2 rounded-md border border-gray-400 text-red-600">
+                      Part Time
+                    </span>
+                  
+                  </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    marginTop: "5px",
-                    gap: "10px",
-                  }}
-                >
-                  <h1 style={{ fontSize: "16px" }}>{project.role}</h1>
-                </div>
+                  <div className="flex flex-wrap items-center gap-3 mt-5">
+                    <span className="text-xs p-1 px-2 rounded-md border border-gray-400 text-red-600">
+                   {project.YOE}
+                    </span>
+                   
+                  </div>
 
-                <div style={{ display: "flex", marginTop: "5px", gap: "10px" }}>
-                  <h1 style={{ fontSize: "16px" }}>{project.YOE}</h1>
-                </div>
+                  <div className=" mt-10 flex flex-row justify-between gap-4">
+                    <button className="bg-green-600 text-white font-medium rounded-lg text-sm px-5 py-2 transition hover:bg-green-700 focus:ring-4 focus:ring-green-300">
+                      Book Interview
+                    </button>
 
-                <div className="flex flex-wrap items-center gap-4 mt-5">
-                  <span
-                    style={{
-                      color: PRIMARY_COLOR,
-                      border: "1px solid gray",
-                    }}
-                    className="text-xs p-1 rounded-md text-red-600"
-                  >
-                    Full time
-                  </span>
-                </div>
-
-                <div
-                  style={{
-                    marginTop: "20px",
-                    gap: "10px",
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <button
-                    style={{
-                      backgroundColor: PRIMARY_COLOR,
-                    }}
-                    type="button"
-                    className="text-white hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
-                  >
-                    Book Interview
-                  </button>
-
-                  <button
-                    type="button"
-                    className="text-PRIMARY_COLOR hover:text-PRIMARY_COLOR border border-PRIMARY_COLOR focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-PRIMARY_COLOR dark:focus:ring-green-800"
-                  >
-                    View Profile
-                  </button>
+                    <button className="text-green-600 border border-green-600 font-medium rounded-lg text-sm px-5 py-2 transition hover:bg-green-600 hover:text-white focus:ring-4 focus:ring-green-300">
+                      View Profile
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </Slider>
+            ))}
+          </Slider>
+        </div>
       </div>
     </div>
   );

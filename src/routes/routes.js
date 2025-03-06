@@ -7,35 +7,98 @@ import Homepage from "../components/Hompage/Hompage";
 import NotFoundPage from "../components/404NotFoundPage";
 import Login1 from "../components/Auth/Login";
 import Signup from "../components/Auth/Signup";
-import SideBar from "../components/Sidebar/SideBar";
-import Navbar from "../components/Navbar";
+ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-import AllMessages from "../components/Dashboard/AllMessages";
-import ContactUs from "../components/Contact";
-import AccountDetails from "../components/Candidates/AccountDetails";
+ import ContactUs from "../components/Contact";
+import AccountDetails from "../components/Profile/Candidate/AccountDetails";
 import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
 import FAQs from "../components/FAQs";
 import BookDemo from "../components/BookDemo/BookDemo";
 import Jobprofile from "../components/CreateJobProfile/CreateJob";
 import Content from "../components/InterviewLoginPage/InterviewLogin";
-import Loginpage from "../components/InterviewerStepper/Loginpage";
-import Interviewer from "../components/InterviewerStepper/Interviewer";
-import AssessmentPage from "../components/InterviewerStepper/Assessment";
-import AssessmentStepper from "../components/InterviewerStepper/AssessmentStepper";
+ import Interviewer from "../components/InterviewerStepper/Interviewer";
+ import Alltable from "../components/AllCandidateTable/Alltable";
+import CompanyDetails from "../components/Profile/Company/CompanyDetails";
+import CandidateCard from "../components/JobDetailsCard/CandidateCard";
+import CandidateDetails from "../components/JobDetailsCard/CandidateDetails";
+import CreateJob from "../components/CreateJobProfile/CreateJob";
+import CandidateLogin from "../components/Auth/CandidateLogin";
+import CompanyLogin from "../components/Auth/CompanyLogin";
+import InterviewerLogin from "../components/Auth/InterviewerLogin";
 const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
-
   const routesForPublic = [
     {
       path: "/service",
       element: (
         <div>
-          {" "}
           <AccountDetails />
+        </div>
+      ),
+    },
+
+    {
+      path: "/Applyform",
+      element: (
+        <div>
+          <Navbar />
+          <Alltable />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/createjob",
+      element: (
+        <div>
+          <Navbar />
+          <CreateJob />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/candidatecard",
+      element: (
+        <div>
+          <Navbar />
+          <CandidateCard />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/candidateDetails",
+      element: (
+        <div>
+          <Navbar/>
+          <CandidateDetails />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/company-service",
+      element: (
+        <div>
+          <CompanyDetails />
+        </div>
+      ),
+    },
+
+    {
+      path: "/alltable",
+      element: (
+        <div>
+          <Alltable />
         </div>
       ),
     },
@@ -94,7 +157,7 @@ const Routes = (props) => {
     },
     {
       path: "/",
-      element:(
+      element: (
         <div>
           <Homepage />
         </div>
@@ -102,12 +165,12 @@ const Routes = (props) => {
     },
     {
       path: "/book-interview",
-      element:(
+      element: (
         <div>
-        <Navbar />
-        <Content/>
-        <Footer />
-      </div>
+          <Navbar />
+          <Content />
+          <Footer />
+        </div>
       ),
     },
     {
@@ -130,7 +193,6 @@ const Routes = (props) => {
       ),
     },
   ];
-  
 
   // Define routes accessible only to authenticated users
 
@@ -157,8 +219,6 @@ const Routes = (props) => {
           ),
         },
 
-
-
         {
           path: "/user",
           element: <div>user home page</div>,
@@ -182,18 +242,31 @@ const Routes = (props) => {
         },
 
         {
-          path: "/user/chat",
+          path: "/user/my-account",
           element: (
             <div>
               <Navbar />
-
-              <SideBar>
-                <AllMessages />
-              </SideBar>
+              {/* <SideBar> */}
+              <AccountDetails />
+              {/* </SideBar> */}
               <div className="block lg:hidden">
-                <AllMessages />
+                <AccountDetails />
               </div>
 
+              <Footer />
+            </div>
+          ),
+        },
+
+        {
+          path: "/user/my-company",
+          element: (
+            <div>
+              <Navbar />
+              <CompanyDetails />
+              <div className="block lg:hidden">
+                <CompanyDetails />
+              </div>
               <Footer />
             </div>
           ),
@@ -222,6 +295,18 @@ const Routes = (props) => {
     {
       path: "/login",
       element: <Login1 />,
+    },
+    {
+      path: "/candidate-login",
+      element: <CandidateLogin />,
+    },
+    {
+      path: "/company-login",
+      element: <CompanyLogin />,
+    },
+    {
+      path: "/interviewer-login",
+      element: <InterviewerLogin />,
     },
     {
       path: "/signup",
