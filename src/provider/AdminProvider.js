@@ -8,7 +8,7 @@ const AdminState = (propsx) => {
   const { setToken } = useAuth();
 
   const CreateUser = async (props) => {
-    const { name, phone, email, password } = props;
+    const { name, phone, email, password,is_manager } = props;
 
     return new Promise(async (resolve, reject) => {
       try {
@@ -24,13 +24,14 @@ const AdminState = (propsx) => {
             email: email,
             password: password,
             image: "",
-            is_manager: 0,
+            is_manager: is_manager,
             age: 0,
             gender: "",
             address: "",
           }),
         });
         if (response.status === 200) {
+          console.log("return 200")
           const json = await response.json();
           toast.success("Login successful");
 
@@ -42,6 +43,7 @@ const AdminState = (propsx) => {
           resolve(true);
           // navigate("/", { replace: true });
         } else {
+          console.log(response.status)
           toast.error("Couldn't create account try again later");
           reject("Signup Failed");
 
@@ -49,6 +51,7 @@ const AdminState = (propsx) => {
           //  //  props.showAlert("Unknown error occurred", "danger");
         }
       } catch (error) {
+        console.log(error)
         toast.error("Couldn't create account try again later");
 
         reject(error);
@@ -58,10 +61,10 @@ const AdminState = (propsx) => {
 
   const LoginUsers = async (props) => {
     const { email, password } = props;
-
+    // const { slug } = props;
     return new Promise(async (resolve, reject) => {
       try {
-        const response = await fetch(`${BASE_URL}/users/resell/login`, {
+         const response = await fetch(`${BASE_URL}/users/resell/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -4,17 +4,14 @@ import {
   Button,
   Card,
   CardBody,
-   CardHeader,
+  CardHeader,
   Typography,
 } from "@material-tailwind/react";
- import Img from "../../../assets/images/Prestige.png"
+import Img from "../../../assets/images/Prestige.png";
 const UserProfile1 = () => {
   return (
     <section className="container mx-auto px-8 py-10">
-      <Card
-        shadow={false}
-        className="border border-gray-300 rounded-2xl"
-      >
+      <Card shadow={false} className="border border-gray-300 rounded-2xl">
         <CardHeader shadow={false} className="h-60 !rounded-lg">
           <img
             src={Img}

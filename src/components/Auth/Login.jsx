@@ -7,6 +7,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
  import Navbar from "../Navbar";
 import Footer from "../Footer";
+
 const Login1 = () => {
   // const { setToken } = useAuth();
   const navigate = useNavigate();
@@ -106,6 +107,7 @@ const Login1 = () => {
         </div>
 
       </div>
+      
       <div className="w-full max-w-7xl mx-auto  mt-[10vh] mb-[10vh] flex justify-center items-center ">
         <div
           style={{

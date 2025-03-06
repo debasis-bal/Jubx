@@ -251,12 +251,12 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
                   <Select.Content
                     position="popper"
                     avoidCollisions={false}
-                    className="  z-1000 mt-3 overflow-y-auto bg-white border rounded-lg shadow-sm text-sm"
+                    className="z-10 mt-3 overflow-y-auto bg-white border rounded-lg shadow-sm text-sm"
                   >
                     <Select.Viewport>
                       {menuItems.map((item, idx) => (
-                        <SelectItem key={idx} value={item}>
-                          {item}
+                        <SelectItem  key={idx} value={item}>
+                         <div > {item}</div>
                         </SelectItem>
                       ))}
                     </Select.Viewport>
@@ -282,7 +282,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search JUBS by skills, location ..."
+                placeholder="Search Jobs by skills, location ..."
                 style={inputStyle}
                 className="w-full py-2 px-4 bg-white border-0 focus:outline-none focus:ring-0"
               />

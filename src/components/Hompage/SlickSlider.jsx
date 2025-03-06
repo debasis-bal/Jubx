@@ -208,17 +208,17 @@ const SlickList3 = () => {
                 className="flex items-center justify-center p-5 "
               >
                 <div className="w-full max-w-md h-auto   px-6 pt-6 pb-4 text-gray-800 bg-white rounded-lg shadow-lg dark:bg-gray-800 dark:text-gray-50">
-                  <div className="flex gap-6">
+                  <div className="flex gap-6 flex-col 2xl:flex-row">
                     <img
                       className="h-[90px] w-[90px] object-cover rounded-md"
                       src={project.cover_image}
                       alt="Project"
                     />
                     <div>
-                      <h3 className="text-2xl font-semibold text-gray-800">
+                      <h3 className="text-xl font-semibold text-gray-800">
                         {project.name}
                       </h3>
-                      <h3 className="text-lg text-gray-600">{project.role}</h3>
+                      <h3 className="text-md text-gray-600">{project.role}</h3>
                       <h3 className="text-md text-gray-500">
                         {project.company}
                       </h3>
@@ -236,13 +236,13 @@ const SlickList3 = () => {
                     <span className="text-xs p-1 px-2 rounded-md border border-gray-400 text-red-600">
                       Part Time
                     </span>
-                  
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 mt-5">
                     <span className="text-xs p-1 px-2 rounded-md border border-gray-400 text-red-600">
                    {project.YOE}
                     </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 mt-5">
+                
                    
                   </div>
 

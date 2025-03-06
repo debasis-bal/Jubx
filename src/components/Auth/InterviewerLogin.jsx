@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState,useEffect } from "react";
 import Logo from "../../assets/images/Logo.png"; // Path to your image file
  
 import { useNavigate } from "react-router-dom";
@@ -6,15 +6,22 @@ import { useNavigate } from "react-router-dom";
 import adminContext from "../../context/AdminContext/AdminContext";
  import "react-toastify/dist/ReactToastify.css";
 import { PRIMARY_COLOR } from "../../constant";
+import { useParams } from "react-router-dom";
+
+
  const InterviewerLogin = () => {
+
     const navigate = useNavigate();
     const context = useContext(adminContext);
-    const { LoginUsers } = context;
+    const { LoginUsers ,Details} = context;
     const [user, setUser] = useState({
       email: "",
       password: "",
+      is_manager:1
     });
-  
+
+   
+
     const handleData = (key, value) => {
       setUser((prevItem) => ({
         ...prevItem,
@@ -22,7 +29,15 @@ import { PRIMARY_COLOR } from "../../constant";
       }));
     };
 
-    const handleSubmit = async (event) => {
+    const handleLogin = async (event) => {
+      // const filtersx = user.filters;
+
+      // const queryParams = new URLSearchParams({
+      //   page: 1,
+      //   email: filtersx?.email || "",  // Ensure it's not an array
+      //   password: filtersx?.password || "",
+      // }).toString();
+
         try {
           const result = await LoginUsers(user);
           // Promise resolved
@@ -30,6 +45,8 @@ import { PRIMARY_COLOR } from "../../constant";
     
           // Set a timeout to delay the action by 1 second (1000 ms)
           navigate("/", { replace: true });
+          // navigate(`/?${queryParams}`);
+
     
           // Cleanup the timer when the component unmounts
     
@@ -41,7 +58,18 @@ import { PRIMARY_COLOR } from "../../constant";
         }
     
         // onSearch(query);
+        // const queryParams = new URLSearchParams({
+        //   page: 1,
+        //   email: filtersx !== null ? filtersx.email : [],
+        //   password: filtersx !== null ? filtersx.password : [],
+        
+        // }).toString();
       };
+
+      const handleSubmit = (event) => {
+        event.preventDefault();
+      };
+    
   return (
     <div>
         <div className=" w-full h-screen text-gray-600 flex flex-col  items-center justify-center">
@@ -62,7 +90,7 @@ import { PRIMARY_COLOR } from "../../constant";
                   style={{
                     color: PRIMARY_COLOR,
                   }}
-                  href="/signup"
+                  href="/interviewer-signup"
                   className="font-medium  "
                 >
                   Sign up
@@ -72,7 +100,7 @@ import { PRIMARY_COLOR } from "../../constant";
           </div>
 
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
             className="mt-8 max-w-md space-y-5"
           >
             <div className="w-[400px]">
@@ -101,7 +129,7 @@ import { PRIMARY_COLOR } from "../../constant";
               style={{
                 backgroundColor: PRIMARY_COLOR,
               }}
-              onClick={() => handleSubmit()}
+              onClick={() => handleLogin()}
               className="w-full px-4 py-4 text-white font-medium rounded-lg duration-150"
             >
               Sign in
