@@ -9,14 +9,9 @@ import Pricing from "./Pricing";
 import Steps3 from "./Steps3";
 import Navbarx from "../Navbar";
 import Jobslider from "./Jobslider1";
-import SlickList3 from "../Hompage/SlickSlider";
-import CandidateProfile from "../AllProfile/CandidateProfile";
-import InterviewLogin from "../InterviewLoginPage/InterviewLogin";
-import Interviewer from "../InterviewerStepper/Interviewer";
+ 
 import AvailableInMobile from "./MobileFriendly";
-import CreateJob from "../CreateJobProfile/CreateJob";
-import AssessmentPage from "../InterviewerStepper/Assessment";
-import Content from "../InterviewLoginPage/InterviewLogin";
+ 
 import { LaptopMinimalCheck } from "lucide-react";
 import { PRIMARY_COLOR } from "../../constant";
 import SearchBarWithDropdown from "./DropdownStates";
