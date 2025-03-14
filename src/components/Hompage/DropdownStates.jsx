@@ -76,31 +76,67 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
   // };
 
   const handleSearch = async () => {
-    onDataReceived({ text: searchQuery, filters: filters });
-  };
-  const handleChange = async (value) => {
-    localStorage.setItem("city", value);
-    setSelectedCity(value);
-
-    console.log(value);
-
+    console.log("hii")
     onDataReceived({
       text: searchQuery,
       filters: {
-        property_type: [],
-        property_status: [],
-        property_location: [value],
-        property_locality: [],
-
-        property_builder: [],
-        property_bhks: [],
-        status: [],
-        property_starting_price: 0,
-        property_maximum_price: 15,
-        is_featured: 0,
-        is_infocused: 0,
+        category:[],
+        emp_type:[],
+        work_mode:[],
+        experience_level:[],
+        city:[],
+        state:[],
+        job_title:[],
       },
     });
+  };
+
+  const handleChange1 = async (value) => {
+    localStorage.setItem("city", value);
+    setSelectedCity(value);
+  };
+
+  const handleChange2 = async (value) => {
+    // localStorage.setItem("city", value);
+    setConfig(value);
+  };
+
+  const handleChange3 = async (value) => {
+    // localStorage.setItem("city", value);
+    setSelectedPriceRange(value);
+    if (value === "50L - 2Cr") {
+      setSelectedPrice(2);
+    } else if (value === "2Cr - 4Cr") {
+      setSelectedPrice(4);
+    } else if (value === "4Cr - 8Cr") {
+      setSelectedPrice(8);
+    } else {
+      setSelectedPrice(20);
+    }
+  };
+
+  const handleChange = async (value) => {
+    localStorage.setItem("city", value);
+    setSelectedCity(value);
+    console.log(value);
+
+    // onDataReceived({
+    //   text: searchQuery,
+    //   filters: {
+    //     property_type: [],
+    //     property_status: [],
+    //     property_location: [value],
+    //     property_locality: [],
+
+    //     property_builder: [],
+    //     property_bhks: [],
+    //     status: [],
+    //     property_starting_price: 0,
+    //     property_maximum_price: 15,
+    //     is_featured: 0,
+    //     is_infocused: 0,
+    //   },
+    // });
   };
 
   const inputStyle = {
@@ -235,7 +271,6 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
             >
               <FilterDialogx />
             </div>
-
             <Select.Root
               value={selectedCity}
               onValueChange={(value) => handleChange(value)}

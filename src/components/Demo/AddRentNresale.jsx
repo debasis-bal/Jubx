@@ -1323,6 +1323,7 @@ const AddRentNresale = () => {
           accept="image/*"
           onDataReceived={handleDataReceivedRR}
         />
+        
         <ReorderableImageList
           idx={6}
           name="Property Brochure"

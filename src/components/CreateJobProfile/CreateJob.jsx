@@ -1,51 +1,61 @@
 "use client";
-import React from "react";
-import { ChevronDownIcon } from "@heroicons/react/16/solid";
-import { Tabs } from "@chakra-ui/react";
+import React, { useEffect, useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import Demo1 from "./Jobtype";
-import Demo2 from "./Employementtype";
-import Demo3 from "./Prefferedtype";
-
+import CreatableSelect from "react-select/creatable";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import ReorderableImageList from "../../components/ImagesProv";
 import jubsContext from "../../context/JUBSContext/JUBSContext";
 
 import { SegmentedControl } from "../ui/segmented-control";
-import { useState, useContext } from "react";
 import { Provider } from "../ui/provider";
+
 const CreateJob = () => {
+  const validateAssets = require("./validateRentalAssets");
+
   const context = useContext(jubsContext);
-  const { addJub } = context;
+  const { addJub, getAllJOBS, jobsx } = context;
+
+  const [skills, setSkills] = useState([]);
+
+  const handleSelecSkills = (newValue, actionMeta) => {
+    // Check the action performed
+    if (actionMeta.action === "select-option") {
+      setSkills((prevItems) => [...prevItems, actionMeta.option.value]);
+    } else if (actionMeta.action === "remove-value") {
+      setSkills(skills.filter((item) => item !== actionMeta.removedValue.name));
+      //console.log("Option removed - ID:", actionMeta.removedValue.id);
+    }
+    // You can access all selected information from the newValue array
+  };
 
   const [data, setData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    image: "",
-    age: 0,
-    gender: "",
-    address: "",
-    language: "",
-    experience: 0,
-
     mid: 13,
     job_title: "",
     category: "",
+
     jd: "",
     benifits: "",
-    address: "",
-    latitude: 0.0,
-    longitude: 0.0,
+
     min_pay: 0,
     max_pay: 0,
-    skills: '',
-    official_notification: '{"data": []}',
+
+    skills: JSON.stringify({}),
+    official_notification: JSON.stringify({}),
+
     emp_type: "",
     work_mode: "",
+
     experience_level: "",
     years_of_experience: 0,
+
     city: "",
     state: "",
     country: "",
+    address: "",
+    latitude: 0.0,
+    longitude: 0.0,
     applicants: "{}",
   });
 
@@ -56,11 +66,27 @@ const CreateJob = () => {
     }));
   };
 
-  const updateUserX = async () => {
+  const handleCreateJob = async () => {
     try {
-      await addJub({
-        data: data,
-      });
+      // await addJub({
+      //   data: data,
+      // });
+
+      const errors = validateAssets(data);
+
+      // Check for errors
+      if (errors.length === 0) {
+        toast.success("Validation successful!");
+
+        await addJub({
+          data: data,
+        });
+      } else {
+        errors.map((error, index) => {
+          toast.error(error);
+        }); // Validation failed, handle errors
+        //console.log("Validation failed. Errors:", errors);
+      }
     } catch (error) {
       // Perform operations based on rejected error
     }
@@ -69,6 +95,97 @@ const CreateJob = () => {
     event.preventDefault();
   };
 
+  const setAllJSON = () => {
+    setData((prevItem) => ({
+      ...prevItem,
+      skills: JSON.stringify({ skills: skills }),
+    }));
+  };
+
+  useEffect(() => {
+    setAllJSON();
+    // eslint-disable-next-line
+  }, [skills]);
+
+  const jobs = [
+    { id: 1, value: "", name: "Asst Sales manager", like: "200+ jobs" },
+    { id: 2, value: "", name: "Sales manager", like: "100+ jobs" },
+    { id: 3, value: "", name: "Sr sales manager", like: "50+ jobs" },
+    { id: 4, value: "", name: "Team leader Sales", like: "350+ jobs" },
+    { id: 5, value: "", name: "AGM - Sales", like: "100+ jobs" },
+    { id: 6, value: "", name: "DGM - Sales", like: "100+ jobs" },
+    { id: 7, value: "", name: "AVP - Sales", like: "100+ jobs" },
+    { id: 8, value: "", name: "VP - Sales", like: "50+ jobs" },
+    { id: 9, value: "", name: "Director - Sales", like: "50+ jobs" },
+    { id: 10, value: "", name: "Manager CRM", like: "200+ jobs" },
+    { id: 11, value: "", name: "Operations Head", like: "300+ jobs" },
+    { id: 12, value: "", name: "Digital Marketing", like: "500+ jobs" },
+    {
+      id: 13,
+      value: "",
+      name: "Digital Marketing - Manager",
+      like: "100+ jobs",
+    },
+    {
+      id: 14,
+      value: "",
+      name: "Digital Marketing - Sr Executive",
+      like: "300+ jobs",
+    },
+    { id: 15, value: "", name: "Digital Marketing - Head", like: "200+ jobs" },
+    { id: 16, value: "", name: "Chief Marketing Officer", like: "500+ jobs" },
+    { id: 17, value: "", name: "Executive - CRM", like: "300+ jobs" },
+    { id: 18, value: "", name: "Manager - CRM", like: "100+ jobs" },
+    { id: 19, value: "", name: "Operation Head", like: "100+ jobs" },
+    { id: 20, value: "", name: "Chief Operations Officer", like: "200+ jobs" },
+    { id: 21, value: "", name: "Manager", like: "100 jobs" },
+  ];
+
+  const handleDataReceived = (data) => {
+    if (data.id === 1 && data.data.length > 0) {
+      handleData("official_notification", JSON.stringify(data.data[0]));
+    } else {
+      console.log("Data in ParentComponentxx:", data);
+    }
+  };
+  function generateSlug(text) {
+    return text
+      .toLowerCase() // Convert text to lowercase
+      .replace(/\s+/g, "_") // Replace spaces with underscores
+      .replace(/[^a-z0-9_]/g, ""); // Remove non-alphanumeric characters except underscores
+  }
+  function generateSlug2(text) {
+    return text
+      .toLowerCase() // Convert text to lowercase
+      .replace(/\s+/g, "-") // Replace spaces with hyphens
+      .replace(/[^a-z0-9-]/g, ""); // Remove non-alphanumeric characters except hyphens
+  }
+
+  let navigate = useNavigate();
+
+  const updateProject = async (data) => {
+    // if (
+    //   propertyx &&
+    //   propertyx.aminities &&
+    //   propertyx.aminities.aminities.length > 0
+    // ) {
+    //   await getAssetAmenities({ ids: propertyx.aminities.aminities });
+    // }
+    navigate("/createjob/updatejob", {
+      state: { job: data },
+    });
+  };
+
+  // useEffect(() => {
+  //   if (localStorage.getItem("token")) {
+  //     getAllJOBS({ page: 1 });
+  //     // getResellAssetStatistics();
+  //   } else {
+  //   }
+
+  //   // eslint-disable-next-line
+  // }, []);
+
   return (
     <div
       style={{
@@ -76,7 +193,9 @@ const CreateJob = () => {
       }}
       className="w-full max-w-7xl mx-auto "
     >
-      <form>
+      <ToastContainer position="top-right" />
+
+      <form onSubmit={handleSubmit}>
         <div className="space-y-12">
           <div className="border-b border-gray-900/10 pb-12">
             <h2 className="text-base/7 font-semibold text-gray-900">
@@ -91,7 +210,21 @@ const CreateJob = () => {
 
             <div className="mt-10 flex flex-col gap-6">
               <div className="">
-                <label
+                <label className="font-semibold text-sm">Job Title</label>
+                <CreatableSelect
+                  // isMulti
+                  className="w-full mt-2"
+                  //value={{ label: data.property_type, value: data.property_type }}
+
+                  styles={{ flex: 1, color: "black" }}
+                  placeholder="Select level....."
+                  onChange={(e) => handleData("job_title", e.value)}
+                  options={jobs.map((option) => ({
+                    label: option.name,
+                    value: option.name,
+                  }))}
+                />
+                {/* <label
                   htmlFor="first-name"
                   className="block text-sm font-medium text-gray-900"
                 >
@@ -103,34 +236,29 @@ const CreateJob = () => {
                   type="text"
                   placeholder="DGM Sales"
                   className="block w-full mt-2 rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-                />
+                /> */}
               </div>
-
               <div className="">
-                <label
-                  htmlFor="email"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Job category:-
-                </label>
-                <div>
+                <label className="font-semibold text-sm">Job Category</label>
+
+                <div className="mt-2">
                   <Provider>
                     <SegmentedControl
-                      value={value}
-                      onValueChange={(e) => setValue(e.value)}
-                      items={["Sales", "Digital marketing"]}
+                      value={data.categaory}
+                      onValueChange={(e) => handleData("category", e.value)}
+                      items={[
+                        "Sales",
+                        "Digital marketing",
+                        "Civil Engineerimg",
+                        "Bussiness Administration",
+                      ]}
                     />
                   </Provider>
                 </div>
               </div>
-
               <div className=" ">
-                <label
-                  htmlFor="salary-range"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Salary range:-
-                </label>
+                <label className="font-semibold text-sm">Salary Range</label>
+
                 <div className="mt-2 flex items-center gap-4">
                   <div className="w-[30vw] md:w-[10vw]">
                     <input
@@ -138,6 +266,7 @@ const CreateJob = () => {
                       id="min-salary"
                       name="min-salary"
                       placeholder="Minimum"
+                      onChange={(e) => handleData("min_pay", e.target.value)}
                       className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
                     />
                   </div>
@@ -146,6 +275,7 @@ const CreateJob = () => {
                     <input
                       type="number"
                       id="max-salary"
+                      onChange={(e) => handleData("max_pay", e.target.value)}
                       name="max-salary"
                       placeholder="Maximum"
                       className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
@@ -153,32 +283,35 @@ const CreateJob = () => {
                   </div>
                 </div>
               </div>
-
               <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Job type:-
-                </label>
-                <div>
-                  <Demo1 />
+                <label className="font-semibold text-sm">Job Type</label>
+
+                <div className="mt-2">
+                  <Provider>
+                    <SegmentedControl
+                      value={data.work_mode}
+                      onValueChange={(e) => handleData("work_mode", e.value)}
+                      items={["WFO", "WFH", "Hybrid"]}
+                    />
+                  </Provider>
                 </div>
               </div>
-
               <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Employement type:-
+                <label className="font-semibold text-sm">
+                  Employement Type
                 </label>
-                <div>
-                  <Demo2 />
+
+                <div className="mt-2">
+                  <Provider>
+                    <SegmentedControl
+                      value={data.emp_type}
+                      onValueChange={(e) => handleData("emp_type", e.value)}
+                      items={["Full Time", "Part Time"]}
+                    />
+                  </Provider>{" "}
                 </div>
               </div>
-
-              <div className=" ">
+              {/* <div className=" ">
                 <label
                   htmlFor="email"
                   className="block text-sm/6 font-medium text-gray-900"
@@ -186,86 +319,158 @@ const CreateJob = () => {
                   Preffered type:-
                 </label>
                 <div>
-                  <Demo3 />
+                  <Provider>
+                    <SegmentedControl
+                      value={value}
+                      onValueChange={(e) => handleData("emp_type", e.value)}
+                      items={["Day", "Night"]}
+                    />
+                  </Provider>
                 </div>
-              </div>
+              </div> */}
+              Job Type
+              <div className="flex flex-row gap-4">
+                <div className="w-full gap-2">
+                  <label className="font-semibold text-sm">
+                    Required Experience
+                  </label>
+                  <CreatableSelect
+                    // isMulti
+                    className="w-full mt-2"
+                    //value={{ label: data.property_type, value: data.property_type }}
 
-              <div className="  ">
-                <label
-                  htmlFor="experience"
-                  className="block text-sm font-medium text-gray-900"
-                >
-                  Experience:-
-                </label>
-                <div className="mt-2 grid grid-cols-1 w-[25vw] md:w-[20vw] lg:w-[15vw] xl:w-[7vw]">
-                  <select
-                    id="experience"
-                    name="experience"
-                    autoComplete="experience-name"
-                    className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pl-3 pr-8 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
-                  >
-                    <option>1 Year</option>
-                    <option>2 Year</option>
-                    <option>2.5 Year</option>
-                    <option>3 Year</option>
-                  </select>
-                  <ChevronDownIcon
-                    aria-hidden="true"
-                    className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4"
+                    styles={{ flex: 1, color: "black" }}
+                    placeholder="Select level....."
+                    onChange={(e) => handleData("experience_level", e.value)}
+                    options={[
+                      {
+                        id: 1,
+                        name: "Fresher",
+                      },
+                      {
+                        id: 2,
+                        name: "Experienced",
+                      },
+                    ].map((option) => ({
+                      label: option.name,
+                      value: option.name,
+                    }))}
+                  />
+                </div>
+                <div className="w-full gap-2">
+                  <label className="font-semibold text-sm">
+                    Choose Years of Experience
+                  </label>
+                  <CreatableSelect
+                    // isMulti
+                    className="w-full mt-2"
+                    //value={{ label: data.property_type, value: data.property_type }}
+
+                    styles={{ flex: 1, color: "black" }}
+                    placeholder="Select level....."
+                    onChange={(e) => handleData("years_of_experience", e.value)}
+                    options={[
+                      {
+                        id: 1,
+                        name: "1 Year",
+                        value: 1,
+                      },
+                      {
+                        id: 2,
+                        name: "2 Years",
+                        value: 2,
+                      },
+                      {
+                        id: 3,
+                        name: "3 Years",
+                        value: 3,
+                      },
+                      {
+                        id: 4,
+                        name: "4 Years",
+                        value: 4,
+                      },
+                      {
+                        id: 5,
+                        name: "5 Years",
+                        value: 5,
+                      },
+                    ].map((option) => ({
+                      label: option.name,
+                      value: option.value,
+                    }))}
                   />
                 </div>
               </div>
-
               <div className=" ">
-                <label
-                  htmlFor="country"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Job description:-
-                </label>
+                <label className="font-semibold text-sm">Job Description</label>
                 <div>
                   <textarea
-                    className="w-full md:w-[60vw] lg:w-[40vw] border-1 rounded-lg"
+                    className="w-full md:w-[60vw] mt-2 lg:w-[40vw] border-1 rounded-lg"
                     name=""
+                    id=""
+                    onChange={(e) => handleData("jd", e.target.value)}
+                    rows={4}
+                  ></textarea>
+                </div>
+              </div>
+              <div className=" ">
+                <label className="font-semibold text-sm">Job Benifits</label>
+                <div>
+                  <textarea
+                    className="w-full md:w-[60vw] mt-2 lg:w-[40vw] border-1 rounded-lg"
+                    name=""
+                    onChange={(e) => handleData("benifits", e.target.value)}
                     id=""
                     rows={4}
                   ></textarea>
                 </div>
               </div>
+              <div style={{ flex: 1, marginRight: "10px" }}>
+                <label className="font-semibold text-sm">Required Skills</label>
 
-              <div className=" ">
-                <label
-                  htmlFor="country"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Benifits:-
-                </label>
-                <div>
-                  <textarea
-                    className="w-full md:w-[60vw] lg:w-[40vw] border-1 rounded-lg"
-                    name=""
-                    id=""
-                    rows={4}
-                  ></textarea>
-                </div>
+                <CreatableSelect
+                  isMulti
+                  styles={{ flex: 1 }}
+                  className="mt-2"
+                  placeholder="Select Your Skills....."
+                  onChange={handleSelecSkills} // Call handleChange when selection changes
+                  options={[
+                    { id: 1, name: "Public Speaking" },
+                    { id: 2, name: "Negotiation" },
+                    { id: 3, name: "Customer Service" },
+                    { id: 4, name: "Time Management" },
+                    { id: 5, name: "Emotional Intelligence" },
+                    { id: 6, name: "Problem-Solving" },
+                    { id: 7, name: "Networking & Relationship Building" },
+                    { id: 8, name: "Adaptability" },
+                  ].map((option) => ({
+                    label: option.name,
+                    value: option.name,
+                    id: option.id,
+                    name: option.name,
+                  }))}
+                />
               </div>
-
               <div className=" ">
-                <label
-                  htmlFor="official-notification"
-                  className="block text-sm font-medium text-gray-900"
-                >
-                  Official Notification:-
+                <label className="font-semibold text-sm">
+                  {" "}
+                  Official Notification
                 </label>
-                <div className="mt-2">
-                  <input
-                    type="file"
-                    id="official-notification"
-                    name="official-notification"
-                    accept=".pdf"
-                    className="w-full md:w-[60vw] lg:w-[30vw] border-2 rounded-lg py-2 px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-green"
-                  />
-                </div>
+
+                <ReorderableImageList
+                  className="mt-2"
+                  idx={1}
+                  name="Job Annoucement"
+                  isMultiple={false}
+                  folder={
+                    data.job_title !== ""
+                      ? generateSlug(data.job_title)
+                      : "default"
+                  }
+                  accept=".pdf"
+                  onDataReceived={handleDataReceived}
+                />
               </div>
               <div className="">
                 <div className="border-none border-gray-900/10">
@@ -281,17 +486,13 @@ const CreateJob = () => {
                 </div>
                 <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                   <div className=" ">
-                    <label
-                      htmlFor="city"
-                      className="block text-sm/6 font-medium text-gray-900"
-                    >
-                      Enter City
-                    </label>
+                    <label className="font-semibold text-sm">Enter City</label>
                     <div className="mt-2">
                       <input
                         id="city"
                         name="city"
                         type="text"
+                        onChange={(e) => handleData("city", e.target.value)}
                         placeholder="Bengaluru"
                         autoComplete="address-level2"
                         className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
@@ -300,16 +501,12 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label
-                      htmlFor="region"
-                      className="block text-sm/6 font-medium text-gray-900"
-                    >
-                      Enter State
-                    </label>
+                    <label className="font-semibold text-sm">Enter State</label>
                     <div className="mt-2">
                       <input
                         id="region"
                         name="region"
+                        onChange={(e) => handleData("state", e.target.value)}
                         type="text"
                         placeholder="Karnataka"
                         autoComplete="address-level1"
@@ -319,16 +516,14 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label
-                      htmlFor="postal-code"
-                      className="block text-sm/6 font-medium text-gray-900"
-                    >
-                      Enter Country
+                    <label className="font-semibold text-sm">
+                      Enter Country{" "}
                     </label>
                     <div className="mt-2">
                       <input
                         id="postal-code"
                         name="postal-code"
+                        onChange={(e) => handleData("country", e.target.value)}
                         type="text"
                         placeholder="India"
                         autoComplete="postal-code"
@@ -337,15 +532,13 @@ const CreateJob = () => {
                     </div>
                   </div>
                   <div className=" ">
-                    <label
-                      htmlFor="city"
-                      className="block text-sm/6 font-medium text-gray-900"
-                    >
+                    <label className="font-semibold text-sm">
                       Enter Address
                     </label>
                     <div className="mt-2">
                       <input
                         id="city"
+                        onChange={(e) => handleData("address", e.target.value)}
                         name="city"
                         type="text"
                         placeholder="koramongala, Bengaluru, India"
@@ -356,38 +549,30 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label
-                      htmlFor="region"
-                      className="block text-sm/6 font-medium text-gray-900"
-                    >
+                    <label className="font-semibold text-sm">
                       Enter Latitude
                     </label>
                     <div className="mt-2">
                       <input
-                        id="region"
-                        name="region"
+                        onChange={(e) => handleData("latitude", e.target.value)}
                         type="number"
                         placeholder="12.345677"
-                        autoComplete="address-level1"
                         className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                       />
                     </div>
                   </div>
 
                   <div className=" ">
-                    <label
-                      htmlFor="postal-code"
-                      className="block text-sm/6 font-medium text-gray-900"
-                    >
+                    <label className="font-semibold text-sm">
                       Enter Longitude
                     </label>
                     <div className="mt-2">
                       <input
-                        id="postal-code"
-                        name="postal-code"
+                        onChange={(e) =>
+                          handleData("longitude", e.target.value)
+                        }
                         type="number"
                         placeholder="72.565548"
-                        autoComplete="postal-code"
                         className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                       />
                     </div>
@@ -406,10 +591,17 @@ const CreateJob = () => {
             Cancel
           </button>
           <button
-            type="submit"
+            onClick={() => handleCreateJob()}
             className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Save
+          </button>
+
+          <button
+            onClick={() => updateProject(data)}
+            className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Update
           </button>
         </div>
       </form>

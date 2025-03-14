@@ -60,7 +60,7 @@ const AdminState = (propsx) => {
   };
 
   const LoginUsers = async (props) => {
-    const { email, password } = props;
+    const { email, password} = props;
     // const { slug } = props;
     return new Promise(async (resolve, reject) => {
       try {
