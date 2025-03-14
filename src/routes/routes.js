@@ -22,21 +22,10 @@ import Alltable from "../components/AllCandidateTable/Alltable";
 import CompanyDetails from "../components/Profile/Company/CompanyDetails";
 import CandidateCard from "../components/JobDetailsCard/CandidateCard";
 import CreateJob from "../components/CreateJobProfile/CreateJob";
-<<<<<<< HEAD
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
 
-=======
-import CandidateLogin from "../components/Auth/CandidateLogin";
-import CompanyLogin from "../components/Auth/CompanyLogin";
-import InterviewerLogin from "../components/Auth/InterviewerLogin";
-import CandidateSignup from "../components/Auth/CandidateSignup";
-import InterviewerSignup from "../components/Auth/InterviewerSignup";
-import CompanySignup from "../components/Auth/CompanySignup";
-import UpdateJob from "../components/CreateJobProfile/UpdateJob";
-import JobDetails from "../components/JobDetailsCard/JobDetails";
->>>>>>> bd78c805d02fdade9be602b4ad1adf337565cdf9
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -73,16 +62,16 @@ const Routes = (props) => {
       ),
     },
 
-    {
-      path: "/createjob/updatejob",
-      element: (
-        <div>
-          <Navbar />
-          <UpdateJob />
-          <Footer />
-        </div>
-      ),
-    },
+    // {
+    //   path: "/createjob/updatejob",
+    //   element: (
+    //     <div>
+    //       <Navbar />
+    //       <UpdateJob />
+    //       <Footer />
+    //     </div>
+    //   ),
+    // },
 
     {
       path: "/candidatecard",
@@ -111,17 +100,13 @@ const Routes = (props) => {
       path: "/job_details/:slug",
       element: (
         <div>
-<<<<<<< HEAD
           <Navbar />
-          <CandidateDetails />
-=======
-          <Navbar/>
-          <JobDetails />
->>>>>>> bd78c805d02fdade9be602b4ad1adf337565cdf9
+           {/* <CandidateDetails /> */}
           <Footer />
         </div>
       ),
     },
+
     {
       path: "/company-service",
       element: (

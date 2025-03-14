@@ -83,17 +83,17 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
   // };
 
   const handleSearch = async () => {
-    console.log("hii")
+    console.log("hii");
     onDataReceived({
       text: searchQuery,
       filters: {
-        category:[],
-        emp_type:[],
-        work_mode:[],
-        experience_level:[],
-        city:[],
-        state:[],
-        job_title:[],
+        category: [],
+        emp_type: [],
+        work_mode: [],
+        experience_level: [],
+        city: [],
+        state: [],
+        job_title: [],
       },
     });
   };
@@ -103,24 +103,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
     setSelectedCity(value);
   };
 
-  const handleChange2 = async (value) => {
-    // localStorage.setItem("city", value);
-    setConfig(value);
-  };
-
-  const handleChange3 = async (value) => {
-    // localStorage.setItem("city", value);
-    setSelectedPriceRange(value);
-    if (value === "50L - 2Cr") {
-      setSelectedPrice(2);
-    } else if (value === "2Cr - 4Cr") {
-      setSelectedPrice(4);
-    } else if (value === "4Cr - 8Cr") {
-      setSelectedPrice(8);
-    } else {
-      setSelectedPrice(20);
-    }
-  };
+ 
 
   const handleChange = async (value) => {
     localStorage.setItem("city", value);
@@ -350,38 +333,27 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
         </div>
       </div>
 
-<<<<<<< HEAD
-      <div className="hidden lg:block absolute   right-[5vw] bottom-[12vh] 2xl:-right-[15vw] 2xl:-bottom-[15vh]">
-        <img className=" h-[20vh]  2xl:h-[30vh]" src={CompanyImg} />
-      </div>
-      <div className="hidden lg:block absolute   right-[15vw] bottom-[20vh] 2xl:-right-[8vw] 2xl:bottom-[5vh]">
-        <img className=" h-[20vh]  2xl:h-[30vh]" src={RightLine} />
-      </div>
-
-      <div className="hidden lg:block absolute   left-[5vw] bottom-[12vh] 2xl:-left-[20vw] 2xl:-bottom-[15vh]">
-        <img className=" h-[20vh]  2xl:h-[30vh]" src={CandidateImg} />
-      </div>
-=======
-      <div className="py-4 px-2"
+      {/* <div
+        className="py-4 px-2"
         style={{
           width: "100%",
-          background: "rgba(209, 189, 189, 0.1)" /* Semi-transparent white */,
-          
-          backdropFilter: "blur(10px)" /* Blur effect */,
-          WebkitBackdropFilter: "blur(10px)" /* For Safari support */,
-          border: "1px solid rgba(255, 255, 255, 0.3)" /* Optional border */,
+          background: "rgba(209, 189, 189, 0.1)"  
+
+          backdropFilter: "blur(10px)" 
+          WebkitBackdropFilter: "blur(10px)" 
+          border: "1px solid rgba(255, 255, 255, 0.3)" 
           boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
           borderBottomLeftRadius: "10px",
           borderBottomRightRadius: "10px",
-          //  padding: "20px" /* Internal padding */,
-          color: "#ffffff" /* Text color */,
-         }}
+         
+          color: "#ffffff"  
+        }}
       >
         <div className="flex  flex-col justify-center items-center xl:flex-row border border-gray-300 rounded-md shadow-md p-2 bg-white   space-y-4 md:space-y-0">
           <div className=" flex   justify-center items-center w-full md:w-auto">
             <div
               style={{
-                color: "#ffffff" /* Text color */,
+                color: "#ffffff"  
                 alignContent: "center",
                 justifyContent: "center",
                 borderRadius: 7,
@@ -408,8 +380,8 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
                   >
                     <Select.Viewport>
                       {menuItems.map((item, idx) => (
-                        <SelectItem  key={idx} value={item}>
-                         <div > {item}</div>
+                        <SelectItem key={idx} value={item}>
+                          <div> {item}</div>
                         </SelectItem>
                       ))}
                     </Select.Viewport>
@@ -418,11 +390,12 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
               </div>
             </Select.Root>
           </div>
->>>>>>> bd78c805d02fdade9be602b4ad1adf337565cdf9
 
-      <div className="hidden lg:block absolute   left-[15vw] bottom-[20vh] 2xl:-left-[10vw] 2xl:bottom-[10vh]">
-        <img className=" h-[20vh]  2xl:h-[30vh]" src={LeftLine} />
-      </div>
+          <div className="hidden lg:block absolute   left-[15vw] bottom-[20vh] 2xl:-left-[10vw] 2xl:bottom-[10vh]">
+            <img className=" h-[20vh]  2xl:h-[30vh]" src={LeftLine} />
+          </div>
+        </div>
+      </div> */}
     </div>
   );
 };

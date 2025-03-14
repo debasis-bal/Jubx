@@ -40,15 +40,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { MdOutlineCancel } from "react-icons/md";
 
 const AccountDetails = () => {
+
   const [activeTab, setActivetab] = useState("Personal Details");
   const context = useContext(adminContext);
   const { UpdateUser } = context;
 
-  const tabItems = [
-    "Personal Details",
-    "Qulification and Experience",
-    "Other Details",
-  ];
+  const tabItems = ["Personal Details", "Qulification and Experience", "Other Details"];
 
   const handleTabClick = (name) => {
     setActivetab(name);

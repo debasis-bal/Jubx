@@ -239,22 +239,6 @@ const CreateJob = () => {
                 /> */}
               </div>
               <div className="">
-<<<<<<< HEAD
-                <label
-                  htmlFor="email"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Job category:-
-                </label>
-                <div>
-
-
-                  <Provider>
-                    <SegmentedControl
-                      value={data.language}
-                     // onValueChange={(e) => setValue(e.value)}
-                      items={["Sales", "Digital marketing"]}
-=======
                 <label className="font-semibold text-sm">Job Category</label>
 
                 <div className="mt-2">
@@ -268,7 +252,6 @@ const CreateJob = () => {
                         "Civil Engineerimg",
                         "Bussiness Administration",
                       ]}
->>>>>>> bd78c805d02fdade9be602b4ad1adf337565cdf9
                     />
                   </Provider>
                   
