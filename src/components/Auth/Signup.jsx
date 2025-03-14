@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import Logo from "../../../src/assets/images/Logo.png"; // Path to your image file
 import Navbar from "../Navbar";
 
-import { data, useNavigate } from "react-router-dom";
+import {  useNavigate,useLocation } from "react-router-dom";
 // import { useAuth } from "../../provider/AuthProvider";
 import adminContext from "../../context/AdminContext/AdminContext";
 import { ToastContainer } from "react-toastify";
@@ -11,7 +11,9 @@ import { toast } from "react-toastify";
 import { PRIMARY_COLOR } from "../../constant";
 const Signup = () => {
   const [emailError, setEmailError] = useState("");
+  const location = useLocation();
 
+  const { type } = location.state || {};
   // const { setToken } = useAuth();
   const navigate = useNavigate();
   const context = useContext(adminContext);
@@ -21,7 +23,7 @@ const Signup = () => {
     phone: "",
     email: "",
     password: "",
-    is_manager:1
+    is_manager: type,
   });
 
   const handleData = (key, value) => {
@@ -66,12 +68,13 @@ const Signup = () => {
   const handleSignUp = async (event) => {
     try {
       if (user.phone.length === 10) {
+        console.log(user.is_manager)
         const result = await CreateUser(user);
         // Promise resolved
         console.log("Promise resolved:", result);
 
         // Set a timeout to delay the action by 1 second (1000 ms)
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
 
         toast.success("Account created successfully");
       } else {
@@ -105,8 +108,8 @@ const Signup = () => {
                 Welcome to JUBS
               </h3>
               <h3 className="text-white text-1xl bg-transparent">
-                "Embark on your real estate journey with us - Register today for
-                personalized property recommendations!"
+                "Embark on your job hunt journey with us - Register today for
+                personalized career recommendations!"
               </h3>
               <p className="text-gray-300 italic bg-transparent">
                 Create an account and get access to all features for lifetime,
@@ -139,7 +142,7 @@ const Signup = () => {
                   className="w-30 h-10 rounded-full border-2 border-white"
                 />
                 <p className="text-sm text-gray-400 font-medium translate-x-5 bg-transparent">
-                  Enrolled 5000+ users in 3 months
+                  Enrolled 50,000+ users in 3 months
                 </p>
               </div>
             </div>
@@ -173,16 +176,14 @@ const Signup = () => {
                 />
 
                 <h3 className="text-gray-800  ">
-                  "Unlock your real estate journey with a seamless sign-up
-                  experience!"
+                  "Unlock your real estate job hunt journey with a seamless
+                  sign-up experience!"
                 </h3>
               </div>
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8 space-y-5"
-            >
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+
               <div>
                 <label className="font-medium">Enter Name</label>
                 <input
@@ -194,10 +195,11 @@ const Signup = () => {
                   className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
                 />
               </div>
+
               <div>
                 <label className="font-medium">Enter Phone</label>
                 <input
-                  type="tel"
+                  type="number"
                   required
                   maxLength={10} // Restricting input length to 10
                   placeholder="10 digits phone"

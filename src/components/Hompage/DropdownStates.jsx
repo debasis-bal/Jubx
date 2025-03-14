@@ -6,7 +6,14 @@ import { IoFilter } from "react-icons/io5";
 import { IconButton } from "@mui/material";
 import { PRIMARY_COLOR } from "../../constant";
 // import assetContext from "../../context/AssetsContext/AssetContext";
-
+import BannerWithoutLogo from "../../assets/images/BannerWithoutLogo.png";
+import BannerWithtLogo from "../../assets/images/BannerWithLogo.png";
+import BG_white from "../../assets/images/bg_white.png";
+import BG_transparent from "../../assets/images/bg_transparent.png";
+import CandidateImg from "../../assets/images/Candidates.png";
+import CompanyImg from "../../assets/images/Company.png";
+import LeftLine from "../../assets/images/LeftLine.png";
+import RightLine from "../../assets/images/RightLine.png";
 const SearchBarWithDropdown = ({ onDataReceived }) => {
   const [selectedCity, setSelectedCity] = useState(
     localStorage.getItem("city") !== null ? localStorage.getItem("city") : ""
@@ -147,157 +154,179 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
     setVal(val);
   };
   return (
-    <div className="flex flex-col justify-center items-center p-4">
-      <div
-        style={{
-          color: "white",
-          textAlign: "center",
-          // backgroundColor: "rgba(0, 0, 0, 0.5)", // for text background transparency
-          // backgroundColor: "red",
-          borderRadius: "10px",
-          // width: "80%",
-        }}
-        // className="  top-[25%] md:top-[28%] lg:top-[34%]"
-        className="top-[17vh] sm:top-[17vh] md:top-[19vh] lg:top-[19vh] xl:top-[23vh] 2xl:top-[23vh]"
-      >
+    <div
+      style={{
+        position: "relative",
+      }}
+    >
+      <div className="   w-full flex flex-col justify-center items-center p-4">
         <div
           style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            borderTopLeftRadius: 10,
-            borderTopRightRadius: 10,
-            backgroundColor: "white", // Just for visibility
+            color: "white",
+            textAlign: "center",
+            // backgroundColor: "rgba(0, 0, 0, 0.5)", // for text background transparency
+            // backgroundColor: "red",
+            borderRadius: "10px",
+            // width: "80%",
           }}
-          className="  max-w-7xl p-4"
+          // className="  top-[25%] md:top-[28%] lg:top-[34%]"
+          className="top-[17vh] sm:top-[17vh] md:top-[19vh] lg:top-[19vh] xl:top-[23vh] 2xl:top-[23vh]"
         >
-          {["Candidates", "Interviewers", "Employers"].map((item, idx) => (
-            <div
-              key={idx}
-              onClick={() => haldleChange(idx)}
-              style={{
-                borderRadius: 5,
-                // display: "flex",
-                // flexDirection: "column",
-                alignItems: "center",
-                backgroundColor: val === idx ? PRIMARY_COLOR : "white",
-                padding: "2px 25px",
-
-                // backgroundColor: val === idx ? "black" : "white",
-                // minWidth: 50, // Set a minimum width for each item to prevent them from collapsing
-              }}
-            >
-              <a
-                href={idx !== 0 ? "/book-interview" : "/book-demo"}
-                target="_blank"
-                rel="noopener noreferrer"
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              borderTopLeftRadius: 10,
+              borderTopRightRadius: 10,
+              backgroundColor: "white", // Just for visibility
+            }}
+            className="  max-w-7xl p-4"
+          >
+            {["Candidates", "Interviewers", "Employers"].map((item, idx) => (
+              <div
+                key={idx}
+                onClick={() => haldleChange(idx)}
                 style={{
-                  backgroundColor: "transparent",
-                  fontSize: 15,
-                  textAlign: "center",
-                  fontWeight: "450",
-                  color: val === idx ? "white" : "black",
+                  borderRadius: 5,
+                  // display: "flex",
+                  // flexDirection: "column",
+                  alignItems: "center",
+                  backgroundColor: val === idx ? PRIMARY_COLOR : "white",
+                  padding: "2px 25px",
 
-                  //  fontFamily: "sans-serif",
+                  // backgroundColor: val === idx ? "black" : "white",
+                  // minWidth: 50, // Set a minimum width for each item to prevent them from collapsing
                 }}
               >
-                {item}
-              </a>
+                <a
+                  href={idx !== 0 ? "/book-interview" : "/book-demo"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    backgroundColor: "transparent",
+                    fontSize: 15,
+                    textAlign: "center",
+                    fontWeight: "450",
+                    color: val === idx ? "white" : "black",
+
+                    //  fontFamily: "sans-serif",
+                  }}
+                >
+                  {item}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          className="py-4 px-2"
+          style={{
+            width: "100%",
+            background: "rgba(209, 189, 189, 0.1)" /* Semi-transparent white */,
+
+            backdropFilter: "blur(10px)" /* Blur effect */,
+            WebkitBackdropFilter: "blur(10px)" /* For Safari support */,
+            border: "1px solid rgba(255, 255, 255, 0.3)" /* Optional border */,
+            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+            borderBottomLeftRadius: "10px",
+            borderBottomRightRadius: "10px",
+            //  padding: "20px" /* Internal padding */,
+            color: "#ffffff" /* Text color */,
+          }}
+        >
+          <div className="flex  flex-col justify-center items-center xl:flex-row border border-gray-300 rounded-md shadow-md p-2 bg-white   space-y-4 md:space-y-0">
+            <div className=" flex   justify-center items-center w-full md:w-auto">
+              <div
+                style={{
+                  color: "#ffffff" /* Text color */,
+                  alignContent: "center",
+                  justifyContent: "center",
+                  borderRadius: 7,
+                }}
+              >
+                <FilterDialogx />
+              </div>
+
+              <Select.Root
+                value={selectedCity}
+                onValueChange={(value) => handleChange(value)}
+              >
+                <div className="w-full md:w-[10vw] bg-white z-1000">
+                  <Select.Trigger className="w-[100px] bg-white inline-flex items-center justify-between px-10 py-2 text-sm text-gray-600">
+                    <Select.Value
+                      placeholder="Select City"
+                      className="bg-white"
+                    />
+                  </Select.Trigger>
+                  <Select.Portal>
+                    <Select.Content
+                      position="popper"
+                      avoidCollisions={false}
+                      className="z-10 mt-3 overflow-y-auto bg-white border rounded-lg shadow-sm text-sm"
+                    >
+                      <Select.Viewport>
+                        {menuItems.map((item, idx) => (
+                          <SelectItem key={idx} value={item}>
+                            <div> {item}</div>
+                          </SelectItem>
+                        ))}
+                      </Select.Viewport>
+                    </Select.Content>
+                  </Select.Portal>
+                </div>
+              </Select.Root>
             </div>
-          ))}
+
+            <div
+              style={{
+                // backgroundColor:"black",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                width: "100%", // Ensure the parent container uses full width
+              }}
+            >
+              <div style={{ paddingRight: 5, color: "black" }}>|</div>
+              <CiSearch color="black" />
+              <div className="flex-grow mx-2">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search Jobs by skills, location ..."
+                  style={inputStyle}
+                  className="w-full py-2 px-4 bg-white border-0 focus:outline-none focus:ring-0"
+                />
+              </div>
+              <div style={{ paddingRight: 5, color: "black" }}>|</div>
+            </div>
+
+            <button
+              onClick={handleSearch}
+              style={{ borderRadius: 7, backgroundColor: PRIMARY_COLOR }}
+              className=" hover:bg-blue-800 text-white font-bold py-2 px-20 focus:outline-none focus:shadow-outline"
+            >
+              Search
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="py-4 px-2"
-        style={{
-          width: "100%",
-          background: "rgba(209, 189, 189, 0.1)" /* Semi-transparent white */,
-          
-          backdropFilter: "blur(10px)" /* Blur effect */,
-          WebkitBackdropFilter: "blur(10px)" /* For Safari support */,
-          border: "1px solid rgba(255, 255, 255, 0.3)" /* Optional border */,
-          boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-          borderBottomLeftRadius: "10px",
-          borderBottomRightRadius: "10px",
-          //  padding: "20px" /* Internal padding */,
-          color: "#ffffff" /* Text color */,
-         }}
-      >
-        <div className="flex  flex-col justify-center items-center xl:flex-row border border-gray-300 rounded-md shadow-md p-2 bg-white   space-y-4 md:space-y-0">
-          <div className=" flex   justify-center items-center w-full md:w-auto">
-            <div
-              style={{
-                color: "#ffffff" /* Text color */,
-                alignContent: "center",
-                justifyContent: "center",
-                borderRadius: 7,
-              }}
-            >
-              <FilterDialogx />
-            </div>
+      <div className="hidden lg:block absolute   right-[5vw] bottom-[12vh] 2xl:-right-[15vw] 2xl:-bottom-[15vh]">
+        <img className=" h-[20vh]  2xl:h-[30vh]" src={CompanyImg} />
+      </div>
+      <div className="hidden lg:block absolute   right-[15vw] bottom-[20vh] 2xl:-right-[8vw] 2xl:bottom-[5vh]">
+        <img className=" h-[20vh]  2xl:h-[30vh]" src={RightLine} />
+      </div>
 
-            <Select.Root
-              value={selectedCity}
-              onValueChange={(value) => handleChange(value)}
-            >
-              <div className="w-full md:w-[10vw] bg-white z-1000">
-                <Select.Trigger className="w-[100px] bg-white inline-flex items-center justify-between px-10 py-2 text-sm text-gray-600">
-                  <Select.Value
-                    placeholder="Select City"
-                    className="bg-white"
-                  />
-                </Select.Trigger>
-                <Select.Portal>
-                  <Select.Content
-                    position="popper"
-                    avoidCollisions={false}
-                    className="z-10 mt-3 overflow-y-auto bg-white border rounded-lg shadow-sm text-sm"
-                  >
-                    <Select.Viewport>
-                      {menuItems.map((item, idx) => (
-                        <SelectItem  key={idx} value={item}>
-                         <div > {item}</div>
-                        </SelectItem>
-                      ))}
-                    </Select.Viewport>
-                  </Select.Content>
-                </Select.Portal>
-              </div>
-            </Select.Root>
-          </div>
+      <div className="hidden lg:block absolute   left-[5vw] bottom-[12vh] 2xl:-left-[20vw] 2xl:-bottom-[15vh]">
+        <img className=" h-[20vh]  2xl:h-[30vh]" src={CandidateImg} />
+      </div>
 
-          <div
-            style={{
-              // backgroundColor:"black",
-               display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              width: "100%", // Ensure the parent container uses full width
-            }}
-          >
-            <div style={{ paddingRight: 5, color: "black" }}>|</div>
-            <CiSearch color="black" />
-            <div className="flex-grow mx-2">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Jobs by skills, location ..."
-                style={inputStyle}
-                className="w-full py-2 px-4 bg-white border-0 focus:outline-none focus:ring-0"
-              />
-            </div>
-            <div style={{ paddingRight: 5, color: "black" }}>|</div>
-          </div>
-
-          <button
-            onClick={handleSearch}
-            style={{ borderRadius: 7, backgroundColor: PRIMARY_COLOR }}
-            className=" hover:bg-blue-800 text-white font-bold py-2 px-20 focus:outline-none focus:shadow-outline"
-          >
-            Search
-          </button>
-        </div>
+      <div className="hidden lg:block absolute   left-[15vw] bottom-[20vh] 2xl:-left-[10vw] 2xl:bottom-[10vh]">
+        <img className=" h-[20vh]  2xl:h-[30vh]" src={LeftLine} />
       </div>
     </div>
   );

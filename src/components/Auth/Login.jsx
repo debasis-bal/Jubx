@@ -1,57 +1,28 @@
- import React, { useContext, useState } from "react";
+import React, { useContext, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 // import { useAuth } from "../../provider/AuthProvider";
 import adminContext from "../../context/AdminContext/AdminContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
- import Navbar from "../Navbar";
+import Navbar from "../Navbar";
 import Footer from "../Footer";
 
 const Login1 = () => {
   // const { setToken } = useAuth();
   const navigate = useNavigate();
-  const context = useContext(adminContext);
-  const { LoginUsers } = context;
-  const [user, setUser] = useState({
-    email: "",
-    password: "",
-  });
 
-  const handleData = (key, value) => {
-    setUser((prevItem) => ({
-      ...prevItem,
-      [key]: value,
-    }));
-  };
-  // const handleLogin = () => {
-  //   setToken(
-  //     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXN1bHQiOnsiaWQiOjEwMDAwLCJuYW1lIjoiU0lESEFSVEhBIiwiZW1haWwiOiJzaWRoYXJ0aGE3NTgwMTNAZ21haWwuY29tIiwicGhvbmUiOiIxMjM0NTY3ODkwIiwiaW1hZ2UiOiJwcm9maWxlL3Byb2ZpbGVfMTcwNTA1Nzk2ODgwMC5qcGciLCJpc19tYW5hZ2VyIjoxLCJnZW5kZXIiOiIiLCJhZGRyZXNzIjoiQWdyaWdvbGQgRm9ydHVuZSBmbGF0IHBlbnRob3VzZSA0MDEsIEFyZWtlcmVnYXRlIDU2ODc1NSIsImFnZSI6MCwic3RhdHVzIjoxLCJzdWJzY3JpcHRpb24iOjEsImt5Y192ZXJpZmllZCI6MSwiY3JlYXRlZF9hdCI6IjIwMjQtMDMtMDZUMDk6NTU6MDEuMDAwWiIsInVwZGF0ZWRfYXQiOiIyMDI0LTAzLTEzVDA2OjA4OjU1LjAwMFoifSwiaWF0IjoxNzExNDMxNjUxLCJleHAiOjE3MTI3Mjc2NTF9.76q7e0r0dkcKtdoNDaT0u9av1fClUcSBdPBJcpq_onM"
-  //   );
-  //   navigate("/", { replace: true });
-  // };
-
-  const handleSubmit = async (event) => {
-    try {
-      const result = await LoginUsers(user);
-      // Promise resolved
-      console.log("Promise resolved:", result);
-
-      // Set a timeout to delay the action by 1 second (1000 ms)
-      navigate("/", { replace: true });
-
-      // Cleanup the timer when the component unmounts
-
-      // Perform operations based on resolved result
-    } catch (error) {
-      // Promise rejected
-      console.error("Promise rejected:", error);
-      // Perform operations based on rejected error
-    }
-
-    // onSearch(query);
+  const handleNavigate = (type) => {
+    navigate("/user_login", {
+      state: { type: type },
+    });
   };
 
+  const handleNavigateSignUp = (type) => {
+    navigate("/user_signup", {
+      state: { type: type },
+    });
+  };
   return (
     <main className="w-full h-full flex flex-col">
       <ToastContainer position="top-center" />
@@ -70,44 +41,43 @@ const Login1 = () => {
         </p>
 
         <div className="w-full flex justify-center">
-        <div className=" ">
-          <div className="relative flex-1 flex  items-center justify-center w-[50vw]    lg:flex">
-            <div className="relative z-10 w-full  bg-transparent">
-              <div className="space-y-3">
-                <div className="flex items-center -space-x-3 overflow-hidden bg-transparent">
-                  <img
-                    alt=""
-                    src="https://randomuser.me/api/portraits/women/79.jpg"
-                    className="w-30 h-10 rounded-full border-2 border-white"
-                  />
-                  <img
-                    alt=""
-                    src="https://api.uifaces.co/our-content/donated/xZ4wg2Xj.jpg"
-                    className="w-30 h-10 rounded-full border-2 border-white"
-                  />
-                  <img
-                    alt=""
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-0.3.5&q=80&fm=jpg&crop=faces&fit=crop&h=200&w=200&s=a72ca28288878f8404a795f39642a46f"
-                    className="w-30 h-10 rounded-full border-2 border-white"
-                  />
-                  <img
-                    alt=""
-                    src="https://randomuser.me/api/portraits/men/86.jpg"
-                    className="w-30 h-10 rounded-full border-2 border-white"
-                  />
+          <div className=" ">
+            <div className="relative flex-1 flex  items-center justify-center w-[50vw]    lg:flex">
+              <div className="relative z-10 w-full  bg-transparent">
+                <div className="space-y-3">
+                  <div className="flex items-center -space-x-3 overflow-hidden bg-transparent">
+                    <img
+                      alt=""
+                      src="https://randomuser.me/api/portraits/women/79.jpg"
+                      className="w-30 h-10 rounded-full border-2 border-white"
+                    />
+                    <img
+                      alt=""
+                      src="https://api.uifaces.co/our-content/donated/xZ4wg2Xj.jpg"
+                      className="w-30 h-10 rounded-full border-2 border-white"
+                    />
+                    <img
+                      alt=""
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-0.3.5&q=80&fm=jpg&crop=faces&fit=crop&h=200&w=200&s=a72ca28288878f8404a795f39642a46f"
+                      className="w-30 h-10 rounded-full border-2 border-white"
+                    />
+                    <img
+                      alt=""
+                      src="https://randomuser.me/api/portraits/men/86.jpg"
+                      className="w-30 h-10 rounded-full border-2 border-white"
+                    />
 
-                  <p className="text-sm text-black-400 font-medium translate-x-5 bg-transparent">
-                    Trust of 5000+ users
-                  </p>
+                    <p className="text-sm text-black-400 font-medium translate-x-5 bg-transparent">
+                      Trust of 50,000+ users
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        </div>
-
       </div>
-      
+
       <div className="w-full max-w-7xl mx-auto  mt-[10vh] mb-[10vh] flex justify-center items-center ">
         <div
           style={{
@@ -144,11 +114,22 @@ const Login1 = () => {
                 Share your expertise, connect with top talent, and enjoy the
                 freedom to work on your terms. Join us today!
               </p>
-              <a href="/interviewer-login">
-                <button className="bg-[#2a5297] text-white px-6 py-2 mt-4 rounded-lg">
-                  Login
-                </button>
-              </a>
+
+              <button
+                onClick={() => handleNavigate(2)}
+                className="   px-6 py-2 mt-4 rounded-lg"
+                style={{
+                  border: "1px solid #2a5297",
+                }}
+              >
+                Login
+              </button>
+              <button
+                onClick={() => handleNavigateSignUp(2)}
+                className="bg-[#2a5297] text-white px-6 py-2 mt-4 rounded-lg ml-4"
+              >
+                Register
+              </button>
             </div>
           </div>
           <div
@@ -177,11 +158,22 @@ const Login1 = () => {
                 professionals. Get a detailed candidate performance report
                 within just 5 minutes.
               </p>
-              <a href="company-login">
-                <button className="bg-[#2a5297] text-white px-6 py-2 mt-4 rounded-lg">
-                  Login
-                </button>
-              </a>
+
+              <button
+                onClick={() => handleNavigate(1)}
+                className="  px-6 py-2 mt-4 rounded-lg"
+                style={{
+                  border: "1px solid #2a5297",
+                }}
+              >
+                Login
+              </button>
+              <button
+                onClick={() => handleNavigateSignUp(1)}
+                className="bg-[#2a5297] text-white px-6 py-2 mt-4 rounded-lg ml-4"
+              >
+                Register
+              </button>
             </div>
           </div>
           <div
@@ -212,11 +204,21 @@ const Login1 = () => {
                 to boost your career opportunities.
               </p>
 
-              <a href="/candidate-login">
-                <button className="bg-[#2a5297] text-white px-6 py-2 mt-4 rounded-lg">
-                  Login
-                </button>
-              </a>
+              <button
+                onClick={() => handleNavigate(0)}
+                className="  px-6 py-2 mt-4 rounded-lg"
+                style={{
+                  border: "1px solid #2a5297",
+                }}
+              >
+                Login
+              </button>
+              <button
+                onClick={() => handleNavigateSignUp(0)}
+                className="bg-[#2a5297] text-white px-6 py-2 mt-4 rounded-lg ml-4"
+              >
+                Register
+              </button>
             </div>
           </div>
                   

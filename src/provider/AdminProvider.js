@@ -1,6 +1,6 @@
 import { BASE_URL } from "../constant";
 import AdminContext from "../context/AdminContext/AdminContext";
- import { toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "../provider/AuthProvider";
 
@@ -8,16 +8,18 @@ const AdminState = (propsx) => {
   const { setToken } = useAuth();
 
   const CreateUser = async (props) => {
-    const { name, phone, email, password,is_manager } = props;
+    const { name, phone, email, password, is_manager } = props;
+
+    console.log(props);
 
     return new Promise(async (resolve, reject) => {
       try {
-        const response = await fetch(`${BASE_URL}/users/resell/create`, {
+        const response = await fetch(`${BASE_URL}/users/create`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
-           },
+          },
           body: JSON.stringify({
             name: name,
             phone: phone,
@@ -28,30 +30,27 @@ const AdminState = (propsx) => {
             age: 0,
             gender: "",
             address: "",
+            about: "",
+            user_name: null,
+            last_name: "",
           }),
         });
         if (response.status === 200) {
-          console.log("return 200")
-          const json = await response.json();
-          toast.success("Login successful");
+          //const json = await response.json();
+          toast.success("Registered successful");
 
-          const jsonString = JSON.stringify(json);
-          localStorage.setItem("me", jsonString);
-          localStorage.setItem("token", json.token);
-
-          setToken(json.token);
           resolve(true);
           // navigate("/", { replace: true });
         } else {
-          console.log(response.status)
-          toast.error("Couldn't create account try again later");
+          //console.log(response.status);
+          toast.error("Couldn't create account, try again later");
           reject("Signup Failed");
 
           //console.log("FAILED WITH STATUS CODE " + response.status.toString());
           //  //  props.showAlert("Unknown error occurred", "danger");
         }
       } catch (error) {
-        console.log(error)
+        // console.log(error);
         toast.error("Couldn't create account try again later");
 
         reject(error);
@@ -60,11 +59,11 @@ const AdminState = (propsx) => {
   };
 
   const LoginUsers = async (props) => {
-    const { email, password } = props;
-    // const { slug } = props;
+    const { email, password, is_manager } = props;
+
     return new Promise(async (resolve, reject) => {
       try {
-         const response = await fetch(`${BASE_URL}/users/resell/login`, {
+        const response = await fetch(`${BASE_URL}/users/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -73,18 +72,22 @@ const AdminState = (propsx) => {
           body: JSON.stringify({
             email: email,
             password: password,
+            is_manager: is_manager,
           }),
         });
         if (response.status === 200) {
           const json = await response.json();
           toast.success("Login successful");
 
-          const jsonString = JSON.stringify(json);
-          localStorage.setItem("me", jsonString);
-          localStorage.setItem("token", json.token);
+          if (json.data.length > 0) {
+            const jsonString = JSON.stringify(json.data[0]);
+            localStorage.setItem("me", jsonString);
+            localStorage.setItem("token", json.token);
 
-          setToken(json.token);
-          resolve(true);
+            setToken(json.token);
+            resolve(true);
+          }
+
           // navigate("/", { replace: true });
         } else if (response.status === 403) {
           toast.error("Your access has been revoked, Contact your Admin");
@@ -105,34 +108,30 @@ const AdminState = (propsx) => {
   };
 
   const UpdateUser = async (props) => {
-    const { id, name, phone, email, image, address } = props;
- 
-    console.log("data added")
-    console.log(props);
+    const data = props.data;
  
     return new Promise(async (resolve, reject) => {
       try {
-        const response = await fetch(`${BASE_URL}/users/resell/update`, {
+        const response = await fetch(`${BASE_URL}/users/update/candidate`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            phone: phone, 
-            image: image, 
-            address:  address,
-            id: id, 
-           
-          }),
+          body: JSON.stringify(data),
         });
-        console.log("check added")
+       
         if (response.status === 200) {
-          toast.success("User updated successfully");
-          getAUserByID({id:id});
+          const json = await response.json();
+         
+          if (json.data.length > 0) {
+            const jsonString = JSON.stringify(json.data[0]);
+            localStorage.setItem("me", jsonString);
+       
+          }
+          toast.success("Profile updated successfully");
+
           resolve(true);
         } else if (response.status === 403) {
           toast.error("Your access has been revoked, Contact your Admin");
@@ -142,15 +141,15 @@ const AdminState = (propsx) => {
           reject("Update Failed");
         }
       } catch (error) {
-        console.error(error);
+       
         toast.error("Couldn't update user, Try again later");
         reject(error);
       }
     });
   };
+
   const getAUserByID = async (props) => {
     const { id } = props;
- 
 
     try {
       const response = await fetch(`${BASE_URL}/users/resell/get/${id}`, {
@@ -159,7 +158,6 @@ const AdminState = (propsx) => {
           "Content-Type": "application/json",
           Accept: "application/json",
           Authorization: `Bearer ${localStorage.getItem("token")}`,
-
         },
       });
 
@@ -168,7 +166,6 @@ const AdminState = (propsx) => {
         const jsonString = JSON.stringify(json.data[0]);
 
         localStorage.setItem("me", jsonString);
-
       } else if (response.status === 403) {
         toast.error("Your access has been revoked, Contact your Admin");
       } else {

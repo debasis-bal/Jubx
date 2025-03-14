@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import React, { useState, useEffect } from "react";
 import { FaAngleDown } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import "./styles.css";
+
 const menuAnimation = {
   hidden: {
     opacity: 0,
@@ -49,22 +49,8 @@ const SidebarMenu = ({ route, showAnimation, isOpen, setIsOpen }) => {
   }, [isOpen]);
   return (
     <>
-      <div
-        style={{
-          display: "flex",
-          color: "white",
-
-          padding: "5px 10px",
-          borderRight: "4px solid transparent",
-          transition: "0.2s cubic-bezier(0.6, -0.28, 0.735, 0.045)",
-          justifyContent: "space-between",
-        }}
-        onClick={toggleMenu}
-      >
-        <div style={{
-             display: "flex",
-             gap: "10px",
-        }}>
+      <div className="menu" onClick={toggleMenu}>
+        <div className="menu_item">
           <div className="icon">{route.icon}</div>
           <AnimatePresence>
             {isOpen && (
@@ -73,7 +59,7 @@ const SidebarMenu = ({ route, showAnimation, isOpen, setIsOpen }) => {
                 initial="hidden"
                 animate="show"
                 exit="hidden"
-                style={{ whiteSpace: "nowrap", fontSize: "15px" }}
+                className="link_text"
               >
                 {route.name}
               </motion.div>
@@ -101,35 +87,17 @@ const SidebarMenu = ({ route, showAnimation, isOpen, setIsOpen }) => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-            }}
+            className="menu_container"
           >
             {route.subRoutes.map((subRoute, i) => (
               <motion.div variants={menuItemAnimation} key={i} custom={i}>
-                <NavLink
-                  to={subRoute.path}
-                  className="link"
-                  style={{
-                    display: "flex",
-                    color: "white",
-                    gap: "10px",
-                    padding: "5px 10px",
-                    borderRight: "4px solid transparent",
-                    transition: "0.2s cubic-bezier(0.6, -0.28, 0.735, 0.045)",
-                    textDecoration: "none",
-                  }}
-                >
+                <NavLink to={subRoute.path} className="link"  style={{ textDecoration: 'none' }}>
                   <div className="icon">{subRoute.icon}</div>
-                  <motion.div
-                    style={{
-                      whiteSpace: "nowrap",
-                      fontSize: "15px",
-                    }}
+                  <motion.div 
+                  className="link_text"
                   >
                     {subRoute.name}
-                  </motion.div>
+                    </motion.div>
                 </NavLink>
               </motion.div>
             ))}

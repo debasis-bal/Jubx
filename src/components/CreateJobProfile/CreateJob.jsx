@@ -114,13 +114,16 @@ const CreateJob = () => {
                   Job category:-
                 </label>
                 <div>
+
+
                   <Provider>
                     <SegmentedControl
-                      value={value}
-                      onValueChange={(e) => setValue(e.value)}
+                      value={data.language}
+                     // onValueChange={(e) => setValue(e.value)}
                       items={["Sales", "Digital marketing"]}
                     />
                   </Provider>
+                  
                 </div>
               </div>
 

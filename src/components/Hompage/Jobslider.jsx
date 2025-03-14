@@ -128,7 +128,7 @@ const Jobslider = () => {
       >
         <img className="h-[200px] mb-2" src={jobsearch} alt="Job Search" />
         <h1 className="text-2xl font-bold text-white">
-          Explore Real Estate Opportunities
+          Explore  Opportunities
         </h1>
         <p className="text-white text-base w-[20vw]">
           Discover endless possibilities in real estate, where opportunities to

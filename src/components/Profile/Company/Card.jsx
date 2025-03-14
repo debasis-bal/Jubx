@@ -4,11 +4,13 @@ import {
   Button,
   Card,
   CardBody,
-  Image,
+  
   CardHeader,
   Typography,
 } from "@material-tailwind/react";
  import Img from "../../../assets/images/Prestige.png"
+
+ 
 const UserProfile1 = () => {
   return (
     <section className="container mx-auto px-8 py-10">

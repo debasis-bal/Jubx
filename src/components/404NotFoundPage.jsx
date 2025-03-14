@@ -20,7 +20,7 @@ const NotFoundPage = () => {
         </svg>
       ),
       title: "Resources",
-      desc: "Your one stop destination for all your real estate needs",
+      desc: "Your one stop destination for all your real estate job hunt needs",
       href: "/",
     },
   

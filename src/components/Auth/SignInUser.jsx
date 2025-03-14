@@ -1,19 +1,27 @@
 import React, { useContext, useState } from "react";
 import Logo from "../../assets/images/Logo.png"; // Path to your image file
  
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 // import { useAuth } from "../../provider/AuthProvider";
 import adminContext from "../../context/AdminContext/AdminContext";
  import "react-toastify/dist/ReactToastify.css";
-import { PRIMARY_COLOR } from "../../constant";
- const CandidateLogin = () => {
-    
+ import { toast } from "react-toastify";
+ import { PRIMARY_COLOR } from "../../constant";
+
+ import { ToastContainer } from "react-toastify";
+
+ const SigniN = () => {
+  const location = useLocation();
+
+  const { type } = location.state || {};
+
     const navigate = useNavigate();
     const context = useContext(adminContext);
     const { LoginUsers } = context;
     const [user, setUser] = useState({
       email: "",
       password: "",
+     
     });
   
     const handleData = (key, value) => {
@@ -24,19 +32,26 @@ import { PRIMARY_COLOR } from "../../constant";
     };
 
     const handleSubmit = async (event) => {
+     
         try {
-          const result = await LoginUsers(user);
+          const result = await LoginUsers({
+            email: user.email,
+            password: user.password,
+            is_manager: type
+          });
           // Promise resolved
           console.log("Promise resolved:", result);
-    
+
           // Set a timeout to delay the action by 1 second (1000 ms)
           navigate("/", { replace: true });
-    
+ 
           // Cleanup the timer when the component unmounts
     
           // Perform operations based on resolved result
+
         } catch (error) {
           // Promise rejected
+ 
           console.error("Promise rejected:", error);
           // Perform operations based on rejected error
         }
@@ -45,6 +60,7 @@ import { PRIMARY_COLOR } from "../../constant";
       };
   return (
     <div>
+      <ToastContainer/>
         <div className=" w-full h-screen text-gray-600 flex flex-col  items-center justify-center">
           <div className="text-center flex flex-col justify-start items-start">
             <img
@@ -63,7 +79,7 @@ import { PRIMARY_COLOR } from "../../constant";
                   style={{
                     color: PRIMARY_COLOR,
                   }}
-                  href="/candidate-signup"
+                  href="/user_signup"
                   className="font-medium  "
                 >
                   Sign up
@@ -77,7 +93,7 @@ import { PRIMARY_COLOR } from "../../constant";
             className="mt-8 max-w-md space-y-5"
           >
             <div className="w-[400px]">
-              <label className="font-medium">Email</label>
+              <label className="font-medium">Email </label>
               <input
                 type="email"
                 required
@@ -118,4 +134,4 @@ import { PRIMARY_COLOR } from "../../constant";
   )
 }
 
-export default CandidateLogin
+export default SigniN

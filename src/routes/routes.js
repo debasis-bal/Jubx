@@ -1,16 +1,15 @@
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { useAuth } from "../provider/AuthProvider";
 import { ProtectedRoute } from "./ProtectedRoute";
-// import LoginPage from "../components/Auth/LoginPage";
+
 import LogoutPage from "../components/Auth/LogoutPage";
 import Homepage from "../components/Hompage/Hompage";
 import NotFoundPage from "../components/404NotFoundPage";
 import Login1 from "../components/Auth/Login";
-import Signup from "../components/Auth/Signup";
- import Navbar from "../components/Navbar";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
- import ContactUs from "../components/Contact";
+import ContactUs from "../components/Contact";
 import AccountDetails from "../components/Profile/Candidate/AccountDetails";
 import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
@@ -18,18 +17,16 @@ import FAQs from "../components/FAQs";
 import BookDemo from "../components/BookDemo/BookDemo";
 import Jobprofile from "../components/CreateJobProfile/CreateJob";
 import Content from "../components/InterviewLoginPage/InterviewLogin";
- import Interviewer from "../components/InterviewerStepper/Interviewer";
- import Alltable from "../components/AllCandidateTable/Alltable";
+import Interviewer from "../components/InterviewerStepper/Interviewer";
+import Alltable from "../components/AllCandidateTable/Alltable";
 import CompanyDetails from "../components/Profile/Company/CompanyDetails";
 import CandidateCard from "../components/JobDetailsCard/CandidateCard";
 import CandidateDetails from "../components/JobDetailsCard/CandidateDetails";
 import CreateJob from "../components/CreateJobProfile/CreateJob";
-import CandidateLogin from "../components/Auth/CandidateLogin";
-import CompanyLogin from "../components/Auth/CompanyLogin";
-import InterviewerLogin from "../components/Auth/InterviewerLogin";
-import CandidateSignup from "../components/Auth/CandidateSignup";
-import InterviewerSignup from "../components/Auth/InterviewerSignup";
-import CompanySignup from "../components/Auth/CompanySignup";
+import SigniN from "../components/Auth/SignInUser";
+import Signup from "../components/Auth/Signup";
+import SideBar from "../components/Sidebar/SideBar";
+
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -81,7 +78,7 @@ const Routes = (props) => {
       path: "/candidateDetails",
       element: (
         <div>
-          <Navbar/>
+          <Navbar />
           <CandidateDetails />
           <Footer />
         </div>
@@ -230,34 +227,19 @@ const Routes = (props) => {
         {
           path: "/user/my-account",
           element: (
-            <div>
-              <Navbar />
-              {/* <SideBar> */}
-              <AccountDetails />
-              {/* </SideBar> */}
-              <div className="block lg:hidden">
+            <SideBar>
+              <div>
+                <Navbar />
+                {/* <SideBar> */}
                 <AccountDetails />
+                {/* </SideBar> */}
+                <div className="block lg:hidden">
+                  <AccountDetails />
+                </div>
+
+                <Footer />
               </div>
-
-              <Footer />
-            </div>
-          ),
-        },
-
-        {
-          path: "/user/my-account",
-          element: (
-            <div>
-              <Navbar />
-              {/* <SideBar> */}
-              <AccountDetails />
-              {/* </SideBar> */}
-              <div className="block lg:hidden">
-                <AccountDetails />
-              </div>
-
-              <Footer />
-            </div>
+            </SideBar>
           ),
         },
 
@@ -299,29 +281,23 @@ const Routes = (props) => {
       path: "/login",
       element: <Login1 />,
     },
+
     {
-      path: "/candidate-login",
-      element: <CandidateLogin />,
+      path: "/user_login",
+      element: (
+        <div>
+          <SigniN />
+        </div>
+      ),
     },
+
     {
-      path: "/company-login",
-      element: <CompanyLogin />,
-    },
-    {
-      path: "/interviewer-login",
-      element: <InterviewerLogin />,
-    },
-    {
-      path: "/interviewer-signup",
-      element: <InterviewerSignup />,
-    },
-    {
-      path: "/candidate-signup",
-      element: <CandidateSignup />,
-    },
-    {
-      path: "/company-signup",
-      element: <CompanySignup />,
+      path: "/user_signup",
+      element: (
+        <div>
+          <Signup />
+        </div>
+      ),
     },
   ];
 

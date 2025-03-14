@@ -8,21 +8,21 @@ import Pricing from "./Pricing";
 import Steps3 from "./Steps3";
 import Navbarx from "../Navbar";
 import Jobslider from "./Jobslider1";
-<<<<<<< HEAD
- 
-import AvailableInMobile from "./MobileFriendly";
- 
-import { LaptopMinimalCheck } from "lucide-react";
-import { PRIMARY_COLOR } from "../../constant";
-import SearchBarWithDropdown from "./DropdownStates";
-=======
-
->>>>>>> 39c208439db27f28e983eb1ba09d371940e33873
 import IMG1 from "../../assets/images/img1.jpeg";
 import IMG2 from "../../assets/images/img2.jpeg";
 import IMG3 from "../../assets/images/img3.jpeg";
 import IMG4 from "../../assets/images/img4.jpeg";
 import IMG5 from "../../assets/images/img5.jpeg";
+
+import BannerWithoutLogo from "../../assets/images/BannerWithoutLogo.png";
+import BannerWithtLogo from "../../assets/images/BannerWithLogo.png";
+import BG_white from "../../assets/images/bg_white.png";
+import BG_transparent from "../../assets/images/bg_transparent.png";
+import CandidateImg from "../../assets/images/Candidates.png";
+import CompanyImg from "../../assets/images/Company.png";
+import LeftLine from "../../assets/images/LeftLine.png";
+import RightLine from "../../assets/images/RightLine.png";
+
 import "./CardStyle.css";
 import { LaptopMinimalCheck } from "lucide-react";
 
@@ -75,7 +75,8 @@ const Hompage = () => {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "#b5c7e0",
+          //backgroundColor: "#b5c7e0",
+          backgroundImage: `url(${BG_white})`,
         }}
         className="h-[70vh] mb-[90vh] sm:mb-[60vh] md:mb-[40vh] lg:mb-[50vh] "
       >
@@ -92,15 +93,15 @@ const Hompage = () => {
           className="w-full top-[12%] md:top-[18%]"
         >
           <p
-            className="text-3xl sm:text-5xl"
+            className="text-black md:text-white text-3xl sm:text-5xl"
             style={{
               fontFamily: "Playfair Display,sans-serif",
             }}
           >
             JUBS
           </p>
-          <h2 style={{ marginBottom: "10px" }} className="text-lg sm:text-2xl">
-            hire/get-hired
+          <h2 style={{ marginBottom: "10px" }} className="text-black md:text-white text-lg sm:text-2xl">
+            hire/get hired
           </h2>
         </div>
 
@@ -271,13 +272,13 @@ const Hompage = () => {
 
         <div
           style={{
-            position: "absolute",
+            position: "absolute ",
           }}
           className="top-[73%] lg:top-[70%]  "
         >
-          <div className="relative flex-1 flex  items-center justify-center w-[50vw]    lg:flex">
+          <div className="relative flex-1 flex items-center justify-center lg:flex">
             <div className="relative z-10 w-full  bg-transparent">
-              <div className="space-y-3">
+              <div className="space-y-3 ">
                 <div className="flex items-center -space-x-3 overflow-hidden bg-transparent">
                   <img
                     alt=""
@@ -301,7 +302,7 @@ const Hompage = () => {
                   />
 
                   <p className="text-sm text-black-400 font-medium translate-x-5 bg-transparent">
-                    Trust of 5000+ users
+                    Trust of 50,000+ users
                   </p>
                 </div>
               </div>
@@ -312,20 +313,26 @@ const Hompage = () => {
         {/* <div
           style={{
             position: "absolute",
+            right: 0,
+            height: "20vh",
           }}
-          className="bottom-[10%] "
+          className="block xl:hidden top-2  sm:-top-4 w-[100px] sm:w-[150px]"
         >
-          <Jobslider />
+          <img src={SittingOnKey1} />
         </div> */}
+
+
+
+
       </div>
       <Jobslider />
       <div className="mt-[100vh] md:mt-[65vh] lg:mt-[0vh]">
         <SlickList3 />
       </div>
 
-     <div className=" mt-[20vh] mb-[20vh]">
-     <CandidateSlider />
-     </div>
+      <div className=" mt-[20vh] mb-[20vh]">
+        <CandidateSlider />
+      </div>
 
       <div className="p-4 mt-20 max-w-7xl mx-auto justify-center justify-items-center items-center grid grid-cols-1 md:grid-cols-2 gap-10 lg:grid-cols-3">
         <div className="card">

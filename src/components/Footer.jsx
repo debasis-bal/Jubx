@@ -644,59 +644,7 @@ const Footer = () => {
           
         </div>
         
-        <div className="py-10 flex flex-col lg:flex-row justify-between items-center">
-          <div
-            className="duration-150 text-gray-300 mx-[15vw] md:mx[10vw]"
-            style={{
-              fontFamily: "Poppins, sans-serif",
-
-              marginTop: 10,
-              fontSize: 14,
-            }}
-          >
-            Contact: contact@jubs.in
-          </div>
-          <div
-            style={{
-              backgroundColor: "white",
-              width: 2,
-              height: 20,
-            }}
-          ></div>
-          <div
-            className="duration-150 text-gray-300"
-            style={{
-              fontFamily: "Poppins, sans-serif",
-              marginLeft: "10vw",
-              marginRight: "10vw",
-              marginTop: 10,
-              fontSize: 14,
-            }}
-          >
-            BENGALURU, KARNATAKA
-          </div>
-          <div
-            style={{
-              backgroundColor: "white",
-              width: 2,
-              height: 20,
-            }}
-          ></div>
-          <div
-            className="duration-150 text-gray-300"
-            style={{
-              fontFamily: "Poppins, sans-serif",
-              textAlign: "center",
-              marginLeft: "10vw",
-              marginRight: "10vw",
-              marginTop: 10,
-              fontSize: 14,
-            }}
-          >
-            Industrial Layout, Block 1A, Wework Prestige Atlanta, 80 feet main
-            road, Koramangla
-          </div>
-        </div>
+         
 
         <div
           style={{
