@@ -7,10 +7,70 @@ import "react-toastify/dist/ReactToastify.css";
 const JubsState = (propsx) => {
   const [assets, setAssets] = useState([]);
   const [totalAssets, setTotalAssets] = useState(0);
+  const [jobsx, setJobs] = useState([]);
+  const [job, setJob] = useState(null);
 
+  const [totalJobs, setTotalJobs] = useState(0);
   const [asset, setAsset] = useState(null);
 
-  const getSearchAssets = async (props) => {
+  const getAllJOBS = async (props) => {
+    const { page } = props;
+
+    const limit = 10;
+    const offset = page ? (page - 1) * limit : 0;
+
+    const queryParams = {
+      limit: limit,
+      offset: offset,
+    };
+
+    // API Call
+    // console.log(queryParams)
+
+    try {
+      const response = await fetch(
+        `${BASE_URL}/jubs/getallx?${new URLSearchParams(queryParams)}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const json = await response.json();
+        // console.log(json.data)
+        const parsedData = json.data.map((item) => ({
+          ...item,
+
+          official_notification: JSON.parse(item.official_notification),
+          skills: JSON.parse(item.skills),
+        }));
+
+        if (json.data.length > 0) {
+          setJobs(parsedData);
+
+          setTotalJobs(json.total);
+
+          //console.log(parsedData);
+        } else {
+          setJobs([]);
+          setTotalJobs(0);
+        }
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        //console.log("FAILED WITH STATUS CODE " + response.status.toString());
+      }
+    } catch (e) {
+      // console.log(e.message);
+      console.log("SERVER DOWN");
+    }
+  };
+
+  const getJOBS = async (props) => {
     const {
       page,
       property_type,
@@ -97,15 +157,11 @@ const JubsState = (propsx) => {
     }
   };
 
-  const getAAsset = async (props) => {
-    const { slug } = props;
-
-    // API Call
-    console.log("THIS IS SLUG");
-    console.log(slug);
+  const getJobById = async (props) => {
+    const { id } = props;
 
     try {
-      const response = await fetch(`${BASE_URL}/asset/resell/getx/${slug}`, {
+      const response = await fetch(`${BASE_URL}/jubs/get/${id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -118,16 +174,12 @@ const JubsState = (propsx) => {
         const parsedData = json.data.map((item) => ({
           ...item,
 
-          property_images: JSON.parse(item.property_images),
-          floor_plan: JSON.parse(item.floor_plan),
-          aminities: JSON.parse(item.aminities),
-          landmarks: JSON.parse(item.landmarks),
-          faqs: JSON.parse(item.faqs),
-          brochure: JSON.parse(item.brochure),
+          official_notification: JSON.parse(item.official_notification),
+          skills: JSON.parse(item.skills),
         }));
 
         if (json.data.length > 0) {
-          setAsset(parsedData[0]);
+          setJob(parsedData[0]);
           // console.log(parsedData);
         }
       } else if (response.status === 403) {
@@ -144,19 +196,22 @@ const JubsState = (propsx) => {
   const addJub = async (props) => {
     const { data } = props;
 
+    // console.log("xxxxxxxxxxxxxxx")
+
+    console.log(data);
     try {
       const response = await fetch(`${BASE_URL}/jubs/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXN1bHQiOnsiaWQiOjE1LCJuYW1lIjoiU2lkaGFydGhhIG1haGFudGEiLCJwaG9uZSI6IjA4MTE0NjEzOTI3IiwiZW1haWwiOiJzaWRoYXJ0aGE3NTgwMTNAZ21haWwuY29tIiwiYWNjZXNzIjoie1wiYWNjZXNzXCI6IFt7XCJpZFwiOiAxLCBcIm5hbWVcIjogXCJHRVRcIn0sIHtcImlkXCI6IDIsIFwibmFtZVwiOiBcIlBPU1RcIn0sIHtcImlkXCI6IDMsIFwibmFtZVwiOiBcIlBBVENIXCJ9LCB7XCJpZFwiOiA0LCBcIm5hbWVcIjogXCJERUxFVEVcIn1dfSIsImltYWdlIjoiIiwiaXNfc3VwZXJfYWRtaW4iOjEsImNyZWF0ZWRfYXQiOiIyMDI0LTAzLTI5VDEyOjU4OjI4LjAwMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNC0wNC0xNlQxMzoxNjoyNC4wMDBaIn0sImlhdCI6MTc0MTI2NzE5NywiZXhwIjoxNzQyNTYzMTk3fQ.F0XDNp1pYJ-dlEqN3u4qZSvTF1P4XUK5k6nx7WGg5m4`,
         },
-        body: JSON.stringify({ data }),
+        body: JSON.stringify(data),
       });
 
       if (response.status === 200) {
-        getInventories({ page: 1 });
+        // getInventories({ page: 1 });
         toast.success("Asset Created successfully");
       } else if (response.status === 403) {
         toast.error("Your access has been revoked, Contact your Admin");
@@ -183,7 +238,7 @@ const JubsState = (propsx) => {
       });
       if (response.status === 200) {
         // const json = response.json();
-        getInventories({ page: page });
+        ///  getInventories({ page: page });
         toast.success("Deleted successfully");
       } else if (response.status === 403) {
         toast.error("Your access has been revoked, Contact your Admin");
@@ -202,26 +257,28 @@ const JubsState = (propsx) => {
 
   const UpdateJub = async (props) => {
     const { id, data } = props;
-
+    console.log(data);
+    console.log(id);
     return new Promise(async (resolve, reject) => {
       try {
-        const response = await fetch(`${BASE_URL}/inventory/update/${id}`, {
+        const response = await fetch(`${BASE_URL}/jubs/update/${id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXN1bHQiOnsiaWQiOjE1LCJuYW1lIjoiU2lkaGFydGhhIG1haGFudGEiLCJwaG9uZSI6IjA4MTE0NjEzOTI3IiwiZW1haWwiOiJzaWRoYXJ0aGE3NTgwMTNAZ21haWwuY29tIiwiYWNjZXNzIjoie1wiYWNjZXNzXCI6IFt7XCJpZFwiOiAxLCBcIm5hbWVcIjogXCJHRVRcIn0sIHtcImlkXCI6IDIsIFwibmFtZVwiOiBcIlBPU1RcIn0sIHtcImlkXCI6IDMsIFwibmFtZVwiOiBcIlBBVENIXCJ9LCB7XCJpZFwiOiA0LCBcIm5hbWVcIjogXCJERUxFVEVcIn1dfSIsImltYWdlIjoiIiwiaXNfc3VwZXJfYWRtaW4iOjEsImNyZWF0ZWRfYXQiOiIyMDI0LTAzLTI5VDEyOjU4OjI4LjAwMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNC0wNC0xNlQxMzoxNjoyNC4wMDBaIn0sImlhdCI6MTc0MTIzOTQ1MCwiZXhwIjoxNzQyNTM1NDUwfQ.CZHJifwI2O4q-8zZZmTIWAj3K4cXGM0MsmMY6LEZkK4`,
           },
-          body: JSON.stringify({ data }),
+          body: JSON.stringify(data),
         });
 
         if (response.status === 200) {
-          toast.success("Resell Asset updated successfully");
+          toast.success("updated successfully");
 
-          getInventories({ page: 1 });
+          // getInventories({ page: 1 });
 
           resolve(true);
         } else if (response.status === 403) {
+          console.log("not1 updated");
           toast.error("Your access has been revoked, Contact your Admin");
           reject("Update Failed");
         } else {
@@ -241,10 +298,13 @@ const JubsState = (propsx) => {
       value={{
         assets,
         totalAssets,
-        getSearchAssets,
 
-        getAAsset,
-        asset,
+        getJOBS,
+        getAllJOBS,
+        jobsx,
+
+        getJobById,
+        job,
 
         addJub,
         deleteJubs,

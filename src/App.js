@@ -5,17 +5,20 @@ import AdminState from "./provider/AdminProvider";
 import MessageState from "./provider/MessageProvider";
 
 import AssetState from "./provider/AssetProvider";
+import JubsState from "./provider/JUBSProvider";
 // import GalleryState from "./provider/GalleryProvider";
 
 const App = () => {
   return (
     <AuthProvider>
       <AdminState>
-        <MessageState>
-          {/* <GalleryState> */}
-          <Routesx />
-          {/* </GalleryState> */}
-        </MessageState>
+        <JubsState>
+          <MessageState>
+            {/* <GalleryState> */}
+            <Routesx />
+            {/* </GalleryState> */}
+          </MessageState>
+        </JubsState>
       </AdminState>
     </AuthProvider>
   );

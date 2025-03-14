@@ -59,8 +59,13 @@ const AdminState = (propsx) => {
   };
 
   const LoginUsers = async (props) => {
+<<<<<<< HEAD
     const { email, password, is_manager } = props;
 
+=======
+    const { email, password} = props;
+    // const { slug } = props;
+>>>>>>> bd78c805d02fdade9be602b4ad1adf337565cdf9
     return new Promise(async (resolve, reject) => {
       try {
         const response = await fetch(`${BASE_URL}/users/login`, {
