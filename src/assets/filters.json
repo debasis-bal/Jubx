@@ -1,0 +1,30 @@
+{
+  "category": [
+    { "id": 1,   "name": "Digital Marketing"   },
+    { "id": 2,   "name": "Civil Engineerimg"  },
+    { "id": 3,  "name": "Sales" },
+    { "id": 3,  "name": "Bussiness Administration" }
+  ],
+  "emp_type":[
+    { "id": 1,   "name": "Full Time" },
+    { "id": 2,   "name": "Part Time" }  
+  ],
+  "work_mode":[
+    { "id": 1,   "name": "WFH" },
+    { "id": 2,   "name": "WFO" },
+    { "id": 3,   "name": "Hybrid" }
+  ],
+  "experience_level":[
+    { "id": 1,   "name": "Fresher" },
+    { "id": 2,   "name": "Experienced" }
+   ],
+   "city":[
+    { "id": 1,   "name": "Bhubaneswar" },
+    { "id": 2,   "name": "Bengaluru" }
+    ],
+   "state":[
+    { "id": 1,   "name": "Odisha" },
+    { "id": 2,   "name": "Karnataka" }
+    ]
+    
+}

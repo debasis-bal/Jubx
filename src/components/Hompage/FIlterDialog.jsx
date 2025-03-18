@@ -12,55 +12,85 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
+import { MdAdd } from "react-icons/md";
+import { IconButton } from "@mui/material";
+import { MdOutlineAddTask } from "react-icons/md";
 import { useState } from "react";
 import { IoFilter } from "react-icons/io5";
-import { Provider } from "../../components/ui/provider";
- import states_cities from "../../assets/images/states_cities.json";
+import { Provider } from "../ui/provider";
+import { ChevronUp, ChevronDown } from "lucide-react";
+import filtersssss from "../../assets/filters.json";
+import { Slider } from "../ui/slider";
 
-const FilterDialogx = () => {
-  const [status, setStatus] = useState([]);
-  const [subscription, setSubscription] = useState([]);
-  const [kyc, setKyc] = useState([]);
+const FilterDialogx = ({ onClose }) => {
+  const availableFilters = filtersssss;
+
+  const [citys, setCityies] = useState([]);
 
   const [states, setStates] = useState([]);
-  const [cities, setCities] = useState([]);
 
-  const statesx = Object.keys(states_cities); // Get all state keys
-  const firstState =
-    states.length > 0 ? states[0] : Object.keys(states_cities)[0]; // Choose the first state
+  const [category, setCategory] = useState([]);
 
-  const [showAllStates, setShowAllStates] = useState(false);
-  const [showAllCities, setShowAllCities] = useState(false);
-  const handleClick = () => {
-    setShowAllStates(!showAllStates);
-  };
-  const handleClick2 = () => {
-    setShowAllCities(!showAllCities);
-  };
-  const handleConfirm = () => {};
+  const [emp_type, setEmp_type] = useState([]);
 
-  const handleStatus = (element) => {
-    const arr = toggleElement(status, element);
-    setStatus(arr);
+  const [work_mode, setWork_mode] = useState([]);
+
+  const [experience_level, setExperience_level] = useState([]);
+
+  const [showAll, setShowAll] = useState(false);
+
+  const handleShow = () => {
+    setShowAll(!showAll);
   };
-  const handleSubscription = (element) => {
-    const arr = toggleElement(subscription, element);
-    setSubscription(arr);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+
+  const handleShowAdvancedFilters = () => {
+    setShowAdvancedFilters(!showAdvancedFilters);
   };
+
+  const handleValuePrice = (val) => {
+    setData((prevItem) => ({
+      ...prevItem,
+      min_pay: val[0] * 100,
+      max_pay: val[1] * 100,
+    }));
+  };
+
+  const [data, setData] = useState({
+    min_pay: 200000,
+    max_pay: 2000000,
+  });
 
   const handleStates = (element) => {
-    //const arr = toggleElement(states, element);
-    setStates([element]);
-  };
-  const handleCities = (element) => {
-    const arr = toggleElement(cities, element);
-    setCities(arr);
+    const arr = toggleElement(states, element);
+    setStates(arr);
   };
 
-  const handleKyc = (element) => {
-    const arr = toggleElement(kyc, element);
-    setKyc(arr);
+  const handleCities = (element) => {
+    const arr = toggleElement(citys, element);
+    setCityies(arr);
   };
+
+  const handleCategory = (element) => {
+    const arr = toggleElement(category, element);
+    setCategory(arr);
+  };
+
+  const handleEmpType = (element) => {
+    const arr = toggleElement(emp_type, element);
+    setEmp_type(arr);
+  };
+
+  const handleWorkMode = (element) => {
+    const arr = toggleElement(work_mode, element);
+    setWork_mode(arr);
+  };
+
+  const handleExpLevel = (element) => {
+    const arr = toggleElement(experience_level, element);
+    setExperience_level(arr);
+  };
+
   function toggleElement(array, element) {
     const index = array.indexOf(element);
 
@@ -76,16 +106,55 @@ const FilterDialogx = () => {
   }
   const [open, setOpen] = useState(false);
 
+  const handleData = (key, value) => {
+    setData((prevItem) => ({
+      ...prevItem,
+      [key]: value,
+    }));
+  };
+
+  const closeDrawer = (save = false) => {
+    setOpen(false);
+    if (save) {
+      onClose({
+        category: category,
+        emp_type: emp_type,
+        work_mode: work_mode,
+        experience_level: experience_level,
+        city: citys,
+        state: states,
+        job_title: "",
+
+        min_pay: data.min_pay,
+        max_pay: data.max_pay,
+      });
+    } else {
+      onClose(null); // Indicate the drawer was closed without saving
+    }
+  };
+
+  const [searchTerm, setSearchTerm] = useState("");
+  // const [selectedLocalities, setSelectedLocalities] = useState([]);
+
+  // Function to select a locality
+  const selectLocality = (locality) => {
+    // if (!selectedLocalities.some(item => item.id === locality.id)) {
+    //   setSelectedLocalities(prev => [locality, ...prev]); // Add selected locality at the beginning
+    // }
+
+    setSearchTerm(""); // Reset search after selection
+  };
+
   return (
     <Provider>
-      <DialogRoot lazyMount open={open} onOpenChange={(e) => setOpen(e.open)}>
+      <DialogRoot size="lg" open={open} onOpenChange={(e) => setOpen(e.open)}>
         <DialogTrigger asChild>
-          <Button colorPalette="teal" variant="solid" color="black">
-            <IoFilter />
+          <Button colorPalette="teal" variant="solid">
+            <IoFilter color="gray" />
           </Button>
         </DialogTrigger>
 
-        <DialogContent className="p-6">
+        <DialogContent className="lg:p-6">
           <DialogHeader>
             <DialogTitle className="font-bold text-lg">
               Apply your filters
@@ -93,175 +162,292 @@ const FilterDialogx = () => {
           </DialogHeader>
 
           <DialogBody className="py-4">
-            <div style={{ marginTop: 10 }}>
-              <div className="font-bold py-2">All States</div>
-
-              <div style={{ display: "flex", flexWrap: "wrap" }}>
-                {Object.keys(states_cities) !== null &&
-                Object.keys(states_cities).length > 0
-                  ? Object.keys(states_cities)
-                      .slice(
-                        0,
-                        showAllStates ? Object.keys(states_cities).length : 10
-                      )
-                      .map((item) => (
-                        <div
-                          key={item}
-                          style={{
-                            backgroundColor: states.includes(item)
-                              ? "black"
-                              : "white",
-                            color: states.includes(item) ? "white" : "black",
-                            borderRadius: 5,
-                            fontSize: 12,
-
-                            border: states.includes(item)
-                              ? "0px solid #d8d0d0"
-                              : ".5px solid #d8d0d0",
-                            padding: "2px 10px",
-                            margin: "5px 10px",
-                            cursor: "pointer",
-                          }}
-                          onClick={() => handleStates(item)}
-                        >
-                          {item}
-                        </div>
-                      ))
-                  : null}
-
-                {!showAllStates &&
-                  Object.keys(states_cities) !== null &&
-                  Object.keys(states_cities).length > 10 && (
-                    <button
-                      onClick={handleClick}
-                      style={{
-                        fontSize: 12,
-                        color: "#9379B8",
-                        marginLeft: 15,
-                        fontWeight: 600,
-                      }}
-                    >
-                      Show All {Object.keys(states_cities).length} states
-                    </button>
-                  )}
-                {showAllStates && (
-                  <button
-                    onClick={handleClick}
+            <div>
+              <div className="font-bold py-2">State</div>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  fontSize: 12,
+                }}
+              >
+                {availableFilters.state.map((item, index) => (
+                  <div
                     style={{
-                      fontSize: 12,
-                      color: "#9379B8",
-                      marginLeft: 15,
-                      fontWeight: 600,
+                      backgroundColor: states.includes(item.name)
+                        ? "#B9D7D2"
+                        : "white",
+                      color: states.includes(item.name) ? "white" : "black",
+                      borderRadius: 4,
+                      border: states.includes(item.name)
+                        ? "0px solid #d8d0d0"
+                        : ".5px solid #d8d0d0",
+                      paddingLeft: 5,
+                      paddingRight: 10,
+                      display: "flex",
+                      justifyItems: "center",
+                      alignItems: "center",
+                      cursor: "pointer",
                     }}
+                    onClick={() => handleStates(item.name)}
                   >
-                    Show Less
-                  </button>
-                )}
+                    <IconButton size="small" type="submit" edge="start">
+                      {states.includes(item.name) ? (
+                        <MdOutlineAddTask />
+                      ) : (
+                        <MdAdd color="grey" />
+                      )}
+                    </IconButton>
+                    {item.name}
+                  </div>
+                ))}
               </div>
             </div>
 
-            {states.length > 0 ? (
-              <div style={{ marginTop: 10 }}>
-                <div className="font-bold py-2">All Cities</div>
-
-                <div style={{ display: "flex", flexWrap: "wrap" }}>
-                  {states.length > 0 && states_cities[states[0]]?.length > 0
-                    ? states_cities[states[0]]
-                        .slice(
-                          0,
-                          showAllCities ? states_cities[states[0]].length : 10
-                        )
-                        .map((item) => (
-                          <div
-                            key={item}
-                            style={{
-                              backgroundColor: cities.includes(item)
-                                ? "black"
-                                : "white",
-                              color: cities.includes(item) ? "white" : "black",
-                              borderRadius: 5,
-                              fontSize: 12,
-                              border: cities.includes(item)
-                                ? "0px solid #d8d0d0"
-                                : ".5px solid #d8d0d0",
-                              padding: "2px 10px",
-                              margin: "5px 10px",
-                              cursor: "pointer",
-                            }}
-                            onClick={() => handleCities(item)}
-                          >
-                            {item}
-                          </div>
-                        ))
-                    : null}
-                  {!showAllCities && states_cities[states[0]].length > 10 && (
-                    <button
-                      onClick={handleClick2}
-                      style={{
-                        fontSize: 12,
-                        color: "#9379B8",
-                        marginLeft: 15,
-                        fontWeight: 600,
-                      }}
-                    >
-                      Show All {states_cities[states[0]].length} cities
-                    </button>
-                  )}
-                  {showAllCities && (
-                    <button
-                      onClick={handleClick2}
-                      style={{
-                        fontSize: 12,
-                        color: "#9379B8",
-                        marginLeft: 15,
-                        fontWeight: 600,
-                      }}
-                    >
-                      Show Less
-                    </button>
-                  )}
-                </div>
+            <div>
+              <div className="font-bold py-2">City</div>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  fontSize: 12,
+                }}
+              >
+                {availableFilters.city.map((item, index) => (
+                  <div
+                    style={{
+                      backgroundColor: citys.includes(item.name)
+                        ? "#B9D7D2"
+                        : "white",
+                      color: citys.includes(item.name) ? "white" : "black",
+                      borderRadius: 4,
+                      border: citys.includes(item.name)
+                        ? "0px solid #d8d0d0"
+                        : ".5px solid #d8d0d0",
+                      paddingLeft: 5,
+                      paddingRight: 10,
+                      display: "flex",
+                      justifyItems: "center",
+                      alignItems: "center",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => handleCities(item.name)}
+                  >
+                    <IconButton size="small" type="submit" edge="start">
+                      {citys.includes(item.name) ? (
+                        <MdOutlineAddTask />
+                      ) : (
+                        <MdAdd color="grey" />
+                      )}
+                    </IconButton>
+                    {item.name}
+                  </div>
+                ))}
               </div>
-            ) : null}
+            </div>
 
             <div>
-              <div className="font-bold py-2">Job Status</div>
-              <div style={{ display: "flex", fontSize: 15 }}>
-                <div
-                  style={{
-                    backgroundColor: status.includes("1") ? "black" : "white",
-                    color: status.includes("1") ? "white" : "black",
-                    borderRadius: 5,
-                    fontSize: 12,
-                    border: status.includes("1")
-                      ? "0px solid #d8d0d0"
-                      : ".5px solid #d8d0d0",
-                    padding: "2px 10px",
-                    margin: "5px 10px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => handleStatus("1")}
-                >
-                  Open
-                </div>
-                <div
-                  style={{
-                    backgroundColor: status.includes("0") ? "black" : "white",
-                    color: status.includes("0") ? "white" : "black",
-                    borderRadius: 5,
-                    fontSize: 12,
-                    border: status.includes("0")
-                      ? "0px solid #d8d0d0"
-                      : ".5px solid #d8d0d0",
-                    padding: "2px 10px",
-                    margin: "5px 10px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => handleStatus("0")}
-                >
-                  Closed
-                </div>
+              <div className="font-bold py-2">Category</div>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  fontSize: 12,
+                }}
+              >
+                {availableFilters.category.map((item, index) => (
+                  <div
+                    style={{
+                      backgroundColor: category.includes(item.name)
+                        ? "#B9D7D2"
+                        : "white",
+                      color: category.includes(item.name) ? "white" : "black",
+                      borderRadius: 4,
+                      border: category.includes(item.name)
+                        ? "0px solid #d8d0d0"
+                        : ".5px solid #d8d0d0",
+                      paddingLeft: 5,
+                      paddingRight: 10,
+                      display: "flex",
+                      justifyItems: "center",
+                      alignItems: "center",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => handleCategory(item.name)}
+                  >
+                    <IconButton size="small" type="submit" edge="start">
+                      {category.includes(item.name) ? (
+                        <MdOutlineAddTask />
+                      ) : (
+                        <MdAdd color="grey" />
+                      )}
+                    </IconButton>
+                    {item.name}
+                  </div>
+                ))}
               </div>
+            </div>
+
+            <div>
+              <div className="font-bold py-2">Emp Type</div>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  fontSize: 12,
+                }}
+              >
+                {availableFilters.emp_type.map((item, index) => (
+                  <div
+                    style={{
+                      backgroundColor: emp_type.includes(item.name)
+                        ? "#B9D7D2"
+                        : "white",
+                      color: emp_type.includes(item.name) ? "white" : "black",
+                      borderRadius: 4,
+                      border: emp_type.includes(item.name)
+                        ? "0px solid #d8d0d0"
+                        : ".5px solid #d8d0d0",
+                      paddingLeft: 5,
+                      paddingRight: 10,
+                      display: "flex",
+                      justifyItems: "center",
+                      alignItems: "center",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => handleEmpType(item.name)}
+                  >
+                    <IconButton size="small" type="submit" edge="start">
+                      {emp_type.includes(item.name) ? (
+                        <MdOutlineAddTask />
+                      ) : (
+                        <MdAdd color="grey" />
+                      )}
+                    </IconButton>
+                    {item.name}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="font-bold py-2">Work Mode</div>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  fontSize: 12,
+                }}
+              >
+                {availableFilters.work_mode.map((item, index) => (
+                  <div
+                    style={{
+                      backgroundColor: work_mode.includes(item.name)
+                        ? "#B9D7D2"
+                        : "white",
+                      color: work_mode.includes(item.name) ? "white" : "black",
+                      borderRadius: 4,
+                      border: work_mode.includes(item.name)
+                        ? "0px solid #d8d0d0"
+                        : ".5px solid #d8d0d0",
+                      paddingLeft: 5,
+                      paddingRight: 10,
+                      display: "flex",
+                      justifyItems: "center",
+                      alignItems: "center",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => handleWorkMode(item.name)}
+                  >
+                    <IconButton size="small" type="submit" edge="start">
+                      {work_mode.includes(item.name) ? (
+                        <MdOutlineAddTask />
+                      ) : (
+                        <MdAdd color="grey" />
+                      )}
+                    </IconButton>
+                    {item.name}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="font-bold py-2">Experience Level</div>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  fontSize: 12,
+                }}
+              >
+                {availableFilters.experience_level.map((item, index) => (
+                  <div
+                    style={{
+                      backgroundColor: experience_level.includes(item.name)
+                        ? "#B9D7D2"
+                        : "white",
+                      color: experience_level.includes(item.name)
+                        ? "white"
+                        : "black",
+                      borderRadius: 4,
+                      border: experience_level.includes(item.name)
+                        ? "0px solid #d8d0d0"
+                        : ".5px solid #d8d0d0",
+                      paddingLeft: 5,
+                      paddingRight: 10,
+                      display: "flex",
+                      justifyItems: "center",
+                      alignItems: "center",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => handleExpLevel(item.name)}
+                  >
+                    <IconButton size="small" type="submit" edge="start">
+                      {experience_level.includes(item.name) ? (
+                        <MdOutlineAddTask />
+                      ) : (
+                        <MdAdd color="grey" />
+                      )}
+                    </IconButton>
+                    {item.name}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ marginTop: 10, marginBottom: 30 }}>
+              <div className="font-bold py-2">Price Range</div>
+              <Provider>
+                <Slider
+                  // value={value}
+                  step={2000}
+                  // onValueChange={(e) => setValue(e.value)}
+                  onValueChange={(e) => handleValuePrice(e.value)}
+                  width="100%"
+                  defaultValue={[2000, 20000]}
+                  size="md"
+                  min={2000}
+                  max={100000}
+                  colorPalette="pink"
+                  marks={[
+                    { value: 2000, label: "2L" },
+
+                    { value: 20000, label: "20L" },
+                    { value: 40000, label: "40L" },
+                    { value: 60000, label: "60L" },
+                    { value: 80000, label: "80L" },
+                    { value: 100000, label: "1Cr" },
+                  ]}
+                />
+              </Provider>
+              <label className="mt-4">{data.max_pay}</label>
             </div>
           </DialogBody>
           <DialogFooter>
@@ -271,7 +457,10 @@ const FilterDialogx = () => {
               </Button>
             </DialogActionTrigger>
             <DialogActionTrigger asChild>
-              <Button className="border-2 border-black text-black bg-transparent px-4 py-2 rounded-md hover:bg-black hover:text-white transition duration-300">
+              <Button
+                onClick={() => closeDrawer(true)}
+                className="border-2 border-black text-black bg-transparent px-4 py-2 rounded-md hover:bg-black hover:text-white transition duration-300"
+              >
                 Search
               </Button>
             </DialogActionTrigger>

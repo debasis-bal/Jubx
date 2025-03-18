@@ -5,26 +5,22 @@ import FilterDialogx from "./FIlterDialog";
 import { IoFilter } from "react-icons/io5";
 import { IconButton } from "@mui/material";
 import { PRIMARY_COLOR } from "../../constant";
-// import assetContext from "../../context/AssetsContext/AssetContext";
-import BannerWithoutLogo from "../../assets/images/BannerWithoutLogo.png";
-import BannerWithtLogo from "../../assets/images/BannerWithLogo.png";
-import BG_white from "../../assets/images/bg_white.png";
-import BG_transparent from "../../assets/images/bg_transparent.png";
-import CandidateImg from "../../assets/images/Candidates.png";
-import CompanyImg from "../../assets/images/Company.png";
-import LeftLine from "../../assets/images/LeftLine.png";
+import JubsContext from "../../context/JUBSContext/JUBSContext";
+import { useNavigate } from "react-router-dom";
+
 import RightLine from "../../assets/images/RightLine.png";
-const SearchBarWithDropdown = ({ onDataReceived }) => {
-  const [selectedCity, setSelectedCity] = useState(
-    localStorage.getItem("city") !== null ? localStorage.getItem("city") : ""
-  ); // State for selected city
+const SearchBarWithDropdown = (onDataReceived) => {
+  const [selectedCity, setSelectedCity] = useState("Bengaluru");
+  // const [config, setConfig] = useState("3BHK");
+  // const [selectedPriceRange, setSelectedPriceRange] = useState("2Cr - 4Cr");
+  // const [selectedPrice, setSelectedPrice] = useState(20);
+  const navigate = useNavigate();
+  const [isCityOpen, setCityOpen] = useState(false);
+  // const [isConfigOpen, setConfigOpen] = useState(false);
+  // const [isBudgetOpen, setBudgetOpen] = useState(false);
 
-  // const context = useContext(assetContext);
-  // const {
-
-  //   getSearchAssets,
-
-  // } = context;
+  const context = useContext(JubsContext);
+  const { getJOBS, jobsx, totalJobs } = context;
 
   // const [FilterDialog, ApplyFilters] = FilterModal();
   const [filters, setFilters] = useState(null);
@@ -70,7 +66,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
   //         is_infocused: 0,
   //     });
 
-  //     onDataReceived({ text: searchQuery, filters: filtersx });
+  // onDataReceived({ text: searchQuery, filters: filtersx });
 
   //     // localStorage.setItem('property_type', JSON.stringify( filtersx !== null ? filtersx.property_type : []));
   //     // localStorage.setItem('property_status', JSON.stringify( filtersx !== null ? filtersx.property_status : []));
@@ -82,51 +78,33 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
   //   }
   // };
 
-  const handleSearch = async () => {
-    console.log("hii");
-    onDataReceived({
-      text: searchQuery,
-      filters: {
-        category: [],
-        emp_type: [],
-        work_mode: [],
-        experience_level: [],
-        city: [],
-        state: [],
-        job_title: [],
-      },
-    });
-  };
-
   const handleChange1 = async (value) => {
     localStorage.setItem("city", value);
     setSelectedCity(value);
   };
-
- 
 
   const handleChange = async (value) => {
     localStorage.setItem("city", value);
     setSelectedCity(value);
     console.log(value);
 
-    // onDataReceived({
-    //   text: searchQuery,
-    //   filters: {
-    //     property_type: [],
-    //     property_status: [],
-    //     property_location: [value],
-    //     property_locality: [],
+    onDataReceived({
+      text: searchQuery,
+      filters: {
+        property_type: [],
+        property_status: [],
+        property_location: [value],
+        property_locality: [],
 
-    //     property_builder: [],
-    //     property_bhks: [],
-    //     status: [],
-    //     property_starting_price: 0,
-    //     property_maximum_price: 15,
-    //     is_featured: 0,
-    //     is_infocused: 0,
-    //   },
-    // });
+        property_builder: [],
+        property_bhks: [],
+        status: [],
+        property_starting_price: 0,
+        property_maximum_price: 15,
+        is_featured: 0,
+        is_infocused: 0,
+      },
+    });
   };
 
   const inputStyle = {
@@ -172,6 +150,57 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
   const haldleChange = (val) => {
     setVal(val);
   };
+  const [data, setData] = useState({
+    min_pay: 200000,
+    max_pay: 2000000,
+  });
+  const handleSearch = async (filt) => {
+    const filtersx = filt;
+     const queryParams = new URLSearchParams({
+      page: 1,
+
+      job_title: searchQuery,
+      page: currentPage,
+      category: filtersx !== null ? filtersx.category : [],
+      emp_type: filtersx !== null ? filtersx.emp_type : [],
+      work_mode: filtersx !== null ? filtersx.work_mode : [],
+      experience_level: filtersx !== null ? filtersx.experience_level : [],
+      city: filtersx !== null ? filtersx.city : [],
+      state: filtersx !== null ? filtersx.state : [],
+      job_title: searchQuery,
+      min_pay: data.min_pay,
+      max_pay: data.max_pay,
+    }).toString();
+
+    navigate(`/all_jobs?${queryParams}`);
+  };
+
+  const handleFilters = async (filtersx) => {
+
+    handleSearch(filtersx);
+    // console.log(filtersx);
+    // if (filtersx) {
+    //   getJOBS({
+    //     job_title: searchQuery,
+    //     page: currentPage,
+    //     category: filtersx !== null ? filtersx.category : [],
+    //     emp_type: filtersx !== null ? filtersx.emp_type : [],
+    //     work_mode: filtersx !== null ? filtersx.work_mode : [],
+    //     experience_level: filtersx !== null ? filtersx.experience_level : [],
+    //     city: filtersx !== null ? filtersx.city : [],
+    //     state: filtersx !== null ? filtersx.state : [],
+    //     job_title: searchQuery,
+    //     min_pay: filtersx.min_pay,
+    //     max_pay: filtersx.max_pay,
+    //   });
+
+    //   setFilters(filtersx);
+    // } else {
+    //   console.log("Drawer closed without saving");
+    //   console.log(filtersx);
+    // }
+  };
+
   return (
     <div
       style={{
@@ -265,12 +294,14 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
                   borderRadius: 7,
                 }}
               >
-                <FilterDialogx />
+                <FilterDialogx onClose={handleFilters} />
               </div>
 
               <Select.Root
                 value={selectedCity}
-                onValueChange={(value) => handleChange(value)}
+                onValueChange={(value) => handleChange1(value)}
+                open={isCityOpen} // Control the open state
+                onOpenChange={(open) => setCityOpen(open)}
               >
                 <div className="w-full md:w-[10vw] bg-white z-1000">
                   <Select.Trigger className="w-[100px] bg-white inline-flex items-center justify-between px-10 py-2 text-sm text-gray-600">
@@ -323,7 +354,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
             </div>
 
             <button
-              onClick={handleSearch}
+              onClick={() => handleSearch(filters)}
               style={{ borderRadius: 7, backgroundColor: PRIMARY_COLOR }}
               className=" hover:bg-blue-800 text-white font-bold py-2 px-20 focus:outline-none focus:shadow-outline"
             >

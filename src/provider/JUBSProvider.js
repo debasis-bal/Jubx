@@ -54,7 +54,7 @@ const JubsState = (propsx) => {
 
           setTotalJobs(json.total);
 
-          //console.log(parsedData);
+          console.log(parsedData);
         } else {
           setJobs([]);
           setTotalJobs(0);
@@ -73,51 +73,43 @@ const JubsState = (propsx) => {
   const getJOBS = async (props) => {
     const {
       page,
-      property_type,
-      property_status,
-      property_builder,
-      property_name,
-      bedroom,
-      bath_rooms,
-      balconies,
-      door_facing,
-      furnishing_status,
-      parking,
-      city,
-      is_featured,
 
-      property_price,
+      category,
+      emp_type,
+      work_mode,
+      experience_level,
+      city,
+      state,
+      job_title,
+      min_pay,
+      max_pay,
     } = props;
 
-    const limit = 12;
+    const limit = 10;
     const offset = page ? (page - 1) * limit : 0;
 
     const queryParams = {
-      property_type: property_type,
-      property_status: property_status,
+      category: category,
+      emp_type: emp_type,
+      work_mode: work_mode,
+      experience_level: experience_level,
       city: city,
-      property_builder: property_builder,
-      bedroom: bedroom,
-      bath_rooms: bath_rooms,
-      balconies: balconies,
-      door_facing: door_facing,
-      furnishing_status: furnishing_status,
-      parking: parking,
-      property_price: property_price,
-      property_name: property_name,
-      is_featured: is_featured,
-      order_by: "property_price",
-      asc_or_desc: "DESC",
+      state: state,
+      job_title: job_title,
+      min_pay: min_pay,
+      max_pay: max_pay,
 
       limit: limit,
       offset: offset,
     };
-
+    console.log(
+      `${BASE_URL}/jubs/search/getall?${new URLSearchParams(queryParams)}`
+    );
     // API Call
 
     try {
       const response = await fetch(
-        `${BASE_URL}/asset/resell2cr/get?${new URLSearchParams(queryParams)}`,
+        `${BASE_URL}/jubs/search/getall?${new URLSearchParams(queryParams)}`,
         {
           method: "GET",
           headers: {
@@ -131,20 +123,21 @@ const JubsState = (propsx) => {
         const json = await response.json();
         const parsedData = json.data.map((item) => ({
           ...item,
-
-          //  property_images: JSON.parse(item.property_images),
-          cover_image: JSON.parse(item.cover_image),
+          official_notification: JSON.parse(item.official_notification),
+          skills: JSON.parse(item.skills),
+          // //  property_images: JSON.parse(item.property_images),
+          // cover_image: JSON.parse(item.cover_image),
         }));
 
         if (json.data.length > 0) {
-          setAssets(parsedData);
+          setJobs(parsedData);
 
-          setTotalAssets(json.total);
+          setTotalJobs(json.total);
 
-          //console.log(parsedData);
+          console.log(parsedData);
         } else {
-          setAssets([]);
-          setTotalAssets(0);
+          setJobs([]);
+          setTotalJobs(0);
         }
       } else if (response.status === 403) {
         toast.error("Your access has been revoked, Contact your Admin");
@@ -257,6 +250,7 @@ const JubsState = (propsx) => {
 
   const UpdateJub = async (props) => {
     const { id, data } = props;
+
     console.log(data);
     console.log(id);
     return new Promise(async (resolve, reject) => {
@@ -300,8 +294,10 @@ const JubsState = (propsx) => {
         totalAssets,
 
         getJOBS,
-        getAllJOBS,
         jobsx,
+        totalJobs,
+
+        getAllJOBS,
 
         getJobById,
         job,

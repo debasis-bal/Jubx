@@ -19,13 +19,20 @@ import Jobprofile from "../components/CreateJobProfile/CreateJob";
 import Content from "../components/InterviewLoginPage/InterviewLogin";
 import Interviewer from "../components/InterviewerStepper/Interviewer";
 import Alltable from "../components/AllCandidateTable/Alltable";
+<<<<<<< HEAD
 import CandidateCard from "../components/JobDetailsCard/CandidateCard";
+=======
+import CompanyDetails from "../components/Profile/Company/CompanyDetails";
+import JobList from "../components/JobDetailsCard/JobList";
+>>>>>>> 9b5ccecafd24668a4f2577f6b7a195adc87e2a14
 import CreateJob from "../components/CreateJobProfile/CreateJob";
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
 import EmployerDetails from "../components/Profile/Company/EmployerDetails";
 
+import UpdateJob from "../components/CreateJobProfile/UpdateJob"
+import CandidateDetails from "../components/JobDetailsCard/JobDetails"
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -54,28 +61,29 @@ const Routes = (props) => {
       ),
     },
 
-    // {
-    //   path: "/createjob/updatejob",
-    //   element: (
-    //     <div>
-    //       <Navbar />
-    //       <UpdateJob />
-    //       <Footer />
-    //     </div>
-    //   ),
-    // },
-
     {
-      path: "/candidatecard",
+      path: "/createjob/updatejob",
       element: (
         <div>
           <Navbar />
-          <CandidateCard />
+          <UpdateJob />
           <Footer />
         </div>
       ),
     },
 
+ 
+
+    {
+      path: "/all_jobs",
+      element: (
+        <div>
+          <Navbar />
+          <JobList />
+          <Footer />
+        </div>
+      ),
+    },
     // {
     //   path: "/candidateDetails",
     //   element: (
@@ -92,7 +100,11 @@ const Routes = (props) => {
       element: (
         <div>
           <Navbar />
+<<<<<<< HEAD
           {/* <CandidateDetails /> */}
+=======
+           <CandidateDetails />
+>>>>>>> 9b5ccecafd24668a4f2577f6b7a195adc87e2a14
           <Footer />
         </div>
       ),

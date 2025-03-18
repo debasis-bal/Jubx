@@ -59,6 +59,9 @@ const Hompage = () => {
       image: IMG5,
     },
   ];
+
+
+ 
   return (
     <div>
       <Navbarx />
@@ -112,7 +115,7 @@ const Hompage = () => {
           }}
           className="  max-w-5xl mx-auto"
         >
-          <SearchBarWithDropdown
+          <SearchBarWithDropdown  
             style={{ width: "100%", backgroundColor: "black" }}
           />
         </div>
