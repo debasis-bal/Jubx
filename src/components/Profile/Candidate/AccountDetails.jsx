@@ -15,8 +15,8 @@ import {
 } from "@material-tailwind/react";
 
 import { BASE_URL, IMAGE_PATH } from "../../../constant";
-import { toast,ToastContainer } from "react-toastify";
- 
+import { toast, ToastContainer } from "react-toastify";
+
 import "react-toastify/dist/ReactToastify.css";
 
 import adminContext from "../../../context/AdminContext/AdminContext";
@@ -24,7 +24,6 @@ import adminContext from "../../../context/AdminContext/AdminContext";
 import ImgCrop from "antd-img-crop";
 import { message, Upload } from "antd";
 import { Mail, UserRound } from "lucide-react";
-
 
 import ReorderableImageList from "../../ImagesProv.jsx";
 
@@ -39,13 +38,16 @@ import CreatableSelect from "react-select/creatable";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MdOutlineCancel } from "react-icons/md";
 
-const AccountDetails = () => {
-
+const CandidateDetails = () => {
   const [activeTab, setActivetab] = useState("Personal Details");
   const context = useContext(adminContext);
   const { UpdateUser } = context;
 
-  const tabItems = ["Personal Details", "Qulification and Experience", "Other Details"];
+  const tabItems = [
+    "Personal Details",
+    "Qualification and Experience",
+    "Other Details",
+  ];
 
   const handleTabClick = (name) => {
     setActivetab(name);
@@ -94,7 +96,7 @@ const AccountDetails = () => {
     if (localStorage.getItem("token")) {
       const data = JSON.parse(localStorage.getItem("me"));
 
-      console.log(data);
+     
 
       setData((prevData) => ({
         ...prevData,
@@ -103,6 +105,9 @@ const AccountDetails = () => {
 
       if (data.image !== "") {
         loadImage(data.image);
+      }
+      if (data && JSON.parse(data.bg_banner)) {
+        loadImageBanner(JSON.parse(data.bg_banner));
       }
 
       if (
@@ -118,6 +123,18 @@ const AccountDetails = () => {
       if (data && data.skills && JSON.parse(data.skills).skills.length > 0) {
         const skills = JSON.parse(data.skills).skills;
         handleSkills(skills);
+      }
+
+      if (
+        data &&
+        data.qualifications_experiences &&
+        JSON.parse(data.qualifications_experiences).qualifications_experiences
+          .length > 0
+      ) {
+        const qualifications_experiences = JSON.parse(
+          data.qualifications_experiences
+        ).qualifications_experiences;
+        handleQualifications_experiences(qualifications_experiences);
       }
     }
   }, []);
@@ -180,7 +197,7 @@ const AccountDetails = () => {
   }, [skills, languages, qualifications_experiences]);
 
   const handleData = (key, value) => {
-    console.log(value);
+    
     setData((prevItem) => ({
       ...prevItem,
       [key]: value,
@@ -197,6 +214,7 @@ const AccountDetails = () => {
     { id: 7, name: "Networking & Relationship Building" },
     { id: 8, name: "Adaptability" },
   ];
+
   const jobs = [
     { id: 1, value: "", name: "Asst Sales manager", like: "200+ jobs" },
     { id: 2, value: "", name: "Sales manager", like: "100+ jobs" },
@@ -255,7 +273,7 @@ const AccountDetails = () => {
 
   const onChange = ({ fileList: newFileList }) => {
     setFileList(newFileList);
-    console.log(newFileList);
+     
   };
 
   const loadImage = (imageUrl) => {
@@ -267,6 +285,20 @@ const AccountDetails = () => {
         url: IMAGE_PATH + imageUrl, // URL from your backend
       },
     ]);
+  };
+  const loadImageBanner = (image) => {
+    if (image) {
+      const url = image.fieldname + "/" + image.filename;
+       
+      setFileList2([
+        {
+          uid: "xxxxxxxxx",
+          name: "Profileimagex",
+          status: "done",
+          url: IMAGE_PATH + url, // URL from your backend
+        },
+      ]);
+    }
   };
 
   const onPreview = async (file) => {
@@ -297,7 +329,7 @@ const AccountDetails = () => {
         const data = json.data;
 
         const imageUrl = IMAGE_PATH + data.fieldname + "/" + data.filename;
-        console.log(imageUrl);
+        
         onSuccess();
         // Add file URL to the fileList so it can be previewed
         setFileList((prev) => [
@@ -376,6 +408,7 @@ const AccountDetails = () => {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         });
+     
         if (responsex.status === 200) {
           const json = await responsex.json();
           const jsonString = JSON.stringify(json.data[0]);
@@ -445,7 +478,7 @@ const AccountDetails = () => {
       oldValues.filter((item) => item.id !== id)
     );
 
-    // //console.log(bhk);
+ 
   };
 
   const handleFloor = (type) => {
@@ -462,7 +495,6 @@ const AccountDetails = () => {
       doc_type: type,
     };
     setQualificationsExperiences(qualifications_experiences.concat(ok));
-    console.log(qualifications_experiences);
   };
 
   const handleFloorPlanChange = async (id, key, value) => {
@@ -561,6 +593,25 @@ const AccountDetails = () => {
   const handleSkills = (selectedOptions) => {
     handleAddMultipleSKills(selectedOptions);
   };
+  const handleQualifications_experiences = (selectedOptions) => {
+    handleAddMultipleQualifications_experiences(selectedOptions);
+  };
+
+  const handleAddMultipleQualifications_experiences = (newItems) => {
+    setQualificationsExperiences(newItems);
+
+    // if (newItems.length > 0) {
+    //   const newndata = newItems.map((option, index) => ({
+    //     label: option,
+    //     value: option,
+    //     id: index,
+    //     name: option,
+    //   }));
+
+    //   setSkillsx(newndata);
+    // }
+  };
+
   const handleAddMultipleSKills = (newItems) => {
     setSkills(newItems);
 
@@ -598,17 +649,16 @@ const AccountDetails = () => {
       setLanguagesx(
         languagesx.filter((item) => item.name !== actionMeta.removedValue.name)
       );
-      //console.log("Option removed - ID:", actionMeta.removedValue.id);
+  
     }
     // You can access all selected information from the newValue array
   };
 
-  const handleCreateJob = async () => {
+  const handleCreateJob = async (data) => {
     try {
-
       const result = await UpdateUser({ data: data });
       // Promise resolved
-      console.log("Promise resolved:", result);
+  
     } catch (error) {
       // Promise rejected
 
@@ -638,10 +688,10 @@ const AccountDetails = () => {
         <section className="container mx-auto px-8 py-10">
           <Card shadow={false} className="border border-gray-300 rounded-2xl">
             <CardHeader shadow={false} className="h-60 !rounded-lg">
-              {JSON.parse(localStorage.getItem("me")).bg_banner !== "" ? (
+              {JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner)? (
                 <img
                   src={
-                    IMAGE_PATH + JSON.parse(localStorage.getItem("me")).image
+                    IMAGE_PATH + JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner).fieldname+"/"+JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner).filename
                   }
                   alt="dark"
                   height={1024}
@@ -847,7 +897,7 @@ const AccountDetails = () => {
                     </label>
 
                     <div className="mt-2 flex items-center gap-x-3">
-                      <ImgCrop rotationSlider>
+                      
                         <Upload
                           customRequest={customUpload2}
                           listType="picture-card"
@@ -855,11 +905,11 @@ const AccountDetails = () => {
                           // onChange={onChange}
                           onPreview={onPreview}
                           maxCount={1}
-                          onRemove={onDelete}
+                          onRemove={onDelete2}
                         >
                           {fileList2.length < 1 && "+ Upload"}
                         </Upload>
-                      </ImgCrop>
+                    
                     </div>
                   </div>
                 </div>
@@ -906,7 +956,6 @@ const AccountDetails = () => {
                         </div>
                         <input
                           type="email"
-                           
                           readOnly
                           value={data.email}
                           placeholder="your-name@company.com"
@@ -926,7 +975,7 @@ const AccountDetails = () => {
                         </div>
                         <input
                           type="text"
-                           value={data.name}
+                          value={data.name}
                           placeholder="your-name"
                           onChange={(e) => handleData("name", e.target.value)}
                           className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
@@ -944,7 +993,6 @@ const AccountDetails = () => {
                         </div>
                         <input
                           type="text"
-                    
                           value={data.last_name}
                           placeholder="your-name"
                           onChange={(e) =>
@@ -957,7 +1005,7 @@ const AccountDetails = () => {
                   </div>
                 </div>
 
-                <div className="border-b border-gray-900/10 py-8">
+                <div className="  border-gray-900/10 py-8">
                   <h2 className="text-base/7 font-semibold text-gray-900">
                     Additional Information
                   </h2>
@@ -985,7 +1033,7 @@ const AccountDetails = () => {
                       </div>
                     </div>
 
-                    <div className="mt-6">
+                    {/* <div className="mt-6">
                       <label className="font-medium">Experience</label>
 
                       <div className="mt-2.5">
@@ -1001,7 +1049,7 @@ const AccountDetails = () => {
                           />
                         </div>
                       </div>
-                    </div>
+                    </div> */}
 
                     <div className="mt-6">
                       <label className="font-medium">Address</label>
@@ -1036,7 +1084,7 @@ const AccountDetails = () => {
                         </div>
                       </div>
                     </div>
-
+                    {/* 
                     <div className="mt-6">
                       <label className="font-medium">Language</label>
 
@@ -1053,7 +1101,7 @@ const AccountDetails = () => {
                           />
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -1280,7 +1328,7 @@ const AccountDetails = () => {
               </div>
             </div>
           </div>
-        ) : activeTab === "Qulification and Experience" ? (
+        ) : activeTab === "Qualification and Experience" ? (
           <div>
             <h2 className="text-base/7 font-semibold text-gray-900">
               Career Data
@@ -2209,7 +2257,7 @@ const AccountDetails = () => {
         ) : null}
 
         <button
-          onClick={handleCreateJob}
+          onClick={() => handleCreateJob(data)}
           className="px-10 py-3  mt-10 bg-blue-700 text-white rounded-lg hover:bg-green-600 transition"
         >
           Update profile
@@ -2219,4 +2267,4 @@ const AccountDetails = () => {
   );
 };
 
-export default AccountDetails;
+export default CandidateDetails;

@@ -10,7 +10,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 import ContactUs from "../components/Contact";
-import AccountDetails from "../components/Profile/Candidate/AccountDetails";
+import CandidateDetails from "../components/Profile/Candidate/AccountDetails";
 import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
 import FAQs from "../components/FAQs";
@@ -19,27 +19,19 @@ import Jobprofile from "../components/CreateJobProfile/CreateJob";
 import Content from "../components/InterviewLoginPage/InterviewLogin";
 import Interviewer from "../components/InterviewerStepper/Interviewer";
 import Alltable from "../components/AllCandidateTable/Alltable";
-import CompanyDetails from "../components/Profile/Company/CompanyDetails";
 import CandidateCard from "../components/JobDetailsCard/CandidateCard";
 import CreateJob from "../components/CreateJobProfile/CreateJob";
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
+import EmployerDetails from "../components/Profile/Company/EmployerDetails";
 
 const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
   const routesForPublic = [
-    {
-      path: "/service",
-      element: (
-        <div>
-          <AccountDetails />
-        </div>
-      ),
-    },
-
+    
     {
       path: "/Applyform",
       element: (
@@ -95,23 +87,13 @@ const Routes = (props) => {
     //   ),
     // },
 
-
     {
       path: "/job_details/:slug",
       element: (
         <div>
           <Navbar />
-           {/* <CandidateDetails /> */}
+          {/* <CandidateDetails /> */}
           <Footer />
-        </div>
-      ),
-    },
-
-    {
-      path: "/company-service",
-      element: (
-        <div>
-          <CompanyDetails />
         </div>
       ),
     },
@@ -251,31 +233,56 @@ const Routes = (props) => {
           element: (
             <SideBar>
               <div>
-                <Navbar />
-                {/* <SideBar> */}
-                <AccountDetails />
-                {/* </SideBar> */}
-                <div className="block lg:hidden">
-                  <AccountDetails />
-                </div>
+                {(() => {
+                  const me = JSON.parse(localStorage.getItem("me")) || {}; // Ensure parsing doesn't fail
+                  if (me.is_manager === 0) {
+                    return (
+                      <div>
+                        <Navbar />
+                        {/* <SideBar> */}
+                        <CandidateDetails />
+                        {/* </SideBar> */}
+                        <div className="block lg:hidden">
+                          <CandidateDetails />
+                        </div>
 
-                <Footer />
+                        <Footer />
+                      </div>
+                    );
+                  } else if (me.is_manager === 1) {
+                    return (
+                      <div>
+                        <Navbar />
+                        {/* <SideBar> */}
+                        <EmployerDetails />
+                        {/* </SideBar> */}
+                        <div className="block lg:hidden">
+                          <EmployerDetails />
+                        </div>
+
+                        <Footer />
+                      </div>
+                    );
+                  } else if (me.is_manager === 2) {
+                    return (
+                      <div>
+                        <Navbar />
+                        {/* <SideBar> */}
+                        <CandidateDetails />
+                        {/* </SideBar> */}
+                        <div className="block lg:hidden">
+                          <CandidateDetails />
+                        </div>
+
+                        <Footer />
+                      </div>
+                    );
+                  } else {
+                    return <label></label>;
+                  }
+                })()}
               </div>
             </SideBar>
-          ),
-        },
-
-        {
-          path: "/user/my-company",
-          element: (
-            <div>
-              <Navbar />
-              <CompanyDetails />
-              <div className="block lg:hidden">
-                <CompanyDetails />
-              </div>
-              <Footer />
-            </div>
           ),
         },
 

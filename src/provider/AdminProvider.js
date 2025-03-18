@@ -10,8 +10,7 @@ const AdminState = (propsx) => {
   const CreateUser = async (props) => {
     const { name, phone, email, password, is_manager } = props;
 
-    console.log(props);
-
+ 
     return new Promise(async (resolve, reject) => {
       try {
         const response = await fetch(`${BASE_URL}/users/create`, {
@@ -109,7 +108,8 @@ const AdminState = (propsx) => {
 
   const UpdateUser = async (props) => {
     const data = props.data;
- 
+    console.log(data);
+
     return new Promise(async (resolve, reject) => {
       try {
         const response = await fetch(`${BASE_URL}/users/update/candidate`, {
@@ -126,8 +126,13 @@ const AdminState = (propsx) => {
           const json = await response.json();
          
           if (json.data.length > 0) {
+
             const jsonString = JSON.stringify(json.data[0]);
+
+          
             localStorage.setItem("me", jsonString);
+
+           
        
           }
           toast.success("Profile updated successfully");
