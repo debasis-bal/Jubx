@@ -20,12 +20,14 @@ import Content from "../components/InterviewLoginPage/InterviewLogin";
 import Interviewer from "../components/InterviewerStepper/Interviewer";
 import Alltable from "../components/AllCandidateTable/Alltable";
 import CompanyDetails from "../components/Profile/Company/CompanyDetails";
-import CandidateCard from "../components/JobDetailsCard/CandidateCard";
+import JobList from "../components/JobDetailsCard/JobList";
 import CreateJob from "../components/CreateJobProfile/CreateJob";
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
 
+import UpdateJob from "../components/CreateJobProfile/UpdateJob"
+import CandidateDetails from "../components/JobDetailsCard/JobDetails"
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -62,28 +64,29 @@ const Routes = (props) => {
       ),
     },
 
-    // {
-    //   path: "/createjob/updatejob",
-    //   element: (
-    //     <div>
-    //       <Navbar />
-    //       <UpdateJob />
-    //       <Footer />
-    //     </div>
-    //   ),
-    // },
-
     {
-      path: "/candidatecard",
+      path: "/createjob/updatejob",
       element: (
         <div>
           <Navbar />
-          <CandidateCard />
+          <UpdateJob />
           <Footer />
         </div>
       ),
     },
 
+ 
+
+    {
+      path: "/all_jobs",
+      element: (
+        <div>
+          <Navbar />
+          <JobList />
+          <Footer />
+        </div>
+      ),
+    },
     // {
     //   path: "/candidateDetails",
     //   element: (
@@ -101,7 +104,7 @@ const Routes = (props) => {
       element: (
         <div>
           <Navbar />
-           {/* <CandidateDetails /> */}
+           <CandidateDetails />
           <Footer />
         </div>
       ),

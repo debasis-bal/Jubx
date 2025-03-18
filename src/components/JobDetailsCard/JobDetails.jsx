@@ -23,6 +23,8 @@ import { FaBriefcase, FaMapMarkerAlt, FaRegSave } from "react-icons/fa";
 import { MdAttachMoney } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { useParams } from "react-router-dom";
+import Pagination from "./Pagination";
+import TimeAgo from "./TimeAgo";
 
 const JobDetails = () => {
   const context = useContext(jubsContext);
@@ -121,7 +123,6 @@ const JobDetails = () => {
 
   const [selectedJob, setSelectedJob] = useState(null);
 
-
   const JobDetails1 = async (id) => {
     // if (
     //   propertyx &&
@@ -130,18 +131,27 @@ const JobDetails = () => {
     // ) {
     //   await getAssetAmenities({ ids: propertyx.aminities.aminities });
     // }
-    console.log("hiii")
-    console.log(id)
+    console.log("hiii");
+    console.log(id);
     setSelectedJob(`/job_details/${id}`, "_blank");
+  };
+
+  const JobDetails2 = async (id) => {
+    getJobById({ id: id });
   };
   // const JobDetails1 = (id) => {
   //   console.log("hii")
   //   const job = jobsx.find((item) => item.id === id);
   //   setSelectedJob(job);
   // };
+
+  const [activeDiv, setActiveDiv] = useState(null);
+
+  const [similarAssets, setSimilarAssets] = useState([]);
+
   return (
     <div className="w-full max-w-7xl mx-auto mt-10 h-auto mb-10">
-      <div className="flex flex-row gap-4">
+      <div className="flex flex-row relative gap-4">
         <div className="w-full md:w-[40vw]">
           <div className="sticky top-20">
             {job ? (
@@ -411,20 +421,21 @@ const JobDetails = () => {
                       <div
                         style={{
                           display: "flex",
-                          flexDirection: "row",
+                          flexDirection: "column",
                           gap: "5px",
                         }}
                       >
-                        <Check />
-                        <h1>Benefits include:</h1>
+                        <div className="flex flex-row">
+                          <Check />
+                          <h1>Benefits include:</h1>
+                        </div>
                         <div
                           style={{
                             display: "flex",
                             flexDirection: "column",
                           }}
                         >
-                          Annual Bonus, PF, Travel Allowance (TA), Health
-                          Insurance
+                          {job.benifits}
                         </div>
                       </div>
                     </div>
@@ -451,32 +462,9 @@ const JobDetails = () => {
                         paddingTop: "10px",
                       }}
                     >
-                      Handling Sales & Operation At branch of banking products
-                      to clients. Products might include either Gold loan,
-                      Personal loans, Home loans,Auto Loans ,vehicle Loans
-                      Mortgage, Loans, Or other allied products or all of these.
+                      {job.jd}
                     </p>
-                    <div
-                      style={{
-                        paddingTop: "10px",
-                      }}
-                    >
-                      <li>
-                        Prospecting and identifying new leads and pitching to
-                        the clients.
-                      </li>
-                      <li>
-                        {" "}
-                        Providing client service to existing customers. They are
-                        required to manage all aspects of customer relationships
-                      </li>
-                      <li> Corporate sales to get premium and HNI clients</li>
-                      <li>
-                        {" "}
-                        Strategizing & implementing ways to achieve sales
-                        targets.
-                      </li>
-                    </div>
+                  
                   </div>
                   <hr
                     style={{
@@ -1016,25 +1004,24 @@ const JobDetails = () => {
           </div>
         </div>
 
-        <div className="hidden md:block ">
+        <div className=" hidden md:block ">
           {jobsx && jobsx.length > 0 ? (
             <div className="w-full ">
               {jobsx.map((project, index) => (
-                <div className="max-w-lg p-4 bg-white shadow-md rounded-lg border mb-2 hover:border-[#2a5297]"
-                onClick={() => JobDetails1(project.id)}
+                <div
+                  className="max-w-lg p-4 bg-white shadow-md rounded-lg border mb-2 hover:border-[#2a5297]"
+                  // onClick={() => JobDetails1(project.id)}
+                  onClick={() => JobDetails2(project.id)}
                 >
-                  {/* Header */}
                   <div className="flex justify-between items-start">
                     <div>
                       <h2 className="text-lg font-semibold">
                         {project.job_title}
                       </h2>
-                      {/* <p className="text-sm text-gray-600">Sikka Realtors</p> */}
                     </div>
                     <img height={50} width={50} src={companylogo} alt="" />
                   </div>
 
-                  {/* Job Details */}
                   <div className="flex flex-wrap items-center text-gray-600 text-sm mt-2 space-x-4">
                     <span className="flex items-center gap-1">
                       <FaBriefcase />
@@ -1048,7 +1035,6 @@ const JobDetails = () => {
                     </span>
                   </div>
 
-                  {/* Description */}
                   <div className="flex items-center text-gray-700 text-sm mt-3 overflow-hidden whitespace-nowrap text-ellipsis">
                     <IoDocumentTextOutline className="mr-2 flex-shrink-0" />
                     <span className="overflow-hidden text-ellipsis whitespace-nowrap w-full">
@@ -1056,7 +1042,6 @@ const JobDetails = () => {
                     </span>
                   </div>
 
-                  {/* Tags */}
                   <div className="flex flex-wrap text-xs text-blue-600 mt-3 gap-2">
                     <span className="bg-gray-100 px-2 py-1 rounded">Sales</span>
                     <span className="bg-gray-100 px-2 py-1 rounded">
@@ -1073,13 +1058,13 @@ const JobDetails = () => {
                     </span>
                   </div>
 
-                  {/* Footer */}
                   <div className="flex justify-between items-center text-gray-500 text-xs mt-4">
-                    <span>26 Days Ago</span>
-                    <div className="flex flex-row items-center gap-2 border px-3 py-2 rounded-md border-[#2a5297] text-[#border-[#2a5297]">
-                      {/* <Save size={20}/> */}
-                      <div>View</div>
-                    </div>
+                    <TimeAgo timestamp={project.updated_at} />
+
+                    {/* <div className="flex flex-row items-center gap-2 border px-3 py-2 rounded-md border-[#2a5297] text-[#border-[#2a5297]">
+                      <Save size={20}/>
+                      <div onClick={() => JobDetails2(project.id)}>View</div>
+                    </div> */}
                   </div>
                 </div>
               ))}

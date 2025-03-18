@@ -8,99 +8,58 @@ import { PRIMARY_COLOR } from "../../constant";
 // import assetContext from "../../context/AssetsContext/AssetContext";
 
 const SearchBarWithDropdown = ({ onDataReceived }) => {
-  const [selectedCity, setSelectedCity] = useState(
-    localStorage.getItem("city") !== null ? localStorage.getItem("city") : ""
-  ); // State for selected city
-
-  // const context = useContext(assetContext);
-  // const {
-
-  //   getSearchAssets,
-
-  // } = context;
-
-  // const [FilterDialog, ApplyFilters] = FilterModal();
-  const [filters, setFilters] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCity, setSelectedCity] = useState("Bengaluru");
 
   const menuItems = ["Bengaluru", "Bhubaneswar"];
   const [currentPage, setCurrentPage] = useState(1);
 
-  // const handleFilters = async () => {
-  //   const filtersx = await ApplyFilters();
-  //   if (filtersx === null) {
-  //   } else {
-  //     setCurrentPage(1);
-  //     getSearchAssets({
-  //       page: currentPage,
-  //       property_type: filtersx !== null ? filtersx.property_type : [],
-  //       property_status: filtersx !== null ? filtersx.property_status : [],
-  //       property_location: filtersx !== null ? filtersx.property_location : [],
-  //       property_locality: filtersx !== null ? filtersx.property_locality : [],
-  //        property_builder: filtersx !== null ? filtersx.property_builder : [],
-  //       property_bhks: filtersx !== null ? filtersx.property_bhks : [],
-  //       status: filtersx !== null ? filtersx.status : [],
-  //       property_starting_price: 0,
-  //       property_maximum_price:
-  //         filtersx !== null ? filtersx.property_maximum_price : 15,
-  //       property_name: searchQuery,
-  //       is_featured: 0,
-  //     is_infocused: 0,
-  //     });
-  //     setFilters({
-  //       property_type: filtersx !== null ? filtersx.property_type : [],
-  //       property_status: filtersx !== null ? filtersx.property_status : [],
-  //       property_location: filtersx !== null ? filtersx.property_location : [],
-  //       property_locality: filtersx !== null ? filtersx.property_locality : [],
+  const handleFilters = async (data) => {
+    //console.log(data)
+    onDataReceived({
+      category: data.category,
+      emp_type: data.emp_type,
+      work_mode: data.work_mode,
+      experience_level: data.experience_level,
+      city: data.city,
+      state: data.state,
+      job_title: searchQuery,
 
-  //       property_builder: filtersx !== null ? filtersx.property_builder : [],
-  //       property_bhks: filtersx !== null ? filtersx.property_bhks : [],
-  //       status: filtersx !== null ? filtersx.status : [],
-  //       property_starting_price: 0,
-  //       property_maximum_price:
-  //         filtersx !== null ? filtersx.property_maximum_price : 15,
-  //         is_featured: 0,
-  //         is_infocused: 0,
-  //     });
+      min_pay: data.min_pay,
+      max_pay: data.max_pay,
+    });
+  };
 
-  //     onDataReceived({ text: searchQuery, filters: filtersx });
+  const handleSearch = async (data) => {
+    onDataReceived({
+      category: [],
+      emp_type: [],
+      work_mode: [],
+      experience_level: [],
+      city: [selectedCity],
+      state: [],
+      job_title: searchQuery,
 
-  //     // localStorage.setItem('property_type', JSON.stringify( filtersx !== null ? filtersx.property_type : []));
-  //     // localStorage.setItem('property_status', JSON.stringify( filtersx !== null ? filtersx.property_status : []));
-  //     // localStorage.setItem('property_location', JSON.stringify( filtersx !== null ? filtersx.property_location : []));
-  //     // localStorage.setItem('property_builder', JSON.stringify( filtersx !== null ? filtersx.property_builder : []));
-  //     // localStorage.setItem('property_bhks', JSON.stringify( filtersx !== null ? filtersx.property_bhks : []));
-  //     // localStorage.setItem('cities', JSON.stringify( filtersx !== null ? filtersx.property_location : []));
-
-  //   }
-  // };
-
-  const handleSearch = async () => {
-    onDataReceived({ text: searchQuery, filters: filters });
+      min_pay: 200000,
+      max_pay: 10000000,
+    });
   };
   const handleChange = async (value) => {
-    localStorage.setItem("city", value);
     setSelectedCity(value);
-
-    console.log(value);
-
     onDataReceived({
-      text: searchQuery,
-      filters: {
-        property_type: [],
-        property_status: [],
-        property_location: [value],
-        property_locality: [],
+      category: [],
+      emp_type: [],
+      work_mode: [],
+      experience_level: [],
+      city: [value],
+      state: [],
+      job_title: searchQuery,
 
-        property_builder: [],
-        property_bhks: [],
-        status: [],
-        property_starting_price: 0,
-        property_maximum_price: 15,
-        is_featured: 0,
-        is_infocused: 0,
-      },
+      min_pay: 200000,
+      max_pay: 10000000,
     });
+
+    // console.log(value);
   };
 
   const inputStyle = {
@@ -208,11 +167,12 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
         </div> */}
       </div>
 
-      <div className="py-4 px-2"
+      <div
+        className="py-4 px-2"
         style={{
           width: "100%",
           background: "rgba(209, 189, 189, 0.1)" /* Semi-transparent white */,
-          
+
           backdropFilter: "blur(10px)" /* Blur effect */,
           WebkitBackdropFilter: "blur(10px)" /* For Safari support */,
           border: "1px solid rgba(255, 255, 255, 0.3)" /* Optional border */,
@@ -221,7 +181,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
           borderBottomRightRadius: "10px",
           //  padding: "20px" /* Internal padding */,
           color: "#ffffff" /* Text color */,
-         }}
+        }}
       >
         <div className="flex  flex-col justify-center items-center xl:flex-row border border-gray-300 rounded-md shadow-md p-2 bg-white   space-y-4 md:space-y-0">
           <div className=" flex   justify-center items-center w-full md:w-auto">
@@ -233,7 +193,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
                 borderRadius: 7,
               }}
             >
-              <FilterDialogx />
+              <FilterDialogx onClose={handleFilters} />
             </div>
 
             <Select.Root
@@ -255,8 +215,8 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
                   >
                     <Select.Viewport>
                       {menuItems.map((item, idx) => (
-                        <SelectItem  key={idx} value={item}>
-                         <div > {item}</div>
+                        <SelectItem key={idx} value={item}>
+                          <div> {item}</div>
                         </SelectItem>
                       ))}
                     </Select.Viewport>
@@ -269,7 +229,7 @@ const SearchBarWithDropdown = ({ onDataReceived }) => {
           <div
             style={{
               // backgroundColor:"black",
-               display: "flex",
+              display: "flex",
               justifyContent: "center",
               alignItems: "center",
               width: "100%", // Ensure the parent container uses full width

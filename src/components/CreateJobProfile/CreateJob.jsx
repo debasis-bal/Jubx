@@ -10,6 +10,10 @@ import jubsContext from "../../context/JUBSContext/JUBSContext";
 
 import { SegmentedControl } from "../ui/segmented-control";
 import { Provider } from "../ui/provider";
+import filtersssss from "../../assets/filters.json";
+import { MdAdd } from "react-icons/md";
+import { IconButton } from "@mui/material";
+import { MdOutlineAddTask } from "react-icons/md";
 
 const CreateJob = () => {
   const validateAssets = require("./validateRentalAssets");
@@ -171,6 +175,7 @@ const CreateJob = () => {
     // ) {
     //   await getAssetAmenities({ ids: propertyx.aminities.aminities });
     // }
+    console.log(data);
     navigate("/createjob/updatejob", {
       state: { job: data },
     });
@@ -185,6 +190,21 @@ const CreateJob = () => {
 
   //   // eslint-disable-next-line
   // }, []);
+  const availableFilters = filtersssss;
+
+  function toggleElement(array, element) {
+    const index = array.indexOf(element);
+
+    if (index === -1) {
+      // Element is not present, so insert it
+      array.push(element);
+    } else {
+      // Element is present, so remove it
+      array.splice(index, 1);
+    }
+
+    return [...array]; // Make sure to return a new array to trigger re-render
+  }
 
   return (
     <div
@@ -210,7 +230,7 @@ const CreateJob = () => {
 
             <div className="mt-10 flex flex-col gap-6">
               <div className="">
-                <label className="font-semibold text-sm">Job Title</label>
+                <label className="font-bold py-2">Job Title</label>
                 <CreatableSelect
                   // isMulti
                   className="w-full mt-2"
@@ -238,27 +258,51 @@ const CreateJob = () => {
                   className="block w-full mt-2 rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                 /> */}
               </div>
-              <div className="">
-                <label className="font-semibold text-sm">Job Category</label>
-
-                <div className="mt-2">
-                  <Provider>
-                    <SegmentedControl
-                      value={data.categaory}
-                      onValueChange={(e) => handleData("category", e.value)}
-                      items={[
-                        "Sales",
-                        "Digital marketing",
-                        "Civil Engineerimg",
-                        "Bussiness Administration",
-                      ]}
-                    />
-                  </Provider>
-                  
+              <div>
+                <div className="font-bold py-2">Category</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    fontSize: 12,
+                  }}
+                >
+                  {availableFilters.category.map((item, index) => (
+                    <div
+                      style={{
+                        backgroundColor:
+                          data.category === item.name ? "#B9D7D2" : "white",
+                        color: data.category === item.name ? "white" : "black",
+                        borderRadius: 4,
+                        border:
+                          data.category === item.name
+                            ? "0px solid #d8d0d0"
+                            : ".5px solid #d8d0d0",
+                        paddingLeft: 5,
+                        paddingRight: 10,
+                        display: "flex",
+                        justifyItems: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => handleData("category", item.name)}
+                    >
+                      <IconButton size="small" type="submit" edge="start">
+                        {data.category === item.name ? (
+                          <MdOutlineAddTask />
+                        ) : (
+                          <MdAdd color="grey" />
+                        )}
+                      </IconButton>
+                      {item.name}
+                    </div>
+                  ))}
                 </div>
               </div>
+
               <div className=" ">
-                <label className="font-semibold text-sm">Salary Range</label>
+                <label className="font-bold py-2">Salary Range</label>
 
                 <div className="mt-2 flex items-center gap-4">
                   <div className="w-[30vw] md:w-[10vw]">
@@ -284,20 +328,50 @@ const CreateJob = () => {
                   </div>
                 </div>
               </div>
-              <div className=" ">
-                <label className="font-semibold text-sm">Job Type</label>
 
-                <div className="mt-2">
-                  <Provider>
-                    <SegmentedControl
-                      value={data.work_mode}
-                      onValueChange={(e) => handleData("work_mode", e.value)}
-                      items={["WFO", "WFH", "Hybrid"]}
-                    />
-                  </Provider>
+              <div>
+                <div className="font-bold py-2">Work Mode</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    fontSize: 12,
+                  }}
+                >
+                  {availableFilters.work_mode.map((item, index) => (
+                    <div
+                      style={{
+                        backgroundColor:
+                          data.work_mode === item.name ? "#B9D7D2" : "white",
+                        color: data.work_mode === item.name ? "white" : "black",
+                        borderRadius: 4,
+                        border:
+                          data.work_mode === item.name
+                            ? "0px solid #d8d0d0"
+                            : ".5px solid #d8d0d0",
+                        paddingLeft: 5,
+                        paddingRight: 10,
+                        display: "flex",
+                        justifyItems: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => handleData("work_mode", item.name)}
+                    >
+                      <IconButton size="small" type="submit" edge="start">
+                        {data.work_mode === item.name ? (
+                          <MdOutlineAddTask />
+                        ) : (
+                          <MdAdd color="grey" />
+                        )}
+                      </IconButton>
+                      {item.name}
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className=" ">
+              {/* <div className=" ">
                 <label className="font-semibold text-sm">
                   Employement Type
                 </label>
@@ -310,6 +384,48 @@ const CreateJob = () => {
                       items={["Full Time", "Part Time"]}
                     />
                   </Provider>{" "}
+                </div>
+              </div> */}
+              <div>
+                <div className="font-bold py-2">Employement Type</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    fontSize: 12,
+                  }}
+                >
+                  {availableFilters.emp_type.map((item, index) => (
+                    <div
+                      style={{
+                        backgroundColor:
+                          data.emp_type === item.name ? "#B9D7D2" : "white",
+                        color: data.emp_type === item.name ? "white" : "black",
+                        borderRadius: 4,
+                        border:
+                          data.emp_type === item.name
+                            ? "0px solid #d8d0d0"
+                            : ".5px solid #d8d0d0",
+                        paddingLeft: 5,
+                        paddingRight: 10,
+                        display: "flex",
+                        justifyItems: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => handleData("emp_type", item.name)}
+                    >
+                      <IconButton size="small" type="submit" edge="start">
+                        {data.emp_type === item.name ? (
+                          <MdOutlineAddTask />
+                        ) : (
+                          <MdAdd color="grey" />
+                        )}
+                      </IconButton>
+                      {item.name}
+                    </div>
+                  ))}
                 </div>
               </div>
               {/* <div className=" ">
@@ -332,7 +448,7 @@ const CreateJob = () => {
               Job Type
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
-                  <label className="font-semibold text-sm">
+                  <label className="font-bold py-2">
                     Required Experience
                   </label>
                   <CreatableSelect
@@ -359,7 +475,7 @@ const CreateJob = () => {
                   />
                 </div>
                 <div className="w-full gap-2">
-                  <label className="font-semibold text-sm">
+                  <label className="font-bold py-2">
                     Choose Years of Experience
                   </label>
                   <CreatableSelect
@@ -404,7 +520,7 @@ const CreateJob = () => {
                 </div>
               </div>
               <div className=" ">
-                <label className="font-semibold text-sm">Job Description</label>
+                <label className="font-bold py-2">Job Description</label>
                 <div>
                   <textarea
                     className="w-full md:w-[60vw] mt-2 lg:w-[40vw] border-1 rounded-lg"
@@ -416,7 +532,7 @@ const CreateJob = () => {
                 </div>
               </div>
               <div className=" ">
-                <label className="font-semibold text-sm">Job Benifits</label>
+                <label className="font-bold py-2">Job Benifits</label>
                 <div>
                   <textarea
                     className="w-full md:w-[60vw] mt-2 lg:w-[40vw] border-1 rounded-lg"
@@ -428,7 +544,7 @@ const CreateJob = () => {
                 </div>
               </div>
               <div style={{ flex: 1, marginRight: "10px" }}>
-                <label className="font-semibold text-sm">Required Skills</label>
+                <label className="font-bold py-2">Required Skills</label>
 
                 <CreatableSelect
                   isMulti
@@ -445,6 +561,30 @@ const CreateJob = () => {
                     { id: 6, name: "Problem-Solving" },
                     { id: 7, name: "Networking & Relationship Building" },
                     { id: 8, name: "Adaptability" },
+                    {
+                      id: 9,
+                      name: "SEO (Search Engine Optimization)",
+                    },
+                    {
+                      id: 10,
+                      name: "SEM & Paid Advertising",
+                    },
+                    {
+                      id: 11,
+                      name: "Content Marketing & Copywriting",
+                    },
+                    {
+                      id: 12,
+                      name: "Web Design & Development Basics",
+                    },
+                    {
+                      id: 13,
+                      name: "CRM & Lead Generation",
+                    },
+                    {
+                      id: 14,
+                      name: "SEO (Search Engine Optimization)",
+                    },
                   ].map((option) => ({
                     label: option.name,
                     value: option.name,
@@ -454,7 +594,7 @@ const CreateJob = () => {
                 />
               </div>
               <div className=" ">
-                <label className="font-semibold text-sm">
+                <label className="font-bold py-2">
                   {" "}
                   Official Notification
                 </label>
@@ -487,7 +627,7 @@ const CreateJob = () => {
                 </div>
                 <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                   <div className=" ">
-                    <label className="font-semibold text-sm">Enter City</label>
+                    <label className="font-bold py-2">Enter City</label>
                     <div className="mt-2">
                       <input
                         id="city"
@@ -502,7 +642,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-semibold text-sm">Enter State</label>
+                    <label className="font-bold py-2">Enter State</label>
                     <div className="mt-2">
                       <input
                         id="region"
@@ -517,7 +657,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-semibold text-sm">
+                    <label className="font-bold py-2">
                       Enter Country{" "}
                     </label>
                     <div className="mt-2">
@@ -533,7 +673,7 @@ const CreateJob = () => {
                     </div>
                   </div>
                   <div className=" ">
-                    <label className="font-semibold text-sm">
+                    <label className="font-bold py-2">
                       Enter Address
                     </label>
                     <div className="mt-2">
@@ -550,7 +690,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-semibold text-sm">
+                    <label className="font-bold py-2">
                       Enter Latitude
                     </label>
                     <div className="mt-2">
@@ -564,7 +704,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-semibold text-sm">
+                    <label className="font-bold py-2">
                       Enter Longitude
                     </label>
                     <div className="mt-2">
