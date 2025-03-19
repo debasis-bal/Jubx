@@ -1,62 +1,32 @@
 "use client";
 import React, { useEffect, useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import CreatableSelect from "react-select/creatable";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ReorderableImageList from "../../components/ImagesProv";
 import jubsContext from "../../context/JUBSContext/JUBSContext";
-import { MdOutlineCancel } from "react-icons/md";
-
-import { useLocation, useNavigate } from "react-router-dom";
 
 import { SegmentedControl } from "../ui/segmented-control";
 import { Provider } from "../ui/provider";
-import { BASE_URL } from "../../constant";
-
 import filtersssss from "../../assets/filters.json";
 import { MdAdd } from "react-icons/md";
 import { IconButton } from "@mui/material";
 import { MdOutlineAddTask } from "react-icons/md";
-const UpdateJob = () => {
-  const validateAssets = require("./validateRentalAssets");
 
-  const location = useLocation();
-  const { job } = location.state || {};
+const CreateJob = () => {
+  const validateRentalAssets = require("./validateRentalAssets");
 
   const context = useContext(jubsContext);
-  const { UpdateJub } = context;
-
-  const skillsArray = [
-    { id: 1, name: "Public Speaking" },
-    { id: 2, name: "Negotiation" },
-    { id: 3, name: "Customer Service" },
-    { id: 4, name: "Time Management" },
-    { id: 5, name: "Emotional Intelligence" },
-    { id: 6, name: "Problem-Solving" },
-    { id: 7, name: "Networking & Relationship Building" },
-    { id: 8, name: "Adaptability" },
-  ];
+  const { addJub, getAllJOBS, jobsx } = context;
 
   const [skills, setSkills] = useState([]);
-  const [skillsx, setSkillsx] = useState([]);
 
   const handleSelecSkills = (newValue, actionMeta) => {
     // Check the action performed
-    // Check the action performed
-    // console.log(actionMeta.option.value);
     if (actionMeta.action === "select-option") {
       setSkills((prevItems) => [...prevItems, actionMeta.option.value]);
-
-      setSkillsx((prevItems) => [
-        ...prevItems,
-        {
-          label: actionMeta.option.value,
-          value: actionMeta.option.value,
-          id: actionMeta.option.id,
-          name: actionMeta.option.value,
-        },
-      ]);
     } else if (actionMeta.action === "remove-value") {
       setSkills(skills.filter((item) => item !== actionMeta.removedValue.name));
       //console.log("Option removed - ID:", actionMeta.removedValue.id);
@@ -65,7 +35,8 @@ const UpdateJob = () => {
   };
 
   const [data, setData] = useState({
-    mid: 13,
+    mid: JSON.parse(localStorage.getItem("me")).id,
+
     job_title: "",
     category: "",
 
@@ -90,7 +61,7 @@ const UpdateJob = () => {
     address: "",
     latitude: 0.0,
     longitude: 0.0,
-    applicants: "{}",
+    applicants: null,
   });
 
   const handleData = (key, value) => {
@@ -100,19 +71,19 @@ const UpdateJob = () => {
     }));
   };
 
-  const handleUpdateJob = async () => {
+  const handleCreateJob = async () => {
     try {
       // await addJub({
       //   data: data,
       // });
-      const errors = validateAssets(data);
+
+      const errors = validateRentalAssets(data);
 
       // Check for errors
       if (errors.length === 0) {
         toast.success("Validation successful!");
 
-        await UpdateJub({
-          id: 9,
+        await addJub({
           data: data,
         });
       } else {
@@ -194,111 +165,41 @@ const UpdateJob = () => {
       .replace(/\s+/g, "-") // Replace spaces with hyphens
       .replace(/[^a-z0-9-]/g, ""); // Remove non-alphanumeric characters except hyphens
   }
-  const getSkills = () => {
-    //if (projectDetails && projectDetails.property_bhks && projectDetails.property_bhks.bhks.length > 0) {
-    if (data.length > 0) {
-      return data.map((data) => ({
-        label: data.name,
-        value: data.name,
-        id: data.id,
-        name: data.name,
-      }));
-    }
-    return [];
-  };
-  const updateProject = async (propertyx) => {
-    // navigate("/dashboard/assets/asset_resell_update", {
-    //   state: { projectDetails: propertyx },
-    // });
+
+  let navigate = useNavigate();
+
+  const updateProject = async (data) => {
+   
+    
+    navigate("/createjob/updatejob", {
+      state: { job: data },
+    });
   };
 
-  useEffect(() => {
-    if (job) {
-      setData((prevData) => ({
-        ...prevData,
-        ...job,
-        // official_notification:JSON.parse(job.official_notification
-      }));
+  // useEffect(() => {
+  //   if (localStorage.getItem("token")) {
+  //     getAllJOBS({ page: 1 });
+  //     // getResellAssetStatistics();
+  //   } else {
+  //   }
 
-      // if (job && job.cover_image) {
-      //   handleRentalData(
-      //     "official_notification",
-      //     JSON.stringify(job.official_notification)
-      //   );
-      // }
-
-      const sk = JSON.parse(job.skills);
-      console.log(sk.skills);
-
-      if (job && sk && sk.skills.length > 0) {
-        handleSkills(sk.skills);
-        //getAmenitiesOptions(sk.skill);
-      }
-    }
-  }, [job]);
-
-  const handleSkills = (selectedOptions) => {
-    handleAddMultipleAmenities(selectedOptions);
-  };
-
-  const handleAddMultipleAmenities = (newItems) => {
-    setSkills(newItems);
-
-    if (newItems.length > 0) {
-      const newndata = newItems.map((option, index) => ({
-        label: option,
-        value: option,
-        id: index,
-        name: option,
-      }));
-
-      setSkillsx(newndata);
-    }
-  };
-
-  const handleRemoveImage = async (idx, list, indexxxxx, filename) => {
-    try {
-      const queryParams =
-        data.job_title !== ""
-          ? {
-              filePath: `upload/${generateSlug(data.job_title)}/${filename}`,
-            }
-          : { filePath: `upload/default/${filename}` };
-
-      const response = await fetch(
-        `${BASE_URL}/delete-file?${new URLSearchParams(queryParams)}`,
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        }
-      );
-      if (response.status === 200) {
-        if (idx === 1) {
-          handleData("official_notification", JSON.stringify({}));
-
-          // handleData("master_plan", );
-        }
-      } else if (response.status === 404) {
-        handleData("official_notification", JSON.stringify({}));
-      } else {
-        // toast.error("Couldn't upload media(s), Try again later");
-        console.log(response.status);
-      }
-    } catch (e) {
-      console.log(e);
-      // toast.error("Couldn't upload media(s), Try again later");
-    }
-  };
-
-  function checkIfJsonIsEmpty(jsonObject) {
-    // Check if the JSON object is empty
-    return jsonObject && Object.keys(jsonObject).length === 0;
-  }
+  //   // eslint-disable-next-line
+  // }, []);
   const availableFilters = filtersssss;
+
+  function toggleElement(array, element) {
+    const index = array.indexOf(element);
+
+    if (index === -1) {
+      // Element is not present, so insert it
+      array.push(element);
+    } else {
+      // Element is present, so remove it
+      array.splice(index, 1);
+    }
+
+    return [...array]; // Make sure to return a new array to trigger re-render
+  }
 
   return (
     <div
@@ -328,9 +229,10 @@ const UpdateJob = () => {
                 <CreatableSelect
                   // isMulti
                   className="w-full mt-2"
-                  value={{ label: data.job_title, value: data.job_title }}
+                  //value={{ label: data.property_type, value: data.property_type }}
+
                   styles={{ flex: 1, color: "black" }}
-                  placeholder="Select job title....."
+                  placeholder="Select level....."
                   onChange={(e) => handleData("job_title", e.value)}
                   options={jobs.map((option) => ({
                     label: option.name,
@@ -351,51 +253,46 @@ const UpdateJob = () => {
                   className="block w-full mt-2 rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                 /> */}
               </div>
-              <div className="">
-                <label className="font-semibold text-sm">Job Category:-</label>
-
-                <div>
-                  <div className="font-bold py-2">Category</div>
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: 10,
-                      flexWrap: "wrap",
-                      fontSize: 12,
-                    }}
-                  >
-                    {availableFilters.category.map((item, index) => (
-                      <div
-                        style={{
-                          backgroundColor:
-                            data.category === item.name ? "#B9D7D2" : "white",
-                          color:
-                            data.category === item.name ? "white" : "black",
-                          borderRadius: 4,
-                          border:
-                            data.category === item.name
-                              ? "0px solid #d8d0d0"
-                              : ".5px solid #d8d0d0",
-                          paddingLeft: 5,
-                          paddingRight: 10,
-                          display: "flex",
-                          justifyItems: "center",
-                          alignItems: "center",
-                          cursor: "pointer",
-                        }}
-                        onClick={() => handleData("category", item.name)}
-                      >
-                        <IconButton size="small" type="submit" edge="start">
-                          {data.category === item.name ? (
-                            <MdOutlineAddTask />
-                          ) : (
-                            <MdAdd color="grey" />
-                          )}
-                        </IconButton>
-                        {item.name}
-                      </div>
-                    ))}
-                  </div>
+              <div>
+                <div className="font-bold py-2">Category</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    fontSize: 12,
+                  }}
+                >
+                  {availableFilters.category.map((item, index) => (
+                    <div
+                      style={{
+                        backgroundColor:
+                          data.category === item.name ? "#B9D7D2" : "white",
+                        color: data.category === item.name ? "white" : "black",
+                        borderRadius: 4,
+                        border:
+                          data.category === item.name
+                            ? "0px solid #d8d0d0"
+                            : ".5px solid #d8d0d0",
+                        paddingLeft: 5,
+                        paddingRight: 10,
+                        display: "flex",
+                        justifyItems: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => handleData("category", item.name)}
+                    >
+                      <IconButton size="small" type="submit" edge="start">
+                        {data.category === item.name ? (
+                          <MdOutlineAddTask />
+                        ) : (
+                          <MdAdd color="grey" />
+                        )}
+                      </IconButton>
+                      {item.name}
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className=" ">
@@ -408,7 +305,6 @@ const UpdateJob = () => {
                       id="min-salary"
                       name="min-salary"
                       placeholder="Minimum"
-                      value={data.min_pay}
                       onChange={(e) => handleData("min_pay", e.target.value)}
                       className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
                     />
@@ -418,7 +314,6 @@ const UpdateJob = () => {
                     <input
                       type="number"
                       id="max-salary"
-                      value={data.max_pay}
                       onChange={(e) => handleData("max_pay", e.target.value)}
                       name="max-salary"
                       placeholder="Maximum"
@@ -543,17 +438,15 @@ const UpdateJob = () => {
                   </Provider>
                 </div>
               </div> */}
-              <div className="font-semibold text-sm">Job Type:-</div>
+              Job Type
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
                   <label className="font-bold py-2">Required Experience</label>
                   <CreatableSelect
                     // isMulti
                     className="w-full mt-2"
-                    value={{
-                      label: data.experience_level,
-                      value: data.experience_level,
-                    }}
+                    //value={{ label: data.property_type, value: data.property_type }}
+
                     styles={{ flex: 1, color: "black" }}
                     placeholder="Select level....."
                     onChange={(e) => handleData("experience_level", e.value)}
@@ -579,18 +472,8 @@ const UpdateJob = () => {
                   <CreatableSelect
                     // isMulti
                     className="w-full mt-2"
-                    value={{
-                      label:
-                        data.years_of_experience +
-                        `${
-                          data.years_of_experience === 1 ? " Year" : " Years"
-                        }`,
-                      value:
-                        data.years_of_experience +
-                        `${
-                          data.years_of_experience === 1 ? " Year" : " Years"
-                        }`,
-                    }}
+                    //value={{ label: data.property_type, value: data.property_type }}
+
                     styles={{ flex: 1, color: "black" }}
                     placeholder="Select level....."
                     onChange={(e) => handleData("years_of_experience", e.value)}
@@ -634,7 +517,6 @@ const UpdateJob = () => {
                     className="w-full md:w-[60vw] mt-2 lg:w-[40vw] border-1 rounded-lg"
                     name=""
                     id=""
-                    value={data.jd}
                     onChange={(e) => handleData("jd", e.target.value)}
                     rows={4}
                   ></textarea>
@@ -646,7 +528,6 @@ const UpdateJob = () => {
                   <textarea
                     className="w-full md:w-[60vw] mt-2 lg:w-[40vw] border-1 rounded-lg"
                     name=""
-                    value={data.benifits}
                     onChange={(e) => handleData("benifits", e.target.value)}
                     id=""
                     rows={4}
@@ -660,8 +541,7 @@ const UpdateJob = () => {
                   isMulti
                   styles={{ flex: 1 }}
                   className="mt-2"
-                  value={skillsx}
-                  placeholder="Select Skills....."
+                  placeholder="Select Your Skills....."
                   onChange={handleSelecSkills} // Call handleChange when selection changes
                   options={[
                     { id: 1, name: "Public Speaking" },
@@ -706,59 +586,7 @@ const UpdateJob = () => {
               </div>
               <div className=" ">
                 <label className="font-bold py-2"> Official Notification</label>
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap", // Added to enable wrapping
-                    marginTop: 15,
-                    justifyContent: "start",
-                    alignItems: "start",
-                    maxWidth: "40vw",
-                    overflowX: "auto",
-                  }}
-                >
-                  {!checkIfJsonIsEmpty(
-                    JSON.parse(data.official_notification)
-                  ) ? (
-                    <div
-                      style={{
-                        margin: "0 5px",
-                        padding: "8px",
-                        backgroundColor: "black",
-                        color: "white",
-                        display: "flex",
-                        flexDirection: "row",
 
-                        borderRadius: "8px",
-                        marginBottom: 15,
-                        border: "1px solid #ccc",
-                      }}
-                    >
-                      <label>
-                        {JSON.parse(data.official_notification).filename}
-                      </label>
-                      <div
-                        style={{
-                          marginLeft: 10,
-                        }}
-                      >
-                        <MdOutlineCancel
-                          onClick={() =>
-                            handleRemoveImage(
-                              66,
-                              [JSON.parse(data.official_notification)],
-                              0,
-                              JSON.parse(data.official_notification).filename
-                            )
-                          }
-                          style={{
-                            cursor: "pointer",
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
                 <ReorderableImageList
                   className="mt-2"
                   idx={1}
@@ -793,7 +621,6 @@ const UpdateJob = () => {
                         id="city"
                         name="city"
                         type="text"
-                        value={data.city}
                         onChange={(e) => handleData("city", e.target.value)}
                         placeholder="Bengaluru"
                         autoComplete="address-level2"
@@ -808,7 +635,6 @@ const UpdateJob = () => {
                       <input
                         id="region"
                         name="region"
-                        value={data.state}
                         onChange={(e) => handleData("state", e.target.value)}
                         type="text"
                         placeholder="Karnataka"
@@ -824,7 +650,6 @@ const UpdateJob = () => {
                       <input
                         id="postal-code"
                         name="postal-code"
-                        value={data.country}
                         onChange={(e) => handleData("country", e.target.value)}
                         type="text"
                         placeholder="India"
@@ -838,7 +663,6 @@ const UpdateJob = () => {
                     <div className="mt-2">
                       <input
                         id="city"
-                        value={data.address}
                         onChange={(e) => handleData("address", e.target.value)}
                         name="city"
                         type="text"
@@ -855,7 +679,6 @@ const UpdateJob = () => {
                       <input
                         onChange={(e) => handleData("latitude", e.target.value)}
                         type="number"
-                        value={data.latitude}
                         placeholder="12.345677"
                         className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                       />
@@ -871,7 +694,6 @@ const UpdateJob = () => {
                         }
                         type="number"
                         placeholder="72.565548"
-                        value={data.longitude}
                         className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
                       />
                     </div>
@@ -889,24 +711,23 @@ const UpdateJob = () => {
           >
             Cancel
           </button>
+          <button
+            onClick={() => handleCreateJob()}
+            className="rounded-md bg-blue-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Create JUB
+          </button>
 
           {/* <button
-            onClick={() => handleCreateJob()}
-            className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-          >
-            Save
-          </button> */}
-
-          <button
-            onClick={() => handleUpdateJob()}
+            onClick={() => updateProject(data)}
             className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Update
-          </button>
+          </button> */}
         </div>
       </form>
     </div>
   );
 };
 
-export default UpdateJob;
+export default CreateJob;

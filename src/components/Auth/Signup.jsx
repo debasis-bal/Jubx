@@ -1,8 +1,12 @@
 import React, { useContext, useState } from "react";
 import Logo from "../../../src/assets/images/Logo.png"; // Path to your image file
 import Navbar from "../Navbar";
+import { FiUser } from "react-icons/fi"; // Importing User Icon
+import { FiPhone } from "react-icons/fi"; // Importing Phone Icon
+import { FiMail } from "react-icons/fi"; // Importing Email Icon
+import { FiLock, FiEye, FiEyeOff } from "react-icons/fi"; // Import Icons
 
-import {  useNavigate,useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 // import { useAuth } from "../../provider/AuthProvider";
 import adminContext from "../../context/AdminContext/AdminContext";
 import { ToastContainer } from "react-toastify";
@@ -13,6 +17,11 @@ const Signup = () => {
   const [emailError, setEmailError] = useState("");
   const location = useLocation();
 
+  const [showPassword, setShowPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
   const { type } = location.state || {};
   // const { setToken } = useAuth();
   const navigate = useNavigate();
@@ -64,34 +73,26 @@ const Signup = () => {
   //   );
   //   navigate("/", { replace: true });
   // };
-
   const handleSignUp = async (event) => {
     try {
       if (user.phone.length === 10) {
-        console.log(user.is_manager)
         const result = await CreateUser(user);
         // Promise resolved
-        console.log("Promise resolved:", result);
 
-        // Set a timeout to delay the action by 1 second (1000 ms)
-        navigate("/login", { replace: true });
-
-        toast.success("Account created successfully");
+        // Set a timeout to delay navigation by 1 second (1000 ms)
+        setTimeout(() => {
+          navigate("/login", { replace: true });
+        }, 2000);
       } else {
         toast.error("Enter a valid phone");
       }
-
-      // Cleanup the timer when the component unmounts
-
-      // Perform operations based on resolved result
     } catch (error) {
       // Promise rejected
       console.error("Promise rejected:", error);
-      // Perform operations based on rejected error
+      toast.error("Account creation failed");
     }
-
-    // onSearch(query);
   };
+
   const handleSubmit = (event) => {
     event.preventDefault();
   };
@@ -183,53 +184,85 @@ const Signup = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-
               <div>
-                <label className="font-medium">Enter Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Your name"
-                  value={user.name}
-                  onChange={(e) => handleData("name", e.target.value)}
-                  className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
-                />
+                <label className="font-medium my-2">Enter Name</label>
+                <div className="relative flex items-center">
+                  <FiUser className="absolute left-3 text-gray-400" size={20} />
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    value={user.name}
+                    onChange={(e) => handleData("name", e.target.value)}
+                    className="w-full   pl-10 pr-3   text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+                  />
+                </div>
               </div>
 
               <div>
                 <label className="font-medium">Enter Phone</label>
-                <input
-                  type="number"
-                  required
-                  maxLength={10} // Restricting input length to 10
-                  placeholder="10 digits phone"
-                  value={user.phone}
-                  onChange={(e) => handleData("phone", e.target.value)}
-                  className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="font-medium">Enter Email</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="Your email"
-                  // value={user.email}
-                  onChange={(e) => handleData("email", e.target.value)}
-                  className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
-                />
+                <div className="relative flex items-center">
+                  <FiPhone
+                    className="absolute left-3 text-gray-400"
+                    size={20}
+                  />
+                  <input
+                    type="number" // Changed to 'tel' for better mobile input handling
+                    required
+                    maxLength={10} // Restricting input length to 10
+                    placeholder="10 digits phone"
+                    value={user.phone}
+                    onChange={(e) => handleData("phone", e.target.value)}
+                    className="w-full   pl-10   text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+                  />
+                </div>
               </div>
 
               <div>
+                <label className="font-medium">Enter Email</label>
+                <div className="relative flex items-center">
+                  <FiMail className="absolute left-3 text-gray-400" size={20} />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Your email"
+                   // value={user.email}
+                    onChange={(e) => handleData("email", e.target.value)}
+                    className="w-full   pl-10 pr-3  text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+                  />
+                </div>
+              </div>
+              
+              <div>
                 <label className="font-medium">Enter Password</label>
-                <input
-                  type="password"
-                  required
-                  placeholder="Your password"
-                  value={user.password}
-                  onChange={(e) => handleData("password", e.target.value)}
-                  className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
-                />
+                <div className="relative flex items-center">
+                  {/* Lock Icon */}
+                  <FiLock className="absolute left-3 text-gray-400" size={20} />
+
+                  {/* Password Input */}
+                  <input
+                    type={showPassword ? "text" : "password"} // Toggle between text & password
+                    required
+                    placeholder="Your password"
+                    value={user.password}
+                    onChange={(e) => handleData("password", e.target.value)}
+                    className="w-full   pl-10 pr-10   text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+                  />
+
+                  {/* Eye Icon for Show/Hide Toggle */}
+                  {/* Eye Icon for Show/Hide Toggle */}
+                  <button
+                    type="button"
+                    onClick={togglePasswordVisibility}
+                    className="absolute right-3 text-gray-400 focus:outline-none"
+                  >
+                    {showPassword ? (
+                      <FiEyeOff size={20} />
+                    ) : (
+                      <FiEye size={20} />
+                    )}
+                  </button>
+                </div>
               </div>
               <button
                 style={{

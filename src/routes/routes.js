@@ -10,39 +10,39 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 import ContactUs from "../components/Contact";
-import AccountDetails from "../components/Profile/Candidate/AccountDetails";
+import CandidateDetails from "../components/Profile/Candidate/AccountDetails";
 import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
 import FAQs from "../components/FAQs";
 import BookDemo from "../components/BookDemo/BookDemo";
-import Jobprofile from "../components/CreateJobProfile/CreateJob";
+ 
 import Content from "../components/InterviewLoginPage/InterviewLogin";
 import Interviewer from "../components/InterviewerStepper/Interviewer";
 import Alltable from "../components/AllCandidateTable/Alltable";
-import CompanyDetails from "../components/Profile/Company/CompanyDetails";
+
 import JobList from "../components/JobDetailsCard/JobList";
-import CreateJob from "../components/CreateJobProfile/CreateJob";
+import JubDeatils from "../components/JobDetailsCard/JobDetails";
+import CreateJob from "../components/JUBS/CreateJob";
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
+<<<<<<< HEAD
 
 import UpdateJob from "../components/CreateJobProfile/UpdateJob"
 import CandidateDetails from "../components/JobDetailsCard/JobDetails"
 import HelpCenter from "../components/HelpCenter";
+=======
+import EmployerDetails from "../components/Profile/Company/EmployerDetails";
+import UpdateJob from "../components/JUBS/UpdateJob";
+import AllJUBS from "../components/JUBS/AllJubs";
+import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDetails";
+ 
+>>>>>>> 6feb09ee9e72e17fc9338b299409a637a5e66bd2
 const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
   const routesForPublic = [
-    {
-      path: "/service",
-      element: (
-        <div>
-          <AccountDetails />
-        </div>
-      ),
-    },
-
     {
       path: "/Applyform",
       element: (
@@ -53,31 +53,8 @@ const Routes = (props) => {
         </div>
       ),
     },
-
-    {
-      path: "/createjob",
-      element: (
-        <div>
-          <Navbar />
-          <CreateJob />
-          <Footer />
-        </div>
-      ),
-    },
-
-    {
-      path: "/createjob/updatejob",
-      element: (
-        <div>
-          <Navbar />
-          <UpdateJob />
-          <Footer />
-        </div>
-      ),
-    },
-
  
-
+ 
     {
       path: "/all_jobs",
       element: (
@@ -88,6 +65,7 @@ const Routes = (props) => {
         </div>
       ),
     },
+
     // {
     //   path: "/candidateDetails",
     //   element: (
@@ -99,23 +77,13 @@ const Routes = (props) => {
     //   ),
     // },
 
-
     {
       path: "/job_details/:slug",
       element: (
         <div>
           <Navbar />
-           <CandidateDetails />
+          <JubDeatils />
           <Footer />
-        </div>
-      ),
-    },
-
-    {
-      path: "/company-service",
-      element: (
-        <div>
-          <CompanyDetails />
         </div>
       ),
     },
@@ -247,40 +215,113 @@ const Routes = (props) => {
           ),
         },
 
-        {
-          path: "/jobprofile",
-          element: (
-            <div>
-              <Jobprofile />
-            </div>
-          ),
-        },
+        // {
+        //   path: "/jobprofile",
+        //   element: (
+        //     <div>
+        //       <Jobprofile />
+        //     </div>
+        //   ),
+        // },
 
         {
           path: "/user",
           element: <div>user home page</div>,
         },
-
+        {
+          path: "/user/my-jobs",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+              <AllJUBS />
+              </SideBar >
+            </div>
+          ),
+        },
+        {
+          path: "/user/create-job",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+               <CreateJob/>
+              </SideBar >
+            </div>
+          ),
+        },
+        {
+          path: "/user/update-job",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+              <UpdateJob/>
+               
+              </SideBar >
+            </div>
+          ),
+        },
         {
           path: "/user/my-account",
           element: (
             <SideBar>
               <div>
-                <Navbar />
-                {/* <SideBar> */}
-                <AccountDetails />
-                {/* </SideBar> */}
-                <div className="block lg:hidden">
-                  <AccountDetails />
-                </div>
+                {(() => {
+                  const me = JSON.parse(localStorage.getItem("me")) || {}; // Ensure parsing doesn't fail
+                  if (me.is_manager === 0) {
+                    return (
+                      <div>
+                        <Navbar />
+                        {/* <SideBar> */}
+                        <CandidateDetails />
+                        {/* </SideBar> */}
+                        {/* <div className="block lg:hidden">
+                          <CandidateDetails />
+                        </div> */}
 
-                <Footer />
+                        <Footer />
+                      </div>
+                    );
+                  } else if (me.is_manager === 1) {
+                    return (
+                      <div>
+                        <Navbar />
+                        {/* <SideBar> */}
+                        <EmployerDetails />
+                        {/* </SideBar> */}
+                        {/* <div className="block lg:hidden">
+                          <EmployerDetails />
+                        </div> */}
+
+                        <Footer />
+                      </div>
+                    );
+                  } else if (me.is_manager === 2) {
+                    return (
+                      <div>
+                        <Navbar />
+                        {/* <SideBar> */}
+                        <InterViewerDetails />
+                        {/* </SideBar> */}
+                        <div className="block lg:hidden">
+                          <InterViewerDetails />
+                        </div>
+
+                        <Footer />
+                      </div>
+                    );
+                  } else {
+                    return <label></label>;
+                  }
+                })()}
               </div>
             </SideBar>
           ),
         },
 
         {
+<<<<<<< HEAD
           path: "/user/my-company",
           element: (
             <div>
@@ -297,6 +338,8 @@ const Routes = (props) => {
      
 
         {
+=======
+>>>>>>> 6feb09ee9e72e17fc9338b299409a637a5e66bd2
           path: "/logout",
           element: <LogoutPage />,
         },

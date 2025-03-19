@@ -1,137 +1,155 @@
 import React, { useContext, useState } from "react";
 import Logo from "../../assets/images/Logo.png"; // Path to your image file
- 
+import { FiMail } from "react-icons/fi"; // Importing Email Icon
+
 import { useLocation, useNavigate } from "react-router-dom";
 // import { useAuth } from "../../provider/AuthProvider";
 import adminContext from "../../context/AdminContext/AdminContext";
- import "react-toastify/dist/ReactToastify.css";
- import { toast } from "react-toastify";
- import { PRIMARY_COLOR } from "../../constant";
+import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
+import { PRIMARY_COLOR } from "../../constant";
+import { FiLock, FiEye, FiEyeOff } from "react-icons/fi"; // Import Icons
 
- import { ToastContainer } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 
- const SigniN = () => {
+const SigniN = () => {
   const location = useLocation();
 
+  const [showPassword, setShowPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
   const { type } = location.state || {};
 
-    const navigate = useNavigate();
-    const context = useContext(adminContext);
-    const { LoginUsers } = context;
-    const [user, setUser] = useState({
-      email: "",
-      password: "",
-     
-    });
+  const navigate = useNavigate();
+  const context = useContext(adminContext);
+  const { LoginUsers } = context;
+  const [user, setUser] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleData = (key, value) => {
+    setUser((prevItem) => ({
+      ...prevItem,
+      [key]: value,
+    }));
+  };
+
+  const handleSubmit = async (event) => {
+    try {
+      const result = await LoginUsers({
+        email: user.email,
+        password: user.password,
+        is_manager: type,
+      });
+      // Promise resolved
+ 
+        navigate("/", { replace: true });
   
-    const handleData = (key, value) => {
-      setUser((prevItem) => ({
-        ...prevItem,
-        [key]: value,
-      }));
-    };
+    } catch (error) {
+      // Promise rejected
 
-    const handleSubmit = async (event) => {
-     
-        try {
-          const result = await LoginUsers({
-            email: user.email,
-            password: user.password,
-            is_manager: type
-          });
-          // Promise resolved
-          console.log("Promise resolved:", result);
+      console.error("Promise rejected:", error);
+      // Perform operations based on rejected error
+    }
 
-          // Set a timeout to delay the action by 1 second (1000 ms)
-          navigate("/", { replace: true });
- 
-          // Cleanup the timer when the component unmounts
-    
-          // Perform operations based on resolved result
-
-        } catch (error) {
-          // Promise rejected
- 
-          console.error("Promise rejected:", error);
-          // Perform operations based on rejected error
-        }
-    
-        // onSearch(query);
-      };
+    // onSearch(query);
+  };
   return (
     <div>
-      <ToastContainer/>
-        <div className=" w-full h-screen text-gray-600 flex flex-col  items-center justify-center">
-          <div className="text-center flex flex-col justify-start items-start">
-            <img
-              src={Logo}
-              alt=""
-              width={100}
-              // style={{backgroundColor:"black"}}
-            />
-            <div className="mt-5 space-y-2 flex flex-col justify-start items-start">
-              <h3 className="text-gray-800 text-2xl font-bold sm:text-3xl">
+      <ToastContainer />
+      <div className=" w-full h-screen text-gray-600 flex flex-col  items-center justify-center">
+        <div className="text-center flex flex-col justify-start items-start">
+          <img
+            src={Logo}
+            alt=""
+            width={100}
+            // style={{backgroundColor:"black"}}
+          />
+          <div className="mt-5 space-y-2 flex flex-col justify-start items-start">
+            <h3 className="text-gray-800 text-2xl font-bold sm:text-3xl">
               Log Into Your Candidate Account
-              </h3>
-              <p className="">
-                Don't have an account?{" "}
-                <a
-                  style={{
-                    color: PRIMARY_COLOR,
-                  }}
-                  href="/user_signup"
-                  className="font-medium  "
-                >
-                  Sign up
-                </a>
-              </p>
-            </div>
+            </h3>
+            <p className="">
+              Don't have an account?{" "}
+              <a
+                style={{
+                  color: PRIMARY_COLOR,
+                }}
+                href="/user_signup"
+                className="font-medium  "
+              >
+                Sign up
+              </a>
+            </p>
           </div>
+        </div>
 
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mt-8 max-w-md space-y-5"
-          >
-            <div className="w-[400px]">
-              <label className="font-medium">Email </label>
+        <form onSubmit={(e) => e.preventDefault()} className="mt-8  space-y-5">
+          <div className="w-[400px] md:w-[500px]">
+            <label className="font-medium">Enter Email</label>
+            <div className="relative flex items-center">
+              <FiMail className="absolute left-3 text-gray-400" size={20} />
               <input
                 type="email"
                 required
-                placeholder="Enter email"
+                placeholder="Your email"
+                // value={user.email}
                 value={user.email}
                 onChange={(e) => handleData("email", e.target.value)}
-                className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+                className="w-full   pl-10 pr-3  text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
               />
             </div>
-            <div>
-              <label className="font-medium">Password</label>
+          </div>
+
+          <div>
+            <label className="font-medium">Enter Password</label>
+            <div className="relative flex items-center">
+              {/* Lock Icon */}
+              <FiLock className="absolute left-3 text-gray-400" size={20} />
+
+              {/* Password Input */}
               <input
-                type="password"
+                type={showPassword ? "text" : "password"} // Toggle between text & password
                 required
-                placeholder="Enter password"
+                placeholder="Your password"
                 value={user.password}
                 onChange={(e) => handleData("password", e.target.value)}
-                className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
+                className="w-full   pl-10 pr-10   text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
               />
-            </div>
-            <button
-              style={{
-                backgroundColor: PRIMARY_COLOR,
-              }}
-              onClick={() => handleSubmit()}
-              className="w-full px-4 py-4 text-white font-medium rounded-lg duration-150"
-            >
-              Sign in
-            </button>
-            <div className="text-center flex flex-col justify-start items-start">
-              <a href="1" className="hover:text-indigo-600">
-                Forgot password?
-              </a>
-            </div>
-          </form>
-        </div>
-    </div>
-  )
-}
 
-export default SigniN
+              {/* Eye Icon for Show/Hide Toggle */}
+              {/* Eye Icon for Show/Hide Toggle */}
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                className="absolute right-3 text-gray-400 focus:outline-none"
+              >
+                {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+              </button>
+            </div>
+          </div>
+
+          <button
+            style={{
+              backgroundColor: PRIMARY_COLOR,
+            }}
+            onClick={() => handleSubmit()}
+            className="w-full px-4 py-4 text-white font-medium rounded-lg duration-150"
+          >
+            Sign in
+          </button>
+          <div className="text-center flex flex-col justify-start items-start">
+            <a href="1" className="hover:text-indigo-600">
+              Forgot password?
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default SigniN;

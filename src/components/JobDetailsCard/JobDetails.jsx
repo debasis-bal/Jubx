@@ -27,72 +27,12 @@ import Pagination from "./Pagination";
 import TimeAgo from "./TimeAgo";
 
 const JobDetails = () => {
+
   const context = useContext(jubsContext);
-  const { getJobById, job } = context;
 
-  const candidateList = [
-    {
-      logoImg: "companylogo",
-      role: "Sr sales Manager",
-      company_Name: "NTT India",
-      location: "Jagatsinghpur / odisha",
-    },
-  ];
-  // const jobrole = [
-  //   {
-  //     logo: <FileChartColumn size={20} />,
-  //     tittle: "Department",
-  //     type: "Sr Sales Manager",
-  //   },
-  //   {
-  //     logo: <GitFork size={20} />,
-  //     tittle: "Role / Category",
-  //     type: "Sr Sales Manager",
-  //   },
-  //   {
-  //     logo: <Clock8 size={20} />,
-  //     tittle: "Employement type",
-  //     type: "Full Time",
-  //   },
-  //   {
-  //     logo: <MoonStar size={20} />,
-  //     tittle: "Shift",
-  //     type: "Day Shift",
-  //   },
-  // ];
+  const {   getJobById, job } = context;
 
-  const jobrequirements = [
-    {
-      logo: <BriefcaseBusiness size={20} />,
-      tittle: "Experience",
-      type: "min.1 Year",
-    },
-    {
-      logo: <GitFork size={20} />,
-      tittle: "Past Role/Category",
-      type: "Sales Manager",
-    },
-    {
-      logo: <GraduationCap size={22} />,
-      tittle: "Education",
-      type: "Graduate",
-    },
-    {
-      logo: <PencilLine size={20} />,
-      tittle: "Skills",
-      type: "Sales",
-    },
-    {
-      logo: <MessageCircleMore size={20} />,
-      tittle: "English level",
-      type: "Good english",
-    },
-    {
-      logo: <UsersRound size={20} />,
-      tittle: "Gender",
-      type: "Male",
-    },
-  ];
+ 
   const [selectedDetail, setSelectedDetail] = useState(null);
 
   const { slug } = useParams();
@@ -101,58 +41,37 @@ const JobDetails = () => {
     getJobById({ id: slug });
   }, []);
 
-  // useEffect(() => {
-  //   // if (localStorage.getItem("token")) {
-  //   // getAllJOBS({ page: 1 });
-  //   getById()
-  //   // } else {
-  //   // }
-
-  //   // eslint-disable-next-line
-  // }, []);
-  const { getAllJOBS, jobsx, getById } = context;
-  useEffect(() => {
-    // if (localStorage.getItem("token")) {
-    getAllJOBS({ page: 1 });
-    // getById();
-    // } else {
-    // }
-
-    // eslint-disable-next-line
-  }, []);
+ 
 
   const [selectedJob, setSelectedJob] = useState(null);
 
   const JobDetails1 = async (id) => {
-    // if (
-    //   propertyx &&
-    //   propertyx.aminities &&
-    //   propertyx.aminities.aminities.length > 0
-    // ) {
-    //   await getAssetAmenities({ ids: propertyx.aminities.aminities });
-    // }
-    console.log("hiii");
-    console.log(id);
-    setSelectedJob(`/job_details/${id}`, "_blank");
+ 
+     setSelectedJob(`/job_details/${id}`, "_blank");
   };
 
   const JobDetails2 = async (id) => {
     getJobById({ id: id });
   };
-  // const JobDetails1 = (id) => {
-  //   console.log("hii")
-  //   const job = jobsx.find((item) => item.id === id);
-  //   setSelectedJob(job);
-  // };
+ 
 
-  const [activeDiv, setActiveDiv] = useState(null);
+  const [jobsx, setjobsx] = useState([]);
 
-  const [similarAssets, setSimilarAssets] = useState([]);
+  // const [project, setProject] = useState(null);
+
+  useEffect(() => {
+    const projectData = localStorage.getItem("similarProject");
+    if (projectData) {
+      setjobsx(JSON.parse(projectData));
+      //localStorage.removeItem('projectData'); // Optionally remove it after retrieving
+    }
+  }, []);
+ 
 
   return (
     <div className="w-full max-w-7xl mx-auto mt-10 h-auto mb-10">
       <div className="flex flex-row relative gap-4">
-        <div className="w-full md:w-[40vw]">
+        <div className="w-full  ">
           <div className="sticky top-20">
             {job ? (
               <div>

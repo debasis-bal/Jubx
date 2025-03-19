@@ -1,7 +1,6 @@
 import React from "react";
 import { ChevronDownIcon } from "@heroicons/react/16/solid";
-import Demo1 from "../CreateJobProfile/Jobtype";
-import Demo2 from "../CreateJobProfile/Employementtype";
+ 
 const CandidateTable = () => {
   return (
     <div
@@ -121,7 +120,7 @@ const CandidateTable = () => {
                 <div 
                 className="mt-2.5"
                 >
-                  <Demo2 />
+                  
                 </div>
               </div>
 
@@ -133,7 +132,7 @@ const CandidateTable = () => {
                  Work mode:-
                 </label>
                 <div className="mt-2.5">
-                  <Demo1 />
+                 
                 </div>
               </div>
 
