@@ -64,7 +64,7 @@ const Contact = () => {
           />
         </svg>
       ),
-      contact: "Support@jubs.in",
+      contact: "support@jubs.in",
       title: "Email",
     },
   ];

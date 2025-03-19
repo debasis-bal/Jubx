@@ -193,10 +193,13 @@ const JobDetails = () => {
                         <h1
                           style={{
                             fontSize: "16px",
-                            color: "gray",
+                            color: "black",
                           }}
                         >
-                          NTT India
+                          <div className="flex flex-row gap-1 items-center">
+                            <Check size={18} />
+                            <h1>Active</h1>
+                          </div>
                         </h1>
                       </div>
                     </div>
@@ -248,7 +251,7 @@ const JobDetails = () => {
                           fontSize: "16px",
                         }}
                       >
-                        Not disclosed
+                          {(job.min_pay / 100000).toFixed(1)}L - {(job.max_pay / 100000).toFixed(1)}L
                       </h1>
                     </div>
 
@@ -464,7 +467,6 @@ const JobDetails = () => {
                     >
                       {job.jd}
                     </p>
-                  
                   </div>
                   <hr
                     style={{
@@ -1028,7 +1030,8 @@ const JobDetails = () => {
                       {project.years_of_experience} years
                     </span>
                     <span className="flex items-center gap-1">
-                      <TicketPercent size={20} /> Not disclosed
+                      <TicketPercent size={20} />   {(project.min_pay / 100000).toFixed(1)}L - {(project.max_pay / 100000).toFixed(1)}L
+
                     </span>
                     <span className="flex items-center gap-1">
                       <FaMapMarkerAlt /> {project.city} / {project.state}

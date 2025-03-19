@@ -28,6 +28,7 @@ import SideBar from "../components/Sidebar/SideBar";
 
 import UpdateJob from "../components/CreateJobProfile/UpdateJob"
 import CandidateDetails from "../components/JobDetailsCard/JobDetails"
+import HelpCenter from "../components/HelpCenter";
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -210,6 +211,17 @@ const Routes = (props) => {
     },
 
     {
+      path: "/help-center",
+      element: (
+        <div>
+          <Navbar />
+          <HelpCenter />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
       path: "*",
       element: (
         <div>
@@ -281,6 +293,8 @@ const Routes = (props) => {
             </div>
           ),
         },
+
+     
 
         {
           path: "/logout",

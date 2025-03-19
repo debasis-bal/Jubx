@@ -546,9 +546,7 @@ const UpdateJob = () => {
               <div className="font-semibold text-sm">Job Type:-</div>
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
-                  <label className="font-bold py-2">
-                    Required Experience
-                  </label>
+                  <label className="font-bold py-2">Required Experience</label>
                   <CreatableSelect
                     // isMulti
                     className="w-full mt-2"
@@ -665,7 +663,40 @@ const UpdateJob = () => {
                   value={skillsx}
                   placeholder="Select Skills....."
                   onChange={handleSelecSkills} // Call handleChange when selection changes
-                  options={skillsArray.map((option) => ({
+                  options={[
+                    { id: 1, name: "Public Speaking" },
+                    { id: 2, name: "Negotiation" },
+                    { id: 3, name: "Customer Service" },
+                    { id: 4, name: "Time Management" },
+                    { id: 5, name: "Emotional Intelligence" },
+                    { id: 6, name: "Problem-Solving" },
+                    { id: 7, name: "Networking & Relationship Building" },
+                    { id: 8, name: "Adaptability" },
+                    {
+                      id: 9,
+                      name: "SEO (Search Engine Optimization)",
+                    },
+                    {
+                      id: 10,
+                      name: "SEM & Paid Advertising",
+                    },
+                    {
+                      id: 11,
+                      name: "Content Marketing & Copywriting",
+                    },
+                    {
+                      id: 12,
+                      name: "Web Design & Development Basics",
+                    },
+                    {
+                      id: 13,
+                      name: "CRM & Lead Generation",
+                    },
+                    {
+                      id: 14,
+                      name: "SEO (Search Engine Optimization)",
+                    },
+                  ].map((option) => ({
                     label: option.name,
                     value: option.name,
                     id: option.id,
@@ -674,10 +705,7 @@ const UpdateJob = () => {
                 />
               </div>
               <div className=" ">
-                <label className="font-bold py-2">
-                  {" "}
-                  Official Notification
-                </label>
+                <label className="font-bold py-2"> Official Notification</label>
                 <div
                   style={{
                     display: "flex",
@@ -791,9 +819,7 @@ const UpdateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Country{" "}
-                    </label>
+                    <label className="font-bold py-2">Enter Country </label>
                     <div className="mt-2">
                       <input
                         id="postal-code"
@@ -808,9 +834,7 @@ const UpdateJob = () => {
                     </div>
                   </div>
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Address
-                    </label>
+                    <label className="font-bold py-2">Enter Address</label>
                     <div className="mt-2">
                       <input
                         id="city"
@@ -826,9 +850,7 @@ const UpdateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Latitude
-                    </label>
+                    <label className="font-bold py-2">Enter Latitude</label>
                     <div className="mt-2">
                       <input
                         onChange={(e) => handleData("latitude", e.target.value)}
@@ -841,9 +863,7 @@ const UpdateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Longitude
-                    </label>
+                    <label className="font-bold py-2">Enter Longitude</label>
                     <div className="mt-2">
                       <input
                         onChange={(e) =>

@@ -280,7 +280,7 @@ const JubsState = (propsx) => {
           reject("Update Failed");
         }
       } catch (error) {
-        //console.error(error);
+        // console.error(error);
         toast.error("Couldn't update user's status, Try again later");
         reject(error);
       }
