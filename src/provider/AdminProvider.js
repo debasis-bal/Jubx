@@ -153,6 +153,95 @@ const AdminState = (propsx) => {
     });
   };
 
+  const UpdateEmployer = async (props) => {
+    const data = props.data;
+    console.log(data);
+
+    return new Promise(async (resolve, reject) => {
+      try {
+        const response = await fetch(`${BASE_URL}/users/update/employer`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+          body: JSON.stringify(data),
+        });
+       
+        if (response.status === 200) {
+          const json = await response.json();
+         
+          if (json.data.length > 0) {
+
+            const jsonString = JSON.stringify(json.data[0]);
+
+          
+            localStorage.setItem("me", jsonString);
+
+           
+       
+          }
+          toast.success("Profile updated successfully");
+
+          resolve(true);
+        } else if (response.status === 403) {
+          toast.error("Your access has been revoked, Contact your Admin");
+          reject("Update Failed");
+        } else {
+          toast.error("Couldn't update user, Try again later");
+          reject("Update Failed");
+        }
+      } catch (error) {
+       
+        toast.error("Couldn't update user, Try again later");
+        reject(error);
+      }
+    });
+  };
+
+  const UpdateInterviewer = async (props) => {
+    const data = props.data;
+    console.log(data);
+
+    return new Promise(async (resolve, reject) => {
+      try {
+        const response = await fetch(`${BASE_URL}/users/update/interviewer`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+          body: JSON.stringify(data),
+        });
+       
+        if (response.status === 200) {
+          const json = await response.json();
+         
+          if (json.data.length > 0) {
+            const jsonString = JSON.stringify(json.data[0]);
+
+            localStorage.setItem("me", jsonString);
+          }
+          toast.success("Profile updated successfully");
+
+          resolve(true);
+        } else if (response.status === 403) {
+          toast.error("Your access has been revoked, Contact your Admin");
+          reject("Update Failed");
+        } else {
+          toast.error("Couldn't update user, Try again later");
+          reject("Update Failed");
+        }
+      } catch (error) {
+       
+        toast.error("Couldn't update user, Try again later");
+        reject(error);
+      }
+    });
+  };
+
   const getAUserByID = async (props) => {
     const { id } = props;
 
@@ -221,6 +310,8 @@ const AdminState = (propsx) => {
 
         CreateUser,
         UpdateUser,
+        UpdateEmployer,
+        UpdateInterviewer,
 
         deleteAdmins,
       }}

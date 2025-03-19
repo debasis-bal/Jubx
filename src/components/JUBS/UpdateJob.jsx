@@ -65,6 +65,7 @@ const UpdateJob = () => {
   };
 
   const [data, setData] = useState({
+    id: 0,
     mid: 13,
     job_title: "",
     category: "",
@@ -102,25 +103,11 @@ const UpdateJob = () => {
 
   const handleUpdateJob = async () => {
     try {
-      // await addJub({
-      //   data: data,
-      // });
-      const errors = validateAssets(data);
-
-      // Check for errors
-      if (errors.length === 0) {
-        toast.success("Validation successful!");
-
-        await UpdateJub({
-          id: 9,
-          data: data,
-        });
-      } else {
-        errors.map((error, index) => {
-          toast.error(error);
-        }); // Validation failed, handle errors
-        //console.log("Validation failed. Errors:", errors);
-      }
+     
+      await UpdateJub({
+        id: data.id,
+        data: data,
+      });
     } catch (error) {
       // Perform operations based on rejected error
     }
@@ -546,9 +533,7 @@ const UpdateJob = () => {
               <div className="font-semibold text-sm">Job Type:-</div>
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
-                  <label className="font-bold py-2">
-                    Required Experience
-                  </label>
+                  <label className="font-bold py-2">Required Experience</label>
                   <CreatableSelect
                     // isMulti
                     className="w-full mt-2"
@@ -674,10 +659,7 @@ const UpdateJob = () => {
                 />
               </div>
               <div className=" ">
-                <label className="font-bold py-2">
-                  {" "}
-                  Official Notification
-                </label>
+                <label className="font-bold py-2"> Official Notification</label>
                 <div
                   style={{
                     display: "flex",
@@ -706,7 +688,7 @@ const UpdateJob = () => {
                         border: "1px solid #ccc",
                       }}
                     >
-                      <label>
+                      <label >
                         {JSON.parse(data.official_notification).filename}
                       </label>
                       <div
@@ -791,9 +773,7 @@ const UpdateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Country{" "}
-                    </label>
+                    <label className="font-bold py-2">Enter Country </label>
                     <div className="mt-2">
                       <input
                         id="postal-code"
@@ -808,9 +788,7 @@ const UpdateJob = () => {
                     </div>
                   </div>
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Address
-                    </label>
+                    <label className="font-bold py-2">Enter Address</label>
                     <div className="mt-2">
                       <input
                         id="city"
@@ -826,9 +804,7 @@ const UpdateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Latitude
-                    </label>
+                    <label className="font-bold py-2">Enter Latitude</label>
                     <div className="mt-2">
                       <input
                         onChange={(e) => handleData("latitude", e.target.value)}
@@ -841,9 +817,7 @@ const UpdateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Longitude
-                    </label>
+                    <label className="font-bold py-2">Enter Longitude</label>
                     <div className="mt-2">
                       <input
                         onChange={(e) =>

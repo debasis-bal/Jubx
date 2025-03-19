@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  Avatar,
  
-// Avatar with dropdown menu
+} from "@material-tailwind/react";
+import { IMAGE_PATH } from "../constant";
+ 
 const AvatarMenue = () => {
   const [state, setState] = useState(false);
   const profileRef = useRef(null);
@@ -12,10 +16,6 @@ const AvatarMenue = () => {
     { title: "My Plan", path: "/user/my-plan" },
     { title: "Chat", path: "/user/chat" },
   ];
-
- 
-
- 
 
   useEffect(() => {
     const handleDropDown = (e) => {
@@ -42,11 +42,19 @@ const AvatarMenue = () => {
           className="hidden w-[35px] outline-none rounded-full ring-offset-2 ring-gray-200 lg:focus:ring-2 lg:block"
           onClick={() => setState(!state)}
         >
-          <img
-            className="w-full h-full rounded-full"
-            src="https://api.uifaces.co/our-content/donated/xZ4wg2Xj.jpg"
-            alt="Not okay"
-          />
+          {JSON.parse(localStorage.getItem("me")).image !== "" ? (
+            <Avatar
+              src={IMAGE_PATH + JSON.parse(localStorage.getItem("me")).image}
+              alt="avatar"
+              variant="rounded"
+            />
+          ) : (
+            <img
+              className="w-full h-full rounded-full"
+              src="https://api.uifaces.co/our-content/donated/xZ4wg2Xj.jpg"
+              alt="Not okay"
+            />
+          )}
         </button>
       </div>
       <ul

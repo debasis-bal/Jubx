@@ -15,30 +15,27 @@ import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
 import FAQs from "../components/FAQs";
 import BookDemo from "../components/BookDemo/BookDemo";
-import Jobprofile from "../components/CreateJobProfile/CreateJob";
+ 
 import Content from "../components/InterviewLoginPage/InterviewLogin";
 import Interviewer from "../components/InterviewerStepper/Interviewer";
 import Alltable from "../components/AllCandidateTable/Alltable";
-<<<<<<< HEAD
-import CandidateCard from "../components/JobDetailsCard/CandidateCard";
-=======
-import CompanyDetails from "../components/Profile/Company/CompanyDetails";
+
 import JobList from "../components/JobDetailsCard/JobList";
->>>>>>> 9b5ccecafd24668a4f2577f6b7a195adc87e2a14
-import CreateJob from "../components/CreateJobProfile/CreateJob";
+import JubDeatils from "../components/JobDetailsCard/JobDetails";
+import CreateJob from "../components/JUBS/CreateJob";
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
 import EmployerDetails from "../components/Profile/Company/EmployerDetails";
-
-import UpdateJob from "../components/CreateJobProfile/UpdateJob"
-import CandidateDetails from "../components/JobDetailsCard/JobDetails"
+import UpdateJob from "../components/JUBS/UpdateJob";
+import AllJUBS from "../components/JUBS/AllJubs";
+import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDetails";
+ 
 const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
   const routesForPublic = [
-    
     {
       path: "/Applyform",
       element: (
@@ -49,31 +46,8 @@ const Routes = (props) => {
         </div>
       ),
     },
-
-    {
-      path: "/createjob",
-      element: (
-        <div>
-          <Navbar />
-          <CreateJob />
-          <Footer />
-        </div>
-      ),
-    },
-
-    {
-      path: "/createjob/updatejob",
-      element: (
-        <div>
-          <Navbar />
-          <UpdateJob />
-          <Footer />
-        </div>
-      ),
-    },
-
  
-
+ 
     {
       path: "/all_jobs",
       element: (
@@ -84,6 +58,7 @@ const Routes = (props) => {
         </div>
       ),
     },
+
     // {
     //   path: "/candidateDetails",
     //   element: (
@@ -100,11 +75,7 @@ const Routes = (props) => {
       element: (
         <div>
           <Navbar />
-<<<<<<< HEAD
-          {/* <CandidateDetails /> */}
-=======
-           <CandidateDetails />
->>>>>>> 9b5ccecafd24668a4f2577f6b7a195adc87e2a14
+          <JubDeatils />
           <Footer />
         </div>
       ),
@@ -226,20 +197,53 @@ const Routes = (props) => {
           ),
         },
 
-        {
-          path: "/jobprofile",
-          element: (
-            <div>
-              <Jobprofile />
-            </div>
-          ),
-        },
+        // {
+        //   path: "/jobprofile",
+        //   element: (
+        //     <div>
+        //       <Jobprofile />
+        //     </div>
+        //   ),
+        // },
 
         {
           path: "/user",
           element: <div>user home page</div>,
         },
-
+        {
+          path: "/user/my-jobs",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+              <AllJUBS />
+              </SideBar >
+            </div>
+          ),
+        },
+        {
+          path: "/user/create-job",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+               <CreateJob/>
+              </SideBar >
+            </div>
+          ),
+        },
+        {
+          path: "/user/update-job",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+              <UpdateJob/>
+               
+              </SideBar >
+            </div>
+          ),
+        },
         {
           path: "/user/my-account",
           element: (
@@ -254,9 +258,9 @@ const Routes = (props) => {
                         {/* <SideBar> */}
                         <CandidateDetails />
                         {/* </SideBar> */}
-                        <div className="block lg:hidden">
+                        {/* <div className="block lg:hidden">
                           <CandidateDetails />
-                        </div>
+                        </div> */}
 
                         <Footer />
                       </div>
@@ -268,9 +272,9 @@ const Routes = (props) => {
                         {/* <SideBar> */}
                         <EmployerDetails />
                         {/* </SideBar> */}
-                        <div className="block lg:hidden">
+                        {/* <div className="block lg:hidden">
                           <EmployerDetails />
-                        </div>
+                        </div> */}
 
                         <Footer />
                       </div>
@@ -280,10 +284,10 @@ const Routes = (props) => {
                       <div>
                         <Navbar />
                         {/* <SideBar> */}
-                        <CandidateDetails />
+                        <InterViewerDetails />
                         {/* </SideBar> */}
                         <div className="block lg:hidden">
-                          <CandidateDetails />
+                          <InterViewerDetails />
                         </div>
 
                         <Footer />

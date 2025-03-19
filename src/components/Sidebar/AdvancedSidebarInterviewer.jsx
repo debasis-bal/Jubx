@@ -2,11 +2,7 @@ import React from "react";
 
 import { useNavigate } from "react-router-dom";
 
-import {
-  TicketIcon,
-  UserGroupIcon,
-  ChatBubbleLeftEllipsisIcon,
-} from "@heroicons/react/24/solid";
+import { ChatBubbleLeftEllipsisIcon } from "@heroicons/react/24/solid";
 
 import {
   ChevronDownIcon,
@@ -14,14 +10,13 @@ import {
 } from "@heroicons/react/24/outline";
 
 import {
-  PencilRuler,
   UserRound,
-  Heart,
-  Wallet,
   MessageCircle,
   Bell,
+  ShieldCheck,
+  UsersRound,
   LayoutDashboard,
-  Building2,
+  LaptopMinimalCheck,
 } from "lucide-react";
 
 // import Logo from "../../assets/images/only-n-white.png";
@@ -156,16 +151,18 @@ function AdvancedSidebarInterviewer() {
         </ListItem>
         <ListItem className={LIST_ITEM_STYLES}>
           <ListItemPrefix>
-            <Heart className="h-5 w-5" />
+            <LaptopMinimalCheck className="h-5 w-5" />
           </ListItemPrefix>
-          My Bookmarks
+          All Interviews
         </ListItem>
         <ListItem className={LIST_ITEM_STYLES}>
           <ListItemPrefix>
-            <Wallet className="h-5 w-5" />
+            {/* <ShieldCheck, UsersRound   className="h-5 w-5" /> */}
+            <UsersRound className="h-5 w-5" />
           </ListItemPrefix>
-          My Plan
+          All Recommendation
         </ListItem>
+
         <ListItem className={LIST_ITEM_STYLES}>
           <ListItemPrefix>
             <MessageCircle className="h-5 w-5" />

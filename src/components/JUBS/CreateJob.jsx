@@ -16,7 +16,7 @@ import { IconButton } from "@mui/material";
 import { MdOutlineAddTask } from "react-icons/md";
 
 const CreateJob = () => {
-  const validateAssets = require("./validateRentalAssets");
+  const validateRentalAssets = require("./validateRentalAssets");
 
   const context = useContext(jubsContext);
   const { addJub, getAllJOBS, jobsx } = context;
@@ -35,7 +35,8 @@ const CreateJob = () => {
   };
 
   const [data, setData] = useState({
-    mid: 13,
+    mid: JSON.parse(localStorage.getItem("me")).id,
+
     job_title: "",
     category: "",
 
@@ -60,7 +61,7 @@ const CreateJob = () => {
     address: "",
     latitude: 0.0,
     longitude: 0.0,
-    applicants: "{}",
+    applicants: null,
   });
 
   const handleData = (key, value) => {
@@ -76,7 +77,7 @@ const CreateJob = () => {
       //   data: data,
       // });
 
-      const errors = validateAssets(data);
+      const errors = validateRentalAssets(data);
 
       // Check for errors
       if (errors.length === 0) {
@@ -168,14 +169,8 @@ const CreateJob = () => {
   let navigate = useNavigate();
 
   const updateProject = async (data) => {
-    // if (
-    //   propertyx &&
-    //   propertyx.aminities &&
-    //   propertyx.aminities.aminities.length > 0
-    // ) {
-    //   await getAssetAmenities({ ids: propertyx.aminities.aminities });
-    // }
-    console.log(data);
+   
+    
     navigate("/createjob/updatejob", {
       state: { job: data },
     });
@@ -300,7 +295,6 @@ const CreateJob = () => {
                   ))}
                 </div>
               </div>
-
               <div className=" ">
                 <label className="font-bold py-2">Salary Range</label>
 
@@ -328,7 +322,6 @@ const CreateJob = () => {
                   </div>
                 </div>
               </div>
-
               <div>
                 <div className="font-bold py-2">Work Mode</div>
                 <div
@@ -448,9 +441,7 @@ const CreateJob = () => {
               Job Type
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
-                  <label className="font-bold py-2">
-                    Required Experience
-                  </label>
+                  <label className="font-bold py-2">Required Experience</label>
                   <CreatableSelect
                     // isMulti
                     className="w-full mt-2"
@@ -594,10 +585,7 @@ const CreateJob = () => {
                 />
               </div>
               <div className=" ">
-                <label className="font-bold py-2">
-                  {" "}
-                  Official Notification
-                </label>
+                <label className="font-bold py-2"> Official Notification</label>
 
                 <ReorderableImageList
                   className="mt-2"
@@ -657,9 +645,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Country{" "}
-                    </label>
+                    <label className="font-bold py-2">Enter Country </label>
                     <div className="mt-2">
                       <input
                         id="postal-code"
@@ -673,9 +659,7 @@ const CreateJob = () => {
                     </div>
                   </div>
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Address
-                    </label>
+                    <label className="font-bold py-2">Enter Address</label>
                     <div className="mt-2">
                       <input
                         id="city"
@@ -690,9 +674,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Latitude
-                    </label>
+                    <label className="font-bold py-2">Enter Latitude</label>
                     <div className="mt-2">
                       <input
                         onChange={(e) => handleData("latitude", e.target.value)}
@@ -704,9 +686,7 @@ const CreateJob = () => {
                   </div>
 
                   <div className=" ">
-                    <label className="font-bold py-2">
-                      Enter Longitude
-                    </label>
+                    <label className="font-bold py-2">Enter Longitude</label>
                     <div className="mt-2">
                       <input
                         onChange={(e) =>
@@ -733,17 +713,17 @@ const CreateJob = () => {
           </button>
           <button
             onClick={() => handleCreateJob()}
-            className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="rounded-md bg-blue-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
-            Save
+            Create JUB
           </button>
 
-          <button
+          {/* <button
             onClick={() => updateProject(data)}
             className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Update
-          </button>
+          </button> */}
         </div>
       </form>
     </div>

@@ -13,6 +13,9 @@ const JubsState = (propsx) => {
   const [totalJobs, setTotalJobs] = useState(0);
   const [asset, setAsset] = useState(null);
 
+  const [jobsEmployer, setJobsEmployer] = useState([]);
+  const [totalJobsEmployer, setTotalJobsEmployer] = useState(0);
+
   const getAllJOBS = async (props) => {
     const { page } = props;
 
@@ -150,6 +153,64 @@ const JubsState = (propsx) => {
     }
   };
 
+  const getAllEmployerJOBS = async (props) => {
+    const { page, mid, job_title } = props;
+
+    const limit = 12;
+    const offset = page ? (page - 1) * limit : 0;
+
+    const queryParams = {
+      job_title: job_title,
+      mid: mid,
+      limit: limit,
+      offset: offset,
+    };
+
+    // API Call
+    console.log(mid)
+
+    try {
+      const response = await fetch(
+        `${BASE_URL}/jubs/search/employer/get?${new URLSearchParams(
+          queryParams
+        )}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const json = await response.json();
+        const parsedData = json.data.map((item) => ({
+          ...item,
+          // official_notification: JSON.parse(item.official_notification),
+          // skills: JSON.parse(item.skills),
+ 
+        }));
+
+        if (json.data.length > 0) {
+          setJobsEmployer(parsedData);
+
+          setTotalJobsEmployer(json.total);
+        } else {
+          setJobsEmployer([]);
+          setTotalJobsEmployer(0);
+        }
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        //console.log("FAILED WITH STATUS CODE " + response.status.toString());
+      }
+    } catch (e) {
+      // console.log(e.message);
+      console.log("SERVER DOWN");
+    }
+  };
+
   const getJobById = async (props) => {
     const { id } = props;
 
@@ -198,7 +259,7 @@ const JubsState = (propsx) => {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXN1bHQiOnsiaWQiOjE1LCJuYW1lIjoiU2lkaGFydGhhIG1haGFudGEiLCJwaG9uZSI6IjA4MTE0NjEzOTI3IiwiZW1haWwiOiJzaWRoYXJ0aGE3NTgwMTNAZ21haWwuY29tIiwiYWNjZXNzIjoie1wiYWNjZXNzXCI6IFt7XCJpZFwiOiAxLCBcIm5hbWVcIjogXCJHRVRcIn0sIHtcImlkXCI6IDIsIFwibmFtZVwiOiBcIlBPU1RcIn0sIHtcImlkXCI6IDMsIFwibmFtZVwiOiBcIlBBVENIXCJ9LCB7XCJpZFwiOiA0LCBcIm5hbWVcIjogXCJERUxFVEVcIn1dfSIsImltYWdlIjoiIiwiaXNfc3VwZXJfYWRtaW4iOjEsImNyZWF0ZWRfYXQiOiIyMDI0LTAzLTI5VDEyOjU4OjI4LjAwMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNC0wNC0xNlQxMzoxNjoyNC4wMDBaIn0sImlhdCI6MTc0MTI2NzE5NywiZXhwIjoxNzQyNTYzMTk3fQ.F0XDNp1pYJ-dlEqN3u4qZSvTF1P4XUK5k6nx7WGg5m4`,
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
         body: JSON.stringify(data),
       });
@@ -260,7 +321,7 @@ const JubsState = (propsx) => {
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
-            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXN1bHQiOnsiaWQiOjE1LCJuYW1lIjoiU2lkaGFydGhhIG1haGFudGEiLCJwaG9uZSI6IjA4MTE0NjEzOTI3IiwiZW1haWwiOiJzaWRoYXJ0aGE3NTgwMTNAZ21haWwuY29tIiwiYWNjZXNzIjoie1wiYWNjZXNzXCI6IFt7XCJpZFwiOiAxLCBcIm5hbWVcIjogXCJHRVRcIn0sIHtcImlkXCI6IDIsIFwibmFtZVwiOiBcIlBPU1RcIn0sIHtcImlkXCI6IDMsIFwibmFtZVwiOiBcIlBBVENIXCJ9LCB7XCJpZFwiOiA0LCBcIm5hbWVcIjogXCJERUxFVEVcIn1dfSIsImltYWdlIjoiIiwiaXNfc3VwZXJfYWRtaW4iOjEsImNyZWF0ZWRfYXQiOiIyMDI0LTAzLTI5VDEyOjU4OjI4LjAwMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNC0wNC0xNlQxMzoxNjoyNC4wMDBaIn0sImlhdCI6MTc0MTIzOTQ1MCwiZXhwIjoxNzQyNTM1NDUwfQ.CZHJifwI2O4q-8zZZmTIWAj3K4cXGM0MsmMY6LEZkK4`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify(data),
         });
@@ -296,6 +357,10 @@ const JubsState = (propsx) => {
         getJOBS,
         jobsx,
         totalJobs,
+
+        getAllEmployerJOBS,
+        jobsEmployer,
+        totalJobsEmployer,
 
         getAllJOBS,
 

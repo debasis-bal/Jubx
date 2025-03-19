@@ -1,9 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import * as Tabs from "@radix-ui/react-tabs";
-
-import { SegmentedControl } from "../../ui/segmented-control.jsx";
-
-import { Provider } from "../../ui/provider.jsx";
+ 
 
 import {
   Avatar,
@@ -25,22 +21,14 @@ import ImgCrop from "antd-img-crop";
 import { message, Upload } from "antd";
 import { Mail, UserRound } from "lucide-react";
 
-import ReorderableImageList from "../../ImagesProv.jsx";
-
-import { IoAddCircle } from "react-icons/io5";
-import { IoMdArrowDropdown } from "react-icons/io";
+ 
 import { SpinnerDotted } from "spinners-react";
-import { IconButton } from "@mui/material";
-
-import { MdOutlineExpandMore } from "react-icons/md";
-import { AiTwotoneDelete } from "react-icons/ai";
-import CreatableSelect from "react-select/creatable";
+ 
 import { useLocation, useNavigate } from "react-router-dom";
-import { MdOutlineCancel } from "react-icons/md";
-
+ 
 const EmployerDetails = () => {
   const context = useContext(adminContext);
-  const { UpdateUser } = context;
+  const { UpdateEmployer } = context;
 
   const [previewUrl, setPreviewUrl] = useState(null);
 
@@ -97,32 +85,9 @@ const EmployerDetails = () => {
         loadImageBanner(JSON.parse(data.bg_banner));
       }
 
-      if (
-        data &&
-        data.languages &&
-        JSON.parse(data.languages).languages.length > 0
-      ) {
-        const lang = JSON.parse(data.languages).languages;
-        handleLng(lang);
-        getLngOptions(lang);
-      }
-
-      if (data && data.skills && JSON.parse(data.skills).skills.length > 0) {
-        const skills = JSON.parse(data.skills).skills;
-        handleSkills(skills);
-      }
-
-      if (
-        data &&
-        data.qualifications_experiences &&
-        JSON.parse(data.qualifications_experiences).qualifications_experiences
-          .length > 0
-      ) {
-        const qualifications_experiences = JSON.parse(
-          data.qualifications_experiences
-        ).qualifications_experiences;
-        handleQualifications_experiences(qualifications_experiences);
-      }
+  
+ 
+    
     }
   }, []);
 
@@ -130,16 +95,7 @@ const EmployerDetails = () => {
     event.preventDefault();
   };
 
-  const [skills, setSkills] = useState([]);
-
-  const [skillsx, setSkillsx] = useState([]);
-
-  const [qualifications_experiences, setQualificationsExperiences] = useState(
-    []
-  );
-  const [languages, setLanguages] = useState([]);
-  const [languagesx, setLanguagesx] = useState([]);
-
+ 
   const [data, setData] = useState({
     id: 0,
     name: "",
@@ -154,34 +110,19 @@ const EmployerDetails = () => {
     last_name: "",
     user_name: "",
 
-    total_exp: 0,
-    languages: JSON.stringify({}),
-    skills: JSON.stringify({}),
-    bg_banner: JSON.stringify({}),
+    company: "",
+    position: "",
+    company_size: 0,
+    website_url: "",
 
-    qualifications_experiences: JSON.stringify({}),
-    p_role: "",
-    p_location: "",
-    p_work_mode: "",
-    p_employment_type: "",
-    p_lpa: 0,
+    company_doc: null,
+    bg_banner: JSON.stringify({})
+
   });
 
-  const setAllJSON = () => {
-    setData((prevItem) => ({
-      ...prevItem,
-      skills: JSON.stringify({ skills: skills }),
-      languages: JSON.stringify({ languages: languages }),
-      qualifications_experiences: JSON.stringify({
-        qualifications_experiences: qualifications_experiences,
-      }),
-    }));
-  };
+ 
 
-  useEffect(() => {
-    setAllJSON();
-    // eslint-disable-next-line
-  }, [skills, languages, qualifications_experiences]);
+ 
 
   const handleData = (key, value) => {
     setData((prevItem) => ({
@@ -190,69 +131,8 @@ const EmployerDetails = () => {
     }));
   };
 
-  const skillls = [
-    { id: 1, name: "Public Speaking" },
-    { id: 2, name: "Negotiation" },
-    { id: 3, name: "Customer Service" },
-    { id: 4, name: "Time Management" },
-    { id: 5, name: "Emotional Intelligence" },
-    { id: 6, name: "Problem-Solving" },
-    { id: 7, name: "Networking & Relationship Building" },
-    { id: 8, name: "Adaptability" },
-  ];
-
-  const jobs = [
-    { id: 1, value: "", name: "Asst Sales manager", like: "200+ jobs" },
-    { id: 2, value: "", name: "Sales manager", like: "100+ jobs" },
-    { id: 3, value: "", name: "Sr sales manager", like: "50+ jobs" },
-    { id: 4, value: "", name: "Team leader Sales", like: "350+ jobs" },
-    { id: 5, value: "", name: "AGM - Sales", like: "100+ jobs" },
-    { id: 6, value: "", name: "DGM - Sales", like: "100+ jobs" },
-    { id: 7, value: "", name: "AVP - Sales", like: "100+ jobs" },
-    { id: 8, value: "", name: "VP - Sales", like: "50+ jobs" },
-    { id: 9, value: "", name: "Director - Sales", like: "50+ jobs" },
-    { id: 10, value: "", name: "Manager CRM", like: "200+ jobs" },
-    { id: 11, value: "", name: "Operations Head", like: "300+ jobs" },
-    { id: 12, value: "", name: "Digital Marketing", like: "500+ jobs" },
-    {
-      id: 13,
-      value: "",
-      name: "Digital Marketing - Manager",
-      like: "100+ jobs",
-    },
-    {
-      id: 14,
-      value: "",
-      name: "Digital Marketing - Sr Executive",
-      like: "300+ jobs",
-    },
-    { id: 15, value: "", name: "Digital Marketing - Head", like: "200+ jobs" },
-    { id: 16, value: "", name: "Chief Marketing Officer", like: "500+ jobs" },
-    { id: 17, value: "", name: "Executive - CRM", like: "300+ jobs" },
-    { id: 18, value: "", name: "Manager - CRM", like: "100+ jobs" },
-    { id: 19, value: "", name: "Operation Head", like: "100+ jobs" },
-    { id: 20, value: "", name: "Chief Operations Officer", like: "200+ jobs" },
-    { id: 21, value: "", name: "Manager", like: "100 jobs" },
-  ];
-
-  const allLang = [
-    { id: 1, name: "Telugu" },
-    { id: 2, name: "English" },
-    { id: 3, name: "Assamese" },
-    { id: 4, name: "Hindi" },
-    { id: 5, name: "Konkani" },
-    { id: 6, name: "Gujarati" },
-    { id: 7, name: "Kannada" },
-    { id: 8, name: "Malayalam" },
-    { id: 9, name: "Marathi" },
-    { id: 10, name: "Meitei (Manipuri)" },
-    { id: 11, name: "Mizo" },
-    { id: 12, name: "Nepali" },
-    { id: 13, name: "Punjabi" },
-    { id: 14, name: "Odia" },
-    { id: 15, name: "Tamil" },
-    { id: 16, name: "Bengali" },
-  ];
+ 
+ 
 
   const [fileList, setFileList] = useState([]);
   const [fileList2, setFileList2] = useState([]);
@@ -424,221 +304,19 @@ const EmployerDetails = () => {
   let navigate = useNavigate();
   const { projectDetails } = location.state || {};
 
-  const [expandedItems1, setExpandedItems1] = useState({});
+ 
+ 
 
-  const toggleExpand1 = (index) => {
-    setExpandedItems1({
-      ...expandedItems1,
-      [index]: !expandedItems1[index],
-    });
-  };
+ 
+   
+ 
+ 
 
-  const [expandedItems2, setExpandedItems2] = useState({});
+ 
 
-  const toggleExpand2 = (index) => {
-    setExpandedItems2({
-      ...expandedItems2,
-      [index]: !expandedItems2[index],
-    });
-  };
-  const [expandedItems3, setExpandedItems3] = useState({});
-
-  const toggleExpand3 = (index) => {
-    setExpandedItems3({
-      ...expandedItems3,
-      [index]: !expandedItems3[index],
-    });
-  };
-  const [expandedItems4, setExpandedItems4] = useState({});
-
-  const toggleExpand4 = (index) => {
-    setExpandedItems4({
-      ...expandedItems4,
-      [index]: !expandedItems4[index],
-    });
-  };
-
-  const deleteByIndex = (id) => {
-    setQualificationsExperiences((oldValues) =>
-      oldValues.filter((item) => item.id !== id)
-    );
-  };
-
-  const handleFloor = (type) => {
-    let x = Math.floor(Math.random() * 100 + 1);
-    const ok = {
-      id: x,
-      institute_name: "",
-      qualification_name: "",
-      stream: "",
-      start_date: "",
-      end_date: "",
-      grade: "",
-      document: null,
-      doc_type: type,
-    };
-    setQualificationsExperiences(qualifications_experiences.concat(ok));
-  };
-
-  const handleFloorPlanChange = async (id, key, value) => {
-    setQualificationsExperiences((prevList) =>
-      prevList.map((item) =>
-        item.id === id ? { ...item, [key]: value } : item
-      )
-    );
-  };
-
-  const handleDataReceivedRR = (data) => {
-    if (data.data.length > 0) {
-      setQualificationsExperiences((prevList) =>
-        prevList.map((item) =>
-          item.id === data.id ? { ...item, document: data.data[0] } : item
-        )
-      );
-      //  handleRentalData("brochure", JSON.stringify(data.data[0]));
-    }
-  };
-
-  // useEffect(() => {
-  //   if (projectDetails) {
-  //     setQualificationsExperiences((prevData) => ({
-  //       ...prevData,
-  //       ...projectDetails,
-  //     }));
-
-  //   }
-  // }, [projectDetails]);
-  const handleLng = (selectedOptions) => {
-    handleAddMultipleLang(selectedOptions);
-  };
-
-  const handleAddMultipleLang = (newItems) => {
-    setLanguages(newItems);
-  };
-
-  const getLngOptions = (allLang) => {
-    //if (projectDetails && projectDetails.property_bhks && projectDetails.property_bhks.bhks.length > 0) {
-    if (allLang.length > 0) {
-      const newdata = allLang.map((option, index) => ({
-        label: option,
-        value: option,
-        id: index,
-        name: option,
-      }));
-      setLanguagesx(newdata);
-    }
-    // return [];
-  };
-
-  const handleLangx = (selectedOptions) => {
-    const newItems = selectedOptions.map((option) => ({
-      id: option.id,
-
-      institute_name: option.institute_name,
-      qualification_name: option.qualification_name,
-      stream: option.stream,
-      start_date: option.start_date,
-      end_date: option.end_date,
-      grade: option.grade,
-      document: option.document,
-      doc_type: option.doc_type,
-    }));
-    handleAddMultipleFloorPlansItems(newItems);
-  };
-
-  const handleAddMultipleFloorPlansItems = (newItems) => {
-    setQualificationsExperiences(newItems);
-  };
-
-  const handleSelecSkills = (newValue, actionMeta) => {
-    // Check the action performed
-    if (actionMeta.action === "select-option") {
-      setSkills((prevItems) => [...prevItems, actionMeta.option.value]);
-
-      setSkillsx((prevItems) => [
-        ...prevItems,
-        {
-          label: actionMeta.option.value,
-          value: actionMeta.option.value,
-          id: actionMeta.option.id,
-          name: actionMeta.option.value,
-        },
-      ]);
-    } else if (actionMeta.action === "remove-value") {
-      setSkills(skills.filter((item) => item !== actionMeta.removedValue.name));
-
-      setSkillsx(
-        skillsx.filter((item) => item.name !== actionMeta.removedValue.name)
-      );
-    }
-    // You can access all selected information from the newValue array
-  };
-  const handleSkills = (selectedOptions) => {
-    handleAddMultipleSKills(selectedOptions);
-  };
-  const handleQualifications_experiences = (selectedOptions) => {
-    handleAddMultipleQualifications_experiences(selectedOptions);
-  };
-
-  const handleAddMultipleQualifications_experiences = (newItems) => {
-    setQualificationsExperiences(newItems);
-
-    // if (newItems.length > 0) {
-    //   const newndata = newItems.map((option, index) => ({
-    //     label: option,
-    //     value: option,
-    //     id: index,
-    //     name: option,
-    //   }));
-
-    //   setSkillsx(newndata);
-    // }
-  };
-
-  const handleAddMultipleSKills = (newItems) => {
-    setSkills(newItems);
-
-    if (newItems.length > 0) {
-      const newndata = newItems.map((option, index) => ({
-        label: option,
-        value: option,
-        id: index,
-        name: option,
-      }));
-
-      setSkillsx(newndata);
-    }
-  };
-
-  const handleSelectLanguages = (newValue, actionMeta) => {
-    // Check the action performed
-    if (actionMeta.action === "select-option") {
-      setLanguages((prevItems) => [...prevItems, actionMeta.option.value]);
-
-      setLanguagesx((prevItems) => [
-        ...prevItems,
-        {
-          id: actionMeta.option.id,
-          label: actionMeta.option.name,
-          value: actionMeta.option.name,
-          name: actionMeta.option.name,
-        },
-      ]);
-    } else if (actionMeta.action === "remove-value") {
-      setLanguages(
-        languages.filter((item) => item !== actionMeta.removedValue.name)
-      );
-
-      setLanguagesx(
-        languagesx.filter((item) => item.name !== actionMeta.removedValue.name)
-      );
-    }
-    // You can access all selected information from the newValue array
-  };
-
-  const handleCreateJob = async (data) => {
+  const handleUpdateEmp = async (data) => {
     try {
-      const result = await UpdateUser({ data: data });
+      const result = await UpdateEmployer({ data: data });
       // Promise resolved
     } catch (error) {
       // Promise rejected
@@ -745,8 +423,7 @@ const EmployerDetails = () => {
                 Profile
               </h2>
               <p className="mt-1 text-sm/6 text-gray-600">
-                This information will be displayed publicly so be careful what
-                you share.
+              This information will be publicly visible. Please ensure that you share only what you're comfortable with.
               </p>
 
               <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -1036,6 +713,90 @@ const EmployerDetails = () => {
                     </div> */}
                 </div>
               </div>
+
+              <div className="  border-gray-900/10 py-8">
+                <h2 className="text-base/7 font-semibold text-gray-900">
+                  Company Information
+                </h2>
+                <p className="mt-1 text-sm/6 text-gray-600">
+                  Update whether you are hiring for yourself or on behalf of a
+                  company (outsourced).
+                </p>
+
+                <div className="grid xl:gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 ">
+                  <div className="mt-6">
+                    <label className="font-medium">Company Name</label>
+
+                    <div className="mt-2.5">
+                      <div className="flex px-2 rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
+                        <input
+                          name="company"
+                          value={data.company}
+                          type="text"
+                          onChange={(e) =>
+                            handleData("company", e.target.value)
+                          }
+                          placeholder="Oracle inc"
+                          className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6">
+                    <label className="font-medium">Position</label>
+
+                    <div className="mt-2.5">
+                      <div className="flex px-2 rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
+                        <input
+                          type="text"
+                          value={data.position}
+                          placeholder="HR Head"
+                          onChange={(e) =>
+                            handleData("position", e.target.value)
+                          }
+                          className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6">
+                    <label className="font-medium">Company Size</label>
+
+                    <div className="mt-2.5">
+                      <div className="flex px-2 rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
+                        <input
+                          type="number"
+                          placeholder="35"
+                          value={data.company_size}
+                          onChange={(e) =>
+                            handleData("company_size", e.target.value)
+                          }
+                          className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-6">
+                    <label className="font-medium">Company Website</label>
+
+                    <div className="mt-2.5">
+                      <div className="flex px-2 rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
+                        <input
+                          type="text"
+                          value={data.website_url}
+                          placeholder="http://example.com"
+                          onChange={(e) =>
+                            handleData("website_url", e.target.value)
+                          }
+                          className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="border-b border-gray-900/10 pb-12">
@@ -1258,200 +1019,10 @@ const EmployerDetails = () => {
           </div>
         </div>
 
-        <div className="space-y-12">
-          <div className="border-b border-gray-900/10 pb-12">
-            <h2 className="text-base/7 font-semibold text-gray-900">
-              Experince and Preferred job
-            </h2>
-            <p className="mt-1 text-sm/6 text-gray-600">
-              Provide your educational qualification, experiences and other
-              career supported documents
-            </p>
-
-            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
-              <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-900"
-                >
-                  Total Experience:-
-                </label>
-                <div className="mt-2.5">
-                  <input
-                    type="number"
-                    value={data.total_exp}
-                    autoComplete="number"
-                    onChange={(e) => handleData("total_exp", e.target.value)}
-                    placeholder="Your experience"
-                    className="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
-                  />
-                </div>
-              </div>
-              <div className="  ">
-                <label className="block text-sm font-semibold text-gray-900">
-                  Language known:-
-                </label>
-                <div className="mt-2.5">
-                  <CreatableSelect
-                    isMulti
-                    styles={{ flex: 1 }}
-                    className="mt-2"
-                    value={languagesx}
-                    placeholder="Select language....."
-                    onChange={handleSelectLanguages} // Call handleChange when selection changes
-                    options={allLang.map((option) => ({
-                      label: option.name,
-                      value: option.name,
-                      id: option.id,
-                      name: option.name,
-                    }))}
-                  />
-                  {/* <input
-                    placeholder="Hindi,English,Odia"
-                    className="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
-                  /> */}
-                </div>
-              </div>
-              <div style={{ flex: 1, marginRight: "10px" }}>
-                <label className="font-semibold text-sm">Your Skills:-</label>
-
-                <CreatableSelect
-                  isMulti
-                  styles={{ flex: 1 }}
-                  className="mt-2"
-                  value={skillsx}
-                  placeholder="Select skills....."
-                  onChange={handleSelecSkills} // Call handleChange when selection changes
-                  options={skillls.map((option) => ({
-                    label: option.name,
-                    value: option.name,
-                    id: option.id,
-                    name: option.name,
-                  }))}
-                />
-              </div>
-            </div>
-            <h2 className="text-base/7 my-6 font-semibold text-gray-900">
-              Preferred job settings
-            </h2>
-            <div className=" grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
-              <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-900"
-                >
-                  Role:-
-                </label>
-                <div className="mt-2.5">
-                  <CreatableSelect
-                    // isMulti
-                    className="w-full mt-2"
-                    value={{ label: data.p_role, value: data.p_role }}
-                    styles={{ flex: 1, color: "black" }}
-                    placeholder="Select level....."
-                    onChange={(e) => handleData("p_role", e.value)}
-                    options={jobs.map((option) => ({
-                      label: option.name,
-                      value: option.name,
-                    }))}
-                  />
-                </div>
-              </div>
-
-              <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-900"
-                >
-                  Location:-
-                </label>
-                <div className="mt-2.5">
-                  <input
-                    value={data.p_location}
-                    placeholder="Bengaluru, Bhubaneswar ..."
-                    onChange={(e) => handleData("p_location", e.target.value)}
-                    className="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
-                  />
-                </div>
-              </div>
-
-              <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-900"
-                >
-                  Employement type:-
-                </label>
-                <div className="mt-2.5">
-                  <Provider>
-                    <SegmentedControl
-                      value={data.p_employment_type}
-                      onChange={(e) =>
-                        handleData("p_employment_type", e.target.value)
-                      }
-                      items={["Full Time", "Part Time"]}
-                    />
-                  </Provider>
-                </div>
-              </div>
-
-              <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-900"
-                >
-                  Work mode:-
-                </label>
-                <div className="mt-2.5">
-                  <Provider>
-                    <SegmentedControl
-                      value={data.p_work_mode}
-                      onChange={(e) =>
-                        handleData("p_work_mode", e.target.value)
-                      }
-                      items={["WFO", "WFH", "Hybrid"]}
-                    />
-                  </Provider>
-                </div>
-              </div>
-
-              <div className=" ">
-                <label
-                  htmlFor="salary-range"
-                  className="block text-sm font-semibold text-gray-900"
-                >
-                  Min Salary:-
-                </label>
-                <div className="mt-2 flex items-center gap-4">
-                  <div className="w-[30vw] md:w-[10vw]">
-                    <input
-                      type="number"
-                      id="min-salary"
-                      name="min-salary"
-                      placeholder="Minimum"
-                      value={data.p_lpa}
-                      onChange={(e) => handleData("p_lpa", e.target.value)}
-                      className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
-                    />
-                  </div>
-                  {/* <span className="text-gray-500">to</span>
-                  <div className="w-[30vw] md:w-[10vw]">
-                    <input
-                      type="number"
-                      id="max-salary"
-                      name="max-salary"
-                      placeholder="Maximum"
-                      className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
-                    />
-                  </div> */}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    
 
         <button
-          onClick={() => handleCreateJob(data)}
+          onClick={() => handleUpdateEmp(data)}
           className="px-10 py-3  mt-10 bg-blue-700 text-white rounded-lg hover:bg-green-600 transition"
         >
           Update profile

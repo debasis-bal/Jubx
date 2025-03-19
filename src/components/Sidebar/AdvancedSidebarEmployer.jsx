@@ -2,10 +2,7 @@ import React from "react";
 
 import { useNavigate } from "react-router-dom";
 
-import {
- 
-  ChatBubbleLeftEllipsisIcon,
-} from "@heroicons/react/24/solid";
+import { ChatBubbleLeftEllipsisIcon } from "@heroicons/react/24/solid";
 
 import {
   ChevronDownIcon,
@@ -39,8 +36,6 @@ import {
   ListItemPrefix,
   AccordionHeader,
 } from "@material-tailwind/react";
-
- 
 
 function AdvancedSidebarEmployer() {
   const [open, setOpen] = React.useState(0);
@@ -144,7 +139,10 @@ function AdvancedSidebarEmployer() {
             </List>
           </AccordionBody>
         </Accordion>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          className={LIST_ITEM_STYLES}
+          onClick={() => handleClick("/user/my-account")}
+        >
           <ListItemPrefix>
             <UserRound className="h-5 w-5" />
           </ListItemPrefix>
@@ -152,11 +150,14 @@ function AdvancedSidebarEmployer() {
         </ListItem>
         <ListItem className={LIST_ITEM_STYLES}>
           <ListItemPrefix>
-             <Heart className="h-5 w-5" />
+            <Heart className="h-5 w-5" />
           </ListItemPrefix>
           My Candidates
         </ListItem>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          className={LIST_ITEM_STYLES}
+          onClick={() => handleClick("/user/my-jobs")}
+        >
           <ListItemPrefix>
             <BriefcaseBusiness className="h-5 w-5" />
           </ListItemPrefix>

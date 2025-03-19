@@ -22,6 +22,7 @@ import "react-toastify/dist/ReactToastify.css";
 import adminContext from "../../../context/AdminContext/AdminContext";
 
 import ImgCrop from "antd-img-crop";
+
 import { message, Upload } from "antd";
 import { Mail, UserRound } from "lucide-react";
 
@@ -35,6 +36,7 @@ import { IconButton } from "@mui/material";
 import { MdOutlineExpandMore } from "react-icons/md";
 import { AiTwotoneDelete } from "react-icons/ai";
 import CreatableSelect from "react-select/creatable";
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { MdOutlineCancel } from "react-icons/md";
 
@@ -95,8 +97,6 @@ const CandidateDetails = () => {
   useEffect(() => {
     if (localStorage.getItem("token")) {
       const data = JSON.parse(localStorage.getItem("me"));
-
-     
 
       setData((prevData) => ({
         ...prevData,
@@ -197,7 +197,6 @@ const CandidateDetails = () => {
   }, [skills, languages, qualifications_experiences]);
 
   const handleData = (key, value) => {
-    
     setData((prevItem) => ({
       ...prevItem,
       [key]: value,
@@ -273,7 +272,6 @@ const CandidateDetails = () => {
 
   const onChange = ({ fileList: newFileList }) => {
     setFileList(newFileList);
-     
   };
 
   const loadImage = (imageUrl) => {
@@ -289,7 +287,7 @@ const CandidateDetails = () => {
   const loadImageBanner = (image) => {
     if (image) {
       const url = image.fieldname + "/" + image.filename;
-       
+
       setFileList2([
         {
           uid: "xxxxxxxxx",
@@ -329,7 +327,7 @@ const CandidateDetails = () => {
         const data = json.data;
 
         const imageUrl = IMAGE_PATH + data.fieldname + "/" + data.filename;
-        
+
         onSuccess();
         // Add file URL to the fileList so it can be previewed
         setFileList((prev) => [
@@ -408,7 +406,7 @@ const CandidateDetails = () => {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         });
-     
+
         if (responsex.status === 200) {
           const json = await responsex.json();
           const jsonString = JSON.stringify(json.data[0]);
@@ -477,8 +475,6 @@ const CandidateDetails = () => {
     setQualificationsExperiences((oldValues) =>
       oldValues.filter((item) => item.id !== id)
     );
-
- 
   };
 
   const handleFloor = (type) => {
@@ -568,7 +564,6 @@ const CandidateDetails = () => {
   };
 
   const handleSelecSkills = (newValue, actionMeta) => {
-    // Check the action performed
     if (actionMeta.action === "select-option") {
       setSkills((prevItems) => [...prevItems, actionMeta.option.value]);
 
@@ -581,6 +576,7 @@ const CandidateDetails = () => {
           name: actionMeta.option.value,
         },
       ]);
+
     } else if (actionMeta.action === "remove-value") {
       setSkills(skills.filter((item) => item !== actionMeta.removedValue.name));
 
@@ -588,11 +584,12 @@ const CandidateDetails = () => {
         skillsx.filter((item) => item.name !== actionMeta.removedValue.name)
       );
     }
-    // You can access all selected information from the newValue array
   };
+
   const handleSkills = (selectedOptions) => {
     handleAddMultipleSKills(selectedOptions);
   };
+
   const handleQualifications_experiences = (selectedOptions) => {
     handleAddMultipleQualifications_experiences(selectedOptions);
   };
@@ -649,7 +646,6 @@ const CandidateDetails = () => {
       setLanguagesx(
         languagesx.filter((item) => item.name !== actionMeta.removedValue.name)
       );
-  
     }
     // You can access all selected information from the newValue array
   };
@@ -658,7 +654,6 @@ const CandidateDetails = () => {
     try {
       const result = await UpdateUser({ data: data });
       // Promise resolved
-  
     } catch (error) {
       // Promise rejected
 
@@ -688,10 +683,15 @@ const CandidateDetails = () => {
         <section className="container mx-auto px-8 py-10">
           <Card shadow={false} className="border border-gray-300 rounded-2xl">
             <CardHeader shadow={false} className="h-60 !rounded-lg">
-              {JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner)? (
+              {JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner) ? (
                 <img
                   src={
-                    IMAGE_PATH + JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner).fieldname+"/"+JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner).filename
+                    IMAGE_PATH +
+                    JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner)
+                      .fieldname +
+                    "/" +
+                    JSON.parse(JSON.parse(localStorage.getItem("me")).bg_banner)
+                      .filename
                   }
                   alt="dark"
                   height={1024}
@@ -809,8 +809,8 @@ const CandidateDetails = () => {
                   Profile
                 </h2>
                 <p className="mt-1 text-sm/6 text-gray-600">
-                  This information will be displayed publicly so be careful what
-                  you share.
+                  This information will be publicly visible. Please ensure that
+                  you share only what you're comfortable with.
                 </p>
 
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -897,19 +897,17 @@ const CandidateDetails = () => {
                     </label>
 
                     <div className="mt-2 flex items-center gap-x-3">
-                      
-                        <Upload
-                          customRequest={customUpload2}
-                          listType="picture-card"
-                          fileList={fileList2}
-                          // onChange={onChange}
-                          onPreview={onPreview}
-                          maxCount={1}
-                          onRemove={onDelete2}
-                        >
-                          {fileList2.length < 1 && "+ Upload"}
-                        </Upload>
-                    
+                      <Upload
+                        customRequest={customUpload2}
+                        listType="picture-card"
+                        fileList={fileList2}
+                        // onChange={onChange}
+                        onPreview={onPreview}
+                        maxCount={1}
+                        onRemove={onDelete2}
+                      >
+                        {fileList2.length < 1 && "+ Upload"}
+                      </Upload>
                     </div>
                   </div>
                 </div>
@@ -1033,24 +1031,6 @@ const CandidateDetails = () => {
                       </div>
                     </div>
 
-                    {/* <div className="mt-6">
-                      <label className="font-medium">Experience</label>
-
-                      <div className="mt-2.5">
-                        <div className="flex  px-2  rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
-                          <input
-                            type="number"
-                            value={data.experience}
-                            placeholder="3 years"
-                            onChange={(e) =>
-                              handleData("experience", e.target.value)
-                            }
-                            className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
-                          />
-                        </div>
-                      </div>
-                    </div> */}
-
                     <div className="mt-6">
                       <label className="font-medium">Address</label>
 
@@ -1084,24 +1064,6 @@ const CandidateDetails = () => {
                         </div>
                       </div>
                     </div>
-                    {/* 
-                    <div className="mt-6">
-                      <label className="font-medium">Language</label>
-
-                      <div className="mt-2.5">
-                        <div className="flex px-2 rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
-                          <input
-                            type="text"
-                            value={data.language}
-                            placeholder="English, Hindi, Kannada"
-                            onChange={(e) =>
-                              handleData("language", e.target.value)
-                            }
-                            className="block min-w-0 grow py-2 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400  sm:text-sm/6 outline-none border-none focus:outline-none focus:border-none focus:ring-0 focus:shadow-none"
-                          />
-                        </div>
-                      </div>
-                    </div> */}
                   </div>
                 </div>
               </div>
@@ -2117,6 +2079,7 @@ const CandidateDetails = () => {
                   /> */}
                   </div>
                 </div>
+
                 <div style={{ flex: 1, marginRight: "10px" }}>
                   <label className="font-semibold text-sm">Your Skills:-</label>
 
@@ -2136,6 +2099,7 @@ const CandidateDetails = () => {
                   />
                 </div>
               </div>
+
               <h2 className="text-base/7 my-6 font-semibold text-gray-900">
                 Preferred job settings
               </h2>

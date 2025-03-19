@@ -3,7 +3,7 @@ import Logo from "../assets/images/Logo.png";
 import UserDropDown from "./ProfileDropdown";
 import { PRIMARY_COLOR } from "../constant";
 import AnimatedGradientTextDemo from "./Refferal/TextAnimatedButton";
-
+ 
 import {
    CalendarCheck,
   Star,
@@ -279,10 +279,10 @@ const Navbarx = () => {
   }, []);
 
   const handleClick = (id, title, dropdownItem_label, slug, value) => {
-    console.log(id);
-    console.log(title);
-    console.log(dropdownItem_label);
-    console.log(value);
+    // console.log(id);
+    // console.log(title);
+    // console.log(dropdownItem_label);
+    // console.log(value);
 
     if (title === "City") {
     } else if (
@@ -337,7 +337,7 @@ const Navbarx = () => {
               }}
             >
               <a href="/">
-                <img src={Logo} width={70} height={30} alt="logo" />
+                <img src={Logo} width={50} height={30} alt="logo" />
               </a>
               {/* <div
               style={{
