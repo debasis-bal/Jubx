@@ -30,6 +30,7 @@ import EmployerDetails from "../components/Profile/Company/EmployerDetails";
 import UpdateJob from "../components/JUBS/UpdateJob";
 import AllJUBS from "../components/JUBS/AllJubs";
 import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDetails";
+import AllMessages from "../components/Dashboard/AllMessages";
  
 const Routes = (props) => {
   const { token } = useAuth();
@@ -239,6 +240,18 @@ const Routes = (props) => {
               <SideBar >
               <Navbar />
               <UpdateJob/>
+               
+              </SideBar >
+            </div>
+          ),
+        },
+        {
+          path: "/user/my-chat",
+          element: (
+            <div>
+              <SideBar >
+              <Navbar />
+              <AllMessages/>
                
               </SideBar >
             </div>
