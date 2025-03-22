@@ -1,5 +1,5 @@
-//export const BASE_URL = 'https://api.jubs.in/api';
- export const BASE_URL = 'http://localhost:3000/api';
+export const BASE_URL = 'https://api.jubs.in/api';
+// export const BASE_URL = 'http://localhost:3000/api';
 
 export const IMAGE_PATH = 'https://api.jubs.in/';
 // export const IMAGE_PATH = 'http://localhost:3000/';
