@@ -22,7 +22,7 @@ const Content = () => {
         }}>Get instantly paid for every interview that you take & offer more services to candidates</p>
        </div>
           <form noValidate="" action="" className="self-stretch space-y-3">
-            <div>
+            {/* <div>
               <label htmlFor="name" className="text-sm sr-only">
                 Your Email
               </label>
@@ -43,13 +43,13 @@ const Content = () => {
                 placeholder="Your Password"
                 className="w-full rounded-md focus:ring focus:dark:ring-violet-600 dark:border-gray-300"
               />
-            </div>
+            </div> */}
             <button
               style={{ backgroundColor: PRIMARY_COLOR, color: "white" }}
               type="button"
               className="w-full py-2 font-semibold rounded dark:bg-violet-600 dark:text-gray-50 border"
             >
-             <a href="/assessment-stepper">Submit</a>
+             <a href="/login">Get Started</a>
             </button>
           </form>
         </div>

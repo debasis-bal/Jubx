@@ -173,7 +173,7 @@ function AdvancedSidebarEmployer() {
           <ListItemPrefix>
             <MessageCircle className="h-5 w-5" />
           </ListItemPrefix>
-          My Chat
+          My Chat{" "}
         </ListItem>
         <ListItem className={LIST_ITEM_STYLES}>
           <ListItemPrefix>
@@ -184,7 +184,10 @@ function AdvancedSidebarEmployer() {
       </List>
       <hr className="my-2 border-gray-200" />
       <List>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/help-center")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <ChatBubbleLeftEllipsisIcon className="h-5 w-5" />
           </ListItemPrefix>

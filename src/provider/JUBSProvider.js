@@ -348,6 +348,40 @@ const JubsState = (propsx) => {
     });
   };
 
+    const registerLead = async (props) => {
+      const { name, phone, email, message,uid} = props;
+  
+      try {
+        const response = await fetch(`${BASE_URL}/lead/jubs/create`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            uid: uid,
+            name:name,
+            phone: phone,
+            email: email,
+            message:message,
+            status: 1,
+            lead_type: 1,
+            is_public: 0
+          }),
+        });
+  
+        if (response.status === 200) {
+          toast.success("Your Enquiry request has been sent successfully");
+        } else if (response.status === 403) {
+          toast.error("Your access has been revoked, Contact your Admin");
+        } else {
+          toast.error("Couldn't Add lead, Try again later");
+        }
+      } catch (e) {
+        toast.error("Couldn't Add lead, Try again later");
+      }
+    };
+
   return (
     <JubsContext.Provider
       value={{
@@ -370,6 +404,8 @@ const JubsState = (propsx) => {
         addJub,
         deleteJubs,
         UpdateJub,
+
+        registerLead
       }}
     >
       {propsx.children}

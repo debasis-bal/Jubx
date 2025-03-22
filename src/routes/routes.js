@@ -26,18 +26,12 @@ import CreateJob from "../components/JUBS/CreateJob";
 import SigniN from "../components/Auth/SignInUser";
 import Signup from "../components/Auth/Signup";
 import SideBar from "../components/Sidebar/SideBar";
-<<<<<<< HEAD
-
-import UpdateJob from "../components/CreateJobProfile/UpdateJob"
-import CandidateDetails from "../components/JobDetailsCard/JobDetails"
-import HelpCenter from "../components/HelpCenter";
-=======
 import EmployerDetails from "../components/Profile/Company/EmployerDetails";
 import UpdateJob from "../components/JUBS/UpdateJob";
 import AllJUBS from "../components/JUBS/AllJubs";
 import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDetails";
- 
->>>>>>> 6feb09ee9e72e17fc9338b299409a637a5e66bd2
+ import HelpCenter from "../components/HelpCenter"
+import ApplicationForm from "../components/JobDetailsCard/ApplyForm";
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -79,6 +73,17 @@ const Routes = (props) => {
 
     {
       path: "/job_details/:slug",
+      element: (
+        <div>
+          <Navbar />
+          <JubDeatils />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/job_details",
       element: (
         <div>
           <Navbar />
@@ -178,16 +183,16 @@ const Routes = (props) => {
       ),
     },
 
-    {
-      path: "/help-center",
-      element: (
-        <div>
-          <Navbar />
-          <HelpCenter />
-          <Footer />
-        </div>
-      ),
-    },
+    // {
+    //   path: "/help-center",
+    //   element: (
+    //     <div>
+    //       <Navbar />
+    //       <HelpCenter />
+    //       <Footer />
+    //     </div>
+    //   ),
+    // },
 
     {
       path: "*",
@@ -211,6 +216,27 @@ const Routes = (props) => {
           element: (
             <div>
               <Homepage />
+            </div>
+          ),
+        },
+
+        {
+          path: "/help-center",
+          element: (
+            <div>
+              <Navbar />
+              <HelpCenter />
+              <Footer />
+            </div>
+          ),
+        },
+        {
+          path: "/applyjob",
+          element: (
+            <div>
+              <Navbar />
+              <ApplicationForm />
+              <Footer />
             </div>
           ),
         },
@@ -321,25 +347,6 @@ const Routes = (props) => {
         },
 
         {
-<<<<<<< HEAD
-          path: "/user/my-company",
-          element: (
-            <div>
-              <Navbar />
-              <CompanyDetails />
-              <div className="block lg:hidden">
-                <CompanyDetails />
-              </div>
-              <Footer />
-            </div>
-          ),
-        },
-
-     
-
-        {
-=======
->>>>>>> 6feb09ee9e72e17fc9338b299409a637a5e66bd2
           path: "/logout",
           element: <LogoutPage />,
         },

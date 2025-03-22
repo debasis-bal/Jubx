@@ -13,6 +13,7 @@ import IMG2 from "../../assets/images/img2.jpeg";
 import IMG3 from "../../assets/images/img3.jpeg";
 import IMG4 from "../../assets/images/img4.jpeg";
 import IMG5 from "../../assets/images/img5.jpeg";
+import { useNavigate } from "react-router-dom";
 
 import BG_white from "../../assets/images/bg.png";
 
@@ -30,28 +31,119 @@ const Hompage = () => {
   //   setVal(val);
   // };
 
+  const navigate = useNavigate();
+  const handleFresher = new URLSearchParams({
+    page: 1,
+
+    job_title: "",
+    page: 1,
+    category: [],
+    emp_type: [],
+    work_mode: [],
+    experience_level: ["Fresher"],
+    city: [],
+    state: [],
+
+    min_pay: 200000,
+    max_pay: 20000000,
+  }).toString();
+
+  const handleSales = new URLSearchParams({
+    page: 1,
+
+    job_title: "",
+    page: 1,
+    category: ["Sales"],
+    emp_type: [],
+    work_mode: [],
+    experience_level: [],
+    city: [],
+    state: [],
+
+    min_pay: 200000,
+    max_pay: 20000000,
+  }).toString();
+
+  const handleDigitalMarketing = new URLSearchParams({
+    page: 1,
+
+    job_title: "",
+    page: 1,
+    category: ["Digital Marketing"],
+    emp_type: [],
+    work_mode: [],
+    experience_level: [],
+    city: [],
+    state: [],
+
+    min_pay: 200000,
+    max_pay: 20000000,
+  }).toString();
+
+  const handleBussinessAdministration = new URLSearchParams({
+    page: 1,
+
+    job_title: "",
+    page: 1,
+    category: ["Bussiness Administration"],
+    emp_type: [],
+    work_mode: [],
+    experience_level: [],
+    city: [],
+    state: [],
+
+    min_pay: 200000,
+    max_pay: 20000000,
+  }).toString();
+
+  const handleCivilEngineerimg = new URLSearchParams({
+    page: 1,
+
+    job_title: "",
+    page: 1,
+    category: ["Civil Engineerimg"],
+    emp_type: [],
+    work_mode: [],
+    experience_level: [],
+    city: [],
+    state: [],
+
+    min_pay: 200000,
+    max_pay: 20000000,
+  }).toString();
   const jobs_cat = [
     {
       id: 1,
+      search: handleFresher,
       image: IMG1,
     },
     {
       id: 2,
+      search: handleSales,
       image: IMG2,
     },
     {
       id: 3,
+      search: handleDigitalMarketing,
+
       image: IMG3,
     },
     {
       id: 4,
+      search: handleBussinessAdministration,
       image: IMG4,
     },
     {
       id: 5,
+      search: handleCivilEngineerimg,
       image: IMG5,
     },
   ];
+
+  const handleFilters = async (queryParams) => {
+    navigate(`/all_jobs?${queryParams}`);
+  };
+
 
   return (
     <div>
@@ -269,10 +361,9 @@ const Hompage = () => {
               style={{ width: "100%", backgroundColor: "black" }}
             />
           </div>
-         
         </div>
       </div>
-      <Jobslider  />
+      <Jobslider />
       <div className="mt-[130vh] md:mt-[100vh]  lg:mt-[0vh]">
         <SlickList3 />
       </div>
@@ -304,6 +395,7 @@ const Hompage = () => {
         </div>
         {jobs_cat.map((item, index) => (
           <div
+            onClick={() => handleFilters(item.search)}
             style={{
               borderRadius: 14,
             }}
