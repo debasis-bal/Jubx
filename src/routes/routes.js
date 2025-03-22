@@ -30,8 +30,13 @@ import EmployerDetails from "../components/Profile/Company/EmployerDetails";
 import UpdateJob from "../components/JUBS/UpdateJob";
 import AllJUBS from "../components/JUBS/AllJubs";
 import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDetails";
+<<<<<<< HEAD
 import AllMessages from "../components/Dashboard/AllMessages";
  
+=======
+ import HelpCenter from "../components/HelpCenter"
+import ApplicationForm from "../components/JobDetailsCard/ApplyForm";
+>>>>>>> e12dc8ae3cebd1002587156b37b6b5acc8d0085b
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -73,6 +78,17 @@ const Routes = (props) => {
 
     {
       path: "/job_details/:slug",
+      element: (
+        <div>
+          <Navbar />
+          <JubDeatils />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/job_details",
       element: (
         <div>
           <Navbar />
@@ -172,6 +188,17 @@ const Routes = (props) => {
       ),
     },
 
+    // {
+    //   path: "/help-center",
+    //   element: (
+    //     <div>
+    //       <Navbar />
+    //       <HelpCenter />
+    //       <Footer />
+    //     </div>
+    //   ),
+    // },
+
     {
       path: "*",
       element: (
@@ -194,6 +221,27 @@ const Routes = (props) => {
           element: (
             <div>
               <Homepage />
+            </div>
+          ),
+        },
+
+        {
+          path: "/help-center",
+          element: (
+            <div>
+              <Navbar />
+              <HelpCenter />
+              <Footer />
+            </div>
+          ),
+        },
+        {
+          path: "/applyjob",
+          element: (
+            <div>
+              <Navbar />
+              <ApplicationForm />
+              <Footer />
             </div>
           ),
         },

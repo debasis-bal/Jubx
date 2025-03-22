@@ -454,7 +454,7 @@ const FilterDialogx = ({ onClose }) => {
             <DialogActionTrigger asChild>
               <Button className=" text-red bg-transparent px-4 py-2">
                 Cancel
-              </Button>
+              </Button> 
             </DialogActionTrigger>
             <DialogActionTrigger asChild>
               <Button

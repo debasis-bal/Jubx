@@ -541,94 +541,90 @@ const JobList = () => {
               </div>
 
               <div>
-                    <div className="font-bold py-2">State</div>
+                <div className="font-bold py-2">State</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    fontSize: 12,
+                  }}
+                >
+                  {availableFilters.state.map((item, index) => (
                     <div
                       style={{
+                        backgroundColor: states.includes(item.name)
+                          ? "#B9D7D2"
+                          : "white",
+                        color: states.includes(item.name) ? "white" : "black",
+                        borderRadius: 4,
+                        border: states.includes(item.name)
+                          ? "0px solid #d8d0d0"
+                          : ".5px solid #d8d0d0",
+                        paddingLeft: 5,
+                        paddingRight: 10,
                         display: "flex",
-                        gap: 10,
-                        flexWrap: "wrap",
-                        fontSize: 12,
+                        justifyItems: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
                       }}
+                      onClick={() => handleStates(item.name)}
                     >
-                      {availableFilters.state.map((item, index) => (
-                        <div
-                          style={{
-                            backgroundColor: states.includes(item.name)
-                              ? "#B9D7D2"
-                              : "white",
-                            color: states.includes(item.name)
-                              ? "white"
-                              : "black",
-                            borderRadius: 4,
-                            border: states.includes(item.name)
-                              ? "0px solid #d8d0d0"
-                              : ".5px solid #d8d0d0",
-                            paddingLeft: 5,
-                            paddingRight: 10,
-                            display: "flex",
-                            justifyItems: "center",
-                            alignItems: "center",
-                            cursor: "pointer",
-                          }}
-                          onClick={() => handleStates(item.name)}
-                        >
-                          <IconButton size="small" type="submit" edge="start">
-                            {states.includes(item.name) ? (
-                              <MdOutlineAddTask />
-                            ) : (
-                              <MdAdd color="grey" />
-                            )}
-                          </IconButton>
-                          {item.name}
-                        </div>
-                      ))}
+                      <IconButton size="small" type="submit" edge="start">
+                        {states.includes(item.name) ? (
+                          <MdOutlineAddTask />
+                        ) : (
+                          <MdAdd color="grey" />
+                        )}
+                      </IconButton>
+                      {item.name}
                     </div>
-                  </div>
+                  ))}
+                </div>
+              </div>
 
-                  <div>
-                    <div className="font-bold py-2">City</div>
+              <div>
+                <div className="font-bold py-2">City</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    fontSize: 12,
+                  }}
+                >
+                  {availableFilters.city.map((item, index) => (
                     <div
                       style={{
+                        backgroundColor: citys.includes(item.name)
+                          ? "#B9D7D2"
+                          : "white",
+                        color: citys.includes(item.name) ? "white" : "black",
+                        borderRadius: 4,
+                        border: citys.includes(item.name)
+                          ? "0px solid #d8d0d0"
+                          : ".5px solid #d8d0d0",
+                        paddingLeft: 5,
+                        paddingRight: 10,
                         display: "flex",
-                        gap: 10,
-                        flexWrap: "wrap",
-                        fontSize: 12,
+                        justifyItems: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
                       }}
+                      onClick={() => handleCities(item.name)}
                     >
-                      {availableFilters.city.map((item, index) => (
-                        <div
-                          style={{
-                            backgroundColor: citys.includes(item.name)
-                              ? "#B9D7D2"
-                              : "white",
-                            color: citys.includes(item.name)
-                              ? "white"
-                              : "black",
-                            borderRadius: 4,
-                            border: citys.includes(item.name)
-                              ? "0px solid #d8d0d0"
-                              : ".5px solid #d8d0d0",
-                            paddingLeft: 5,
-                            paddingRight: 10,
-                            display: "flex",
-                            justifyItems: "center",
-                            alignItems: "center",
-                            cursor: "pointer",
-                          }}
-                          onClick={() => handleCities(item.name)}
-                        >
-                          <IconButton size="small" type="submit" edge="start">
-                            {citys.includes(item.name) ? (
-                              <MdOutlineAddTask />
-                            ) : (
-                              <MdAdd color="grey" />
-                            )}
-                          </IconButton>
-                          {item.name}
-                        </div>
-                      ))}
+                      <IconButton size="small" type="submit" edge="start">
+                        {citys.includes(item.name) ? (
+                          <MdOutlineAddTask />
+                        ) : (
+                          <MdAdd color="grey" />
+                        )}
+                      </IconButton>
+                      {item.name}
                     </div>
-                  </div>
+                  ))}
+                </div>
+              </div>
 
               {/* <div className="mb-2 p-2 rounded-lg border-b">
                 <div className="flex justify-between items-center">
@@ -671,33 +667,33 @@ const JobList = () => {
 
                 <p className="text-sm pt-2">Minimum monthly salary</p>
               </div> */}
-                                <div style={{ marginTop: 10, marginBottom: 30 }}>
-                    <div className="font-bold py-2">Price Range</div>
-                    <Provider>
-                      <Slider
-                        // value={value}
-                        step={2000}
-                        // onValueChange={(e) => setValue(e.value)}
-                        onValueChange={(e) => handleValuePrice(e.value)}
-                        width="100%"
-                        defaultValue={[2000, 20000]}
-                        size="md"
-                        min={2000}
-                        max={100000}
-                        colorPalette="pink"
-                        marks={[
-                          { value: 2000, label: "2L" },
+              <div style={{ marginTop: 10, marginBottom: 30 }}>
+                <div className="font-bold py-2">Price Range</div>
+                <Provider>
+                  <Slider
+                    // value={value}
+                    step={2000}
+                    // onValueChange={(e) => setValue(e.value)}
+                    onValueChange={(e) => handleValuePrice(e.value)}
+                    width="100%"
+                    defaultValue={[2000, 20000]}
+                    size="md"
+                    min={2000}
+                    max={100000}
+                    colorPalette="pink"
+                    marks={[
+                      { value: 2000, label: "2L" },
 
-                          { value: 20000, label: "20L" },
-                          { value: 40000, label: "40L" },
-                          { value: 60000, label: "60L" },
-                          { value: 80000, label: "80L" },
-                          { value: 100000, label: "1Cr" },
-                        ]}
-                      />
-                    </Provider>
-                    <label className="mt-4">{data.max_pay}</label>
-                  </div>
+                      { value: 20000, label: "20L" },
+                      { value: 40000, label: "40L" },
+                      { value: 60000, label: "60L" },
+                      { value: 80000, label: "80L" },
+                      { value: 100000, label: "1Cr" },
+                    ]}
+                  />
+                </Provider>
+                <label className="mt-4">{data.max_pay}</label>
+              </div>
             </div>
 
             <div className="hidden sticky top-20 md:block w-full md:w-[35vw] lg:w-[30vw] xl:w-[24vw] 2xl:w-[18vw] bg-[#eaf8f4] rounded-lg p-2">
@@ -1035,7 +1031,7 @@ const JobList = () => {
                         {project.years_of_experience} years
                       </span>
                       <span className="flex items-center gap-1">
-                        <TicketPercent size={20} /> Not disclosed
+                        <TicketPercent size={20} />                         {(project.min_pay / 100000).toFixed(1)}L - {(project.max_pay / 100000).toFixed(1)}L
                       </span>
                       <span className="flex items-center gap-1">
                         <FaMapMarkerAlt /> {project.city} / {project.state}

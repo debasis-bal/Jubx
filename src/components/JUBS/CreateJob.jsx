@@ -125,6 +125,7 @@ const CreateJob = () => {
     { id: 10, value: "", name: "Manager CRM", like: "200+ jobs" },
     { id: 11, value: "", name: "Operations Head", like: "300+ jobs" },
     { id: 12, value: "", name: "Digital Marketing", like: "500+ jobs" },
+    
     {
       id: 13,
       value: "",
@@ -144,6 +145,8 @@ const CreateJob = () => {
     { id: 19, value: "", name: "Operation Head", like: "100+ jobs" },
     { id: 20, value: "", name: "Chief Operations Officer", like: "200+ jobs" },
     { id: 21, value: "", name: "Manager", like: "100 jobs" },
+    { id: 22, value: "", name: "Civil Engineerimg", like: "100 jobs" },
+
   ];
 
   const handleDataReceived = (data) => {
@@ -169,8 +172,6 @@ const CreateJob = () => {
   let navigate = useNavigate();
 
   const updateProject = async (data) => {
-   
-    
     navigate("/createjob/updatejob", {
       state: { job: data },
     });
@@ -295,6 +296,7 @@ const CreateJob = () => {
                   ))}
                 </div>
               </div>
+
               <div className=" ">
                 <label className="font-bold py-2">Salary Range</label>
 
@@ -322,6 +324,7 @@ const CreateJob = () => {
                   </div>
                 </div>
               </div>
+
               <div>
                 <div className="font-bold py-2">Work Mode</div>
                 <div
@@ -364,21 +367,9 @@ const CreateJob = () => {
                   ))}
                 </div>
               </div>
-              {/* <div className=" ">
-                <label className="font-semibold text-sm">
-                  Employement Type
-                </label>
 
-                <div className="mt-2">
-                  <Provider>
-                    <SegmentedControl
-                      value={data.emp_type}
-                      onValueChange={(e) => handleData("emp_type", e.value)}
-                      items={["Full Time", "Part Time"]}
-                    />
-                  </Provider>{" "}
-                </div>
-              </div> */}
+         
+         
               <div>
                 <div className="font-bold py-2">Employement Type</div>
                 <div
@@ -421,23 +412,7 @@ const CreateJob = () => {
                   ))}
                 </div>
               </div>
-              {/* <div className=" ">
-                <label
-                  htmlFor="email"
-                  className="block text-sm/6 font-medium text-gray-900"
-                >
-                  Preffered type:-
-                </label>
-                <div>
-                  <Provider>
-                    <SegmentedControl
-                      value={value}
-                      onValueChange={(e) => handleData("emp_type", e.value)}
-                      items={["Day", "Night"]}
-                    />
-                  </Provider>
-                </div>
-              </div> */}
+
               Job Type
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
@@ -510,6 +485,7 @@ const CreateJob = () => {
                   />
                 </div>
               </div>
+
               <div className=" ">
                 <label className="font-bold py-2">Job Description</label>
                 <div>
@@ -522,6 +498,7 @@ const CreateJob = () => {
                   ></textarea>
                 </div>
               </div>
+
               <div className=" ">
                 <label className="font-bold py-2">Job Benifits</label>
                 <div>
@@ -534,6 +511,7 @@ const CreateJob = () => {
                   ></textarea>
                 </div>
               </div>
+
               <div style={{ flex: 1, marginRight: "10px" }}>
                 <label className="font-bold py-2">Required Skills</label>
 
@@ -584,6 +562,7 @@ const CreateJob = () => {
                   }))}
                 />
               </div>
+
               <div className=" ">
                 <label className="font-bold py-2"> Official Notification</label>
 
@@ -601,6 +580,7 @@ const CreateJob = () => {
                   onDataReceived={handleDataReceived}
                 />
               </div>
+
               <div className="">
                 <div className="border-none border-gray-900/10">
                   <h2 className="text-base/7 font-semibold text-gray-900">
@@ -700,6 +680,7 @@ const CreateJob = () => {
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         </div>

@@ -1,6 +1,15 @@
-import React from "react";
-
+import React, { useContext, useState, useEffect } from "react";
+import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
+import { auth } from "../firebase.config";
+import JubsContext from "../context/JUBSContext/JUBSContext";
+import { PRIMARY_COLOR } from "../constant";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const Contact = () => {
+  const context = useContext(JubsContext);
+
+  const { registerLead } = context;
+
   const contactMethods = [
     {
       icon: (
@@ -64,10 +73,118 @@ const Contact = () => {
           />
         </svg>
       ),
-      contact: "Support@jubs.in",
+      contact: "support@jubs.in",
       title: "Email",
     },
   ];
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const handleData = (field, value) => {
+    setFormData({ ...formData, [field]: value });
+    setErrors({ ...errors, [field]: "" }); // Clear error when the user starts typing
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.name.toString().trim()) newErrors.name = "Name is required.";
+    if (!formData.email.toString().trim())
+      newErrors.email = "Email is required.";
+    if (!formData.phone.toString().trim())
+      newErrors.phone = "Phone is required.";
+
+    return newErrors;
+  };
+
+  const onSignup = () => {
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+    } else {
+      onCaptchVerify();
+      const appVerifier = window.recaptchaVerifier;
+
+      const formatPh = "+91" + formData.phone.toString();
+      console.log(formatPh);
+
+      signInWithPhoneNumber(auth, formatPh, appVerifier)
+        .then((confirmationResult) => {
+          window.confirmationResult = confirmationResult;
+          setShowOTP(true);
+          toast.success("OTP has been sent the given phone!");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+      // Proceed with form submission or next steps
+    }
+  };
+
+  const handleClick = async (data) => {
+    try {
+      await registerLead({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        uid: JSON.parse(localStorage.getItem("me"))
+          ? JSON.parse(localStorage.getItem("me")).id
+          : 0,
+        message: "",
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const [otp, setOtp] = useState("");
+  const [showOTP, setShowOTP] = useState(false);
+  const [user, setUser] = useState(null);
+
+  function onCaptchVerify() {
+    if (!window.recaptchaVerifier) {
+      window.recaptchaVerifier = new RecaptchaVerifier(
+        "recaptcha-container",
+        {
+          size: "invisible",
+          callback: (response) => {
+            // onSignup();
+          },
+          "expired-callback": () => {},
+        },
+        auth
+      );
+    }
+  }
+
+  function onOTPVerify(otp) {
+    console.log(otp);
+
+    window.confirmationResult
+      .confirm(otp)
+      .then(async (res) => {
+        console.log(res);
+        setUser(res.user);
+        handleClick(formData);
+        // toast.success("Your callback request has been sent successfully");
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+        setOtp("");
+        setShowOTP(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        toast.error("OTP invalid!");
+      });
+  }
 
   return (
     <div>
@@ -101,6 +218,12 @@ const Contact = () => {
         </div>
       </main>
       <main className="relative py-28 bg-gray-900">
+        <ToastContainer position="top-center" />
+
+        <div
+          id="recaptcha-container"
+          //  className="bg-white h-[650px] sticky py-12 lg:flex lg:justify-center"
+        ></div>
         <div className="relative z-10 max-w-screen-xl mx-auto text-gray-600 sm:px-4 md:px-8">
           <div className="max-w-lg space-y-3 px-4 sm:mx-auto sm:text-center sm:px-0">
             <h3 className="text-blue-400 font-semibold">Contact</h3>
@@ -116,6 +239,8 @@ const Contact = () => {
               <div>
                 <label className="font-medium">Full name</label>
                 <input
+                  value={formData.name}
+                  onChange={(e) => handleData("name", e.target.value)}
                   type="text"
                   required
                   className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-gray-800 shadow-sm rounded-lg"
@@ -125,24 +250,87 @@ const Contact = () => {
                 <label className="font-medium">Email</label>
                 <input
                   type="email"
+                  value={formData.email}
+                  onChange={(e) => handleData("email", e.target.value)}
                   required
                   className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-gray-800 shadow-sm rounded-lg"
                 />
               </div>
-              <div>
-                <label className="font-medium">Phone number</label>
-                <div className="relative mt-2">
-                  <div className="absolute inset-y-0 left-3 my-auto h-6 flex items-center border-r pr-2">
-                    <div>+91</div>
+
+              <div className="sm:col-span-2 mt-4">
+                <label
+                  htmlFor="phone"
+                  className="font-medium"
+                >
+                  Phone
+                </label>
+                <div className="mt-2.5">
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => handleData("phone", e.target.value)}
+                    placeholder="Enter your phone (10 digits)"
+                    className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-gray-800 shadow-sm rounded-lg"
+                    />
+                </div>
+                {errors.phone && (
+                  <div className="text-red-500 text-sm mt-1">
+                    {errors.phone}
+                  </div>
+                )}
+              </div>
+              {showOTP ? (
+                <div
+                  style={{
+                    width: "100%",
+                    // border: "1px solid #ccc",
+                    padding: 10,
+                    flex: 1,
+                    borderRadius: 10,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <label
+                      style={{
+                        marginBottom: "10px",
+                        flex: 1,
+                        fontSize: 14,
+                      }}
+                    >
+                      OTP
+                    </label>
                   </div>
                   <input
                     type="number"
-                    placeholder="+1 (555) 000-000"
                     required
-                    className="w-full pl-[4.5rem] pr-3 py-2 appearance-none bg-transparent outline-none border focus:border-gray-800 shadow-sm rounded-lg"
+                    value={otp}
+                    // onChange={(e) => handleData("message", e)}
+                    onChange={(e) => setOtp(e.target.value)}
+                    placeholder="6 digts OTP"
+                    className="w-full pr-3 py-2 text-gray-500 bg-transparent border-none outline-none focus:outline-none focus:border-none shadow-sm"
+                    style={{
+                      border: "none", // Remove any default border
+                      outline: "none", // Remove any default outline
+                      boxShadow: "none",
+                      backgroundColor: "#F7F7F7",
+                    }}
                   />
+                  {errors.otp && (
+                    <div style={{ color: "red", marginTop: "5px" }}>
+                      {errors.otp}
+                    </div>
+                  )}
                 </div>
-              </div>
+              ) : null}
+
               <div>
                 <label className="font-medium">Message</label>
                 <textarea
@@ -150,9 +338,67 @@ const Contact = () => {
                   className="w-full mt-2 h-36 px-3 py-2 resize-none appearance-none bg-transparent outline-none border focus:border-gray-800 shadow-sm rounded-lg"
                 ></textarea>
               </div>
-              <button className="w-full px-4 py-2 text-white font-medium bg-blue-800 hover:bg-blue-700 active:bg-blue-900 rounded-lg duration-150">
-                Submit
-              </button>
+              {showOTP ? (
+                <div
+                  style={{
+                    backgroundColor: PRIMARY_COLOR,
+                    marginTop: 20,
+                    marginBottom: 20,
+                    marginLeft: 10,
+                    marginRight: 10,
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                  onClick={() => onOTPVerify(otp)}
+                  className="flex items-center justify-center gap-x-1 py-2 px-4 text-white font-medium  border-2 border-white  rounded-md md:inline-flex"
+                >
+                  Verify and submit
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    s
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="w-5 h-5"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    backgroundColor: PRIMARY_COLOR,
+                    marginTop: 20,
+                    marginBottom: 20,
+                    marginLeft: 10,
+                    marginRight: 10,
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                  onClick={() => onSignup()}
+                  className="flex items-center justify-center gap-x-1 py-2 px-4 text-white font-medium  border-2 border-white  rounded-md md:inline-flex"
+                >
+                  Verify phone
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    s
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="w-5 h-5"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+              )}
             </form>
           </div>
         </div>
