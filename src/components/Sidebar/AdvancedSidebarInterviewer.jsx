@@ -143,7 +143,10 @@ function AdvancedSidebarInterviewer() {
             </List>
           </AccordionBody>
         </Accordion>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/user/my-account")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <UserRound className="h-5 w-5" />
           </ListItemPrefix>
@@ -163,7 +166,10 @@ function AdvancedSidebarInterviewer() {
           All Recommendation
         </ListItem>
 
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/user/my-chat")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <MessageCircle className="h-5 w-5" />
           </ListItemPrefix>

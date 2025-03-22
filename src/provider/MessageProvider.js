@@ -68,12 +68,11 @@ const MessageState = (propsx) => {
 
       // API Call
 
-      console.log(
-        `${BASE_URL}/chat/get_chat?sender_id=${sender_id}&receiver_id=${receiver_id}&limit=${limit}&offset=${offset}`
-      );
       try {
         const response = await fetch(
-          `${BASE_URL}/chat/get_chat?${new URLSearchParams(queryParams)}`,
+          `${BASE_URL}/chat/get_chats_users?${new URLSearchParams(
+            queryParams
+          )}`,
           {
             method: "GET",
             headers: {
@@ -86,9 +85,8 @@ const MessageState = (propsx) => {
 
         if (response.status === 200) {
           const json = await response.json();
-          // console.log(json.total);
 
-          //setChatMessages(json.data);
+          setChatMessages(json.data);
           resolve(json.data);
         } else if (response.status === 403) {
           toast.error("Your access has been revoked, Contact your Admin");
@@ -200,10 +198,12 @@ const MessageState = (propsx) => {
   return (
     <MessageContext.Provider
       value={{
-        chatUsers,
-        chatMessages,
         getChatUsers,
+        chatUsers,
+
         getChatMessages,
+        chatMessages,
+
         CreateChatMessages,
         CreateChatUser,
       }}
