@@ -15,7 +15,7 @@ import Aboutus from "../components/Aboutus";
 import Pricing from "../components/Pricing";
 import FAQs from "../components/FAQs";
 import BookDemo from "../components/BookDemo/BookDemo";
- 
+
 import Content from "../components/InterviewLoginPage/InterviewLogin";
 import Interviewer from "../components/InterviewerStepper/Interviewer";
 import Alltable from "../components/AllCandidateTable/Alltable";
@@ -30,13 +30,9 @@ import EmployerDetails from "../components/Profile/Company/EmployerDetails";
 import UpdateJob from "../components/JUBS/UpdateJob";
 import AllJUBS from "../components/JUBS/AllJubs";
 import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDetails";
-<<<<<<< HEAD
-import AllMessages from "../components/Dashboard/AllMessages";
- 
-=======
- import HelpCenter from "../components/HelpCenter"
+import HelpCenter from "../components/HelpCenter";
 import ApplicationForm from "../components/JobDetailsCard/ApplyForm";
->>>>>>> e12dc8ae3cebd1002587156b37b6b5acc8d0085b
+import AllMessages from "../components/Dashboard/AllMessages";
 const Routes = (props) => {
   const { token } = useAuth();
 
@@ -52,8 +48,7 @@ const Routes = (props) => {
         </div>
       ),
     },
- 
- 
+
     {
       path: "/all_jobs",
       element: (
@@ -263,10 +258,10 @@ const Routes = (props) => {
           path: "/user/my-jobs",
           element: (
             <div>
-              <SideBar >
-              <Navbar />
-              <AllJUBS />
-              </SideBar >
+              <SideBar>
+                <Navbar />
+                <AllJUBS />
+              </SideBar>
             </div>
           ),
         },
@@ -274,10 +269,10 @@ const Routes = (props) => {
           path: "/user/create-job",
           element: (
             <div>
-              <SideBar >
-              <Navbar />
-               <CreateJob/>
-              </SideBar >
+              <SideBar>
+                <Navbar />
+                <CreateJob />
+              </SideBar>
             </div>
           ),
         },
@@ -285,11 +280,10 @@ const Routes = (props) => {
           path: "/user/update-job",
           element: (
             <div>
-              <SideBar >
-              <Navbar />
-              <UpdateJob/>
-               
-              </SideBar >
+              <SideBar>
+                <Navbar />
+                <UpdateJob />
+              </SideBar>
             </div>
           ),
         },
@@ -297,11 +291,10 @@ const Routes = (props) => {
           path: "/user/my-chat",
           element: (
             <div>
-              <SideBar >
-              <Navbar />
-              <AllMessages/>
-               
-              </SideBar >
+              <SideBar>
+                <Navbar />
+                <AllMessages />
+              </SideBar>
             </div>
           ),
         },
