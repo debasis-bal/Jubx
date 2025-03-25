@@ -132,6 +132,7 @@ const Login1 = () => {
               </button>
             </div>
           </div>
+
           <div
             style={{
               borderRadius: "10px",
@@ -176,6 +177,7 @@ const Login1 = () => {
               </button>
             </div>
           </div>
+          
           <div
             style={{
               borderRadius: "10px",

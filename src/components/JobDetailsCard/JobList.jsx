@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import jubsContext from "../../context/JUBSContext/JUBSContext";
 import companylogo from "../../assets/images/Sobha.png";
-import { PRIMARY_COLOR } from "../../constant";
+import { IMAGE_PATH, PRIMARY_COLOR } from "../../constant";
 import { useNavigate, useLocation } from "react-router-dom";
 import Banner from "../../assets/images/banner_.8f9da40726d26082b3d3.png";
 import BgBanner from "../../assets/images/background_banner.png";
@@ -10,7 +10,7 @@ import BgBanner from "../../assets/images/background_banner.png";
 import { SegmentedControl } from "../ui/segmented-control";
 import { Provider } from "../ui/provider";
 
-import { Filter, TicketPercent } from "lucide-react";
+import { Filter, TicketPercent, X } from "lucide-react";
 import RangeSlider from "./Slider";
 
 import SearchBarWithDropdown from "./SearchDropdown";
@@ -25,6 +25,12 @@ import filtersssss from "../../assets/filters.json";
 import { Slider } from "../ui/slider";
 import Pagination from "./Pagination";
 import TimeAgo from "./TimeAgo";
+import { FaHeart } from "react-icons/fa6";
+import { FaRegHeart } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+
+import LoginImg from "../../assets/images/LoginImage.jpg";
+
 const JobList = () => {
   const availableFilters = filtersssss;
 
@@ -37,7 +43,7 @@ const JobList = () => {
   const context = useContext(jubsContext);
   const [isOpen, setIsOpen] = useState(true);
 
-  const { getJOBS, jobsx, totalJobs } = context;
+  const { getJOBS, jobsx, totalJobs, addToBookmark, job } = context;
 
   // const handleCheckboxChange = (event) => {
   //   setIsChecked(target.checked);
@@ -64,7 +70,7 @@ const JobList = () => {
     { name: "Hyderabad", count: 5334 },
     { name: "Kolkata", count: 5243 },
   ];
-  console.log(jobsx);
+  // console.log(jobsx);
 
   //filter data list starts here
 
@@ -270,6 +276,26 @@ const JobList = () => {
     localStorage.setItem("similarProject", JSON.stringify(similarAssets));
   };
 
+  const addBookmark = (jobsx) => {
+    console.log(jobsx);
+    addToBookmark({ jub_id: jobsx.id, page: currentPage });
+  };
+  const handleCheckLogin = () => {
+    if (JSON.parse(localStorage.getItem("me"))) {
+      console.log("User  ID:", JSON.parse(localStorage.getItem("me")).id);
+      addBookmark(job);
+    } else {
+      console.log("User is not logged in");
+      setShowLoginDialog(true);
+    }
+  };
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
+  const handleClick = (path) => {
+    // Add your click event logic here
+    // getAvailableFilters();
+
+    navigate(path);
+  };
   return (
     <div>
       <div className="bg-white w-full max-w-7xl mx-auto p-4">
@@ -357,7 +383,7 @@ const JobList = () => {
         </div>
 
         <div className="flex flex-col md:flex-row  gap-[10px]">
-          <div className="sticky top-0 absolute z-20">
+          <div className="sticky top-0 absolute ">
             <button className="block md:hidden p-2" onClick={toggleDrawer}>
               <div
                 style={{
@@ -377,13 +403,13 @@ const JobList = () => {
             </button>
 
             <div
-              className={`fixed  inset-0 bg-gray-800 bg-opacity-50 z-50 ${
+              className={`fixed  inset-0 bg-gray-800 bg-opacity-50  ${
                 isDrawerOpen ? "block" : "hidden"
               } md:hidden`}
               onClick={toggleDrawer}
             ></div>
             <div
-              className={`fixed top-0 left-0 w-[60vw] h-full bg-[#eaf8f4] p-4 z-50 md:hidden ${
+              className={`fixed top-0 left-0 w-[60vw] h-full bg-[#eaf8f4] p-4 md:hidden ${
                 isDrawerOpen ? "block" : "hidden"
               }`}
             >
@@ -1010,18 +1036,53 @@ const JobList = () => {
               <div className="grid grid-cols-2 gap-6">
                 {jobsx.map((project, index) => (
                   <div
-                    className=" p-4 bg-white shadow-md rounded-lg border mb-2"
-                    onClick={() => HandleClick(project.id)}
+                    className=" p-3 bg-white shadow-md rounded-lg border mb-2"
+                    // onClick={() => HandleClick(project.id)}
                   >
                     {/* Header */}
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h2 className="text-lg font-semibold">
-                          {project.job_title}
-                        </h2>
-                        {/* <p className="text-sm text-gray-600">Sikka Realtors</p> */}
+                    <div className="">
+                      <div className="flex flex-row w-full justify-between">
+                        <div className="flex flex-col">
+                          <div className="mb-2">
+                            {project.c_image ? (
+                              <img
+                                className="rounded-md"
+                                style={{
+                                  height: "60px",
+                                  width: "60px",
+                                }}
+                                src={IMAGE_PATH + project.c_image}
+                                alt=""
+                              />
+                            ) : null}
+                          </div>
+
+                          <div >
+                           <button onClick={() => HandleClick(project.id)}>
+                           <h2 className="text-lg font-semibold">
+                              {project.job_title}
+                            </h2>
+                           </button>
+                          </div>
+                          {/* <p className="text-sm text-gray-600">Sikka Realtors</p> */}
+                        </div>
+
+                        <div>
+                          {project.is_bookmarked === 1 ? (
+                            <div>
+                              <button>
+                                <FaHeart size={22} />
+                              </button>
+                            </div>
+                          ) : (
+                            <div onClick={() => handleCheckLogin()}>
+                              <button>
+                                <FaRegHeart size={22} />
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <img height={50} width={50} src={companylogo} alt="" />
                     </div>
 
                     {/* Job Details */}
@@ -1031,7 +1092,9 @@ const JobList = () => {
                         {project.years_of_experience} years
                       </span>
                       <span className="flex items-center gap-1">
-                        <TicketPercent size={20} />                         {(project.min_pay / 100000).toFixed(1)}L - {(project.max_pay / 100000).toFixed(1)}L
+                        <TicketPercent size={20} />{" "}
+                        {(project.min_pay / 100000).toFixed(1)}L -{" "}
+                        {(project.max_pay / 100000).toFixed(1)}L
                       </span>
                       <span className="flex items-center gap-1">
                         <FaMapMarkerAlt /> {project.city} / {project.state}
@@ -1047,22 +1110,18 @@ const JobList = () => {
                     </div>
 
                     {/* Tags */}
-                    <div className="flex flex-wrap text-xs text-blue-600 mt-3 gap-2">
-                      <span className="bg-gray-100 px-2 py-1 rounded">
-                        Sales
-                      </span>
-                      <span className="bg-gray-100 px-2 py-1 rounded">
-                        property sales
-                      </span>
-                      <span className="bg-gray-100 px-2 py-1 rounded">
-                        Sales Executive
-                      </span>
-                      <span className="bg-gray-100 px-2 py-1 rounded">
-                        Real Estate Sales Executive
-                      </span>
-                      <span className="bg-gray-100 px-2 py-1 rounded">
-                        Property
-                      </span>
+                    <div className="flex flex-wrap text-xs text-blue-600 gap-2 mt-2">
+                      {project.skills.skills.length > 0 && (
+                        <div className="w-full   rounded-lg">
+                          <div className="flex flex-wrap text-xs text-blue-600 mt-1 gap-2">
+                            {project.skills.skills.map((itemx, index) => (
+                              <span className="bg-blue-100  text-gray-900 px-3 py-1 rounded-full">
+                                {itemx}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Footer */}
@@ -1081,6 +1140,52 @@ const JobList = () => {
           ) : null}
         </div>
       </div>
+
+      {showLoginDialog && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 "
+          onClick={() => setShowLoginDialog(false)}
+        >
+          <div
+            className="bg-white shadow-lg rounded-lg flex w-[90%] max-w-4xl overflow-hidden relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+              onClick={() => setShowLoginDialog(false)}
+            >
+              <X size={24} />
+            </button>
+
+            <div className="hidden md:block w-2/2">
+              <img
+                src={LoginImg}
+                alt="Login"
+                className="w-full h-[30vh] object-cover"
+              />
+            </div>
+
+            <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
+              <h1 className="text-xl font-semibold mb-4">
+                {" "}
+                Secure Login to Your Account
+              </h1>
+              <p className="text-sm mb-4">
+                {/* Sign in for a personalized and seamless rental experience. */}
+                Sign in to explore job opportunities, manage applications, and
+                stay updated on the latest openings tailored for you.
+              </p>
+
+              <button
+                onClick={() => handleClick("/login-Bookmark")}
+                className="w-full mt-4 p-3 rounded-full bg-gray-300 text-gray-500 font-semibold"
+              >
+                Login
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

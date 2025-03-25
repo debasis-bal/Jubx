@@ -1,16 +1,28 @@
 import React from "react";
 import kiran from "../../assets/images/kiran.png";
 import { MoveRight, Phone, Percent, LaptopMinimalCheck } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Pricing = () => {
+  let navigate = useNavigate();
+
+  const handleClick = (path) => {
+    // Add your click event logic here
+    // getAvailableFilters();
+
+    navigate(path);
+  };
   return (
     <div>
       <section class="text-gray-600 body-font">
         <div class="container px-5 py-24 mx-auto">
           <div class="text-center mb-20">
-            <h1  style={{
-              fontFamily: "Playfair Display,sans-serif",
-            }} class="sm:text-3xl text-2xl font-medium text-center title-font text-gray-900 mb-4">
+            <h1
+              style={{
+                fontFamily: "Playfair Display,sans-serif",
+              }}
+              class="sm:text-3xl text-2xl font-medium text-center title-font text-gray-900 mb-4"
+            >
               Let Us Help You
             </h1>
             <p class="text-base leading-relaxed xl:w-2/4 lg:w-3/4 mx-auto">
@@ -50,7 +62,10 @@ const Pricing = () => {
               </div>
             </div>
 
-            <div className="p-2 sm:w-1/2 w-full">
+            <div
+              className="p-2 sm:w-1/2 w-full"
+              onClick={() => handleClick("/pricing")}
+            >
               <div className="bg-gray-100 rounded flex p-4 h-full items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div>
@@ -79,7 +94,10 @@ const Pricing = () => {
               </div>
             </div>
 
-            <div className="p-2 sm:w-1/2 w-full">
+            <div
+              className="p-2 sm:w-1/2 w-full"
+              onClick={() => handleClick("/contact-us")}
+            >
               <div className="bg-gray-100 rounded flex p-4 h-full items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div>
@@ -106,7 +124,10 @@ const Pricing = () => {
               </div>
             </div>
 
-            <div className="p-2 sm:w-1/2 w-full">
+            <div
+              className="p-2 sm:w-1/2 w-full"
+              onClick={() => handleClick("/book-demo")}
+            >
               <div className="bg-gray-100 rounded flex p-4 h-full items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div>
