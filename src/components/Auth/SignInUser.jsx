@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import Logo from "../../assets/images/Logo.png"; // Path to your image file
 import { FiMail } from "react-icons/fi"; // Importing Email Icon
 
@@ -20,7 +20,7 @@ const SigniN = () => {
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
   };
-  const { type } = location.state || {};
+  const { type } = location.state || 100;
 
   const navigate = useNavigate();
   const context = useContext(adminContext);
@@ -39,15 +39,18 @@ const SigniN = () => {
 
   const handleSubmit = async (event) => {
     try {
-      const result = await LoginUsers({
-        email: user.email,
-        password: user.password,
-        is_manager: type,
-      });
-      // Promise resolved
- 
+      if (type !== 100) {
+        const result = await LoginUsers({
+          email: user.email,
+          password: user.password,
+          is_manager: type,
+        });
+        // Promise resolved
+
         navigate("/", { replace: true });
-  
+      } else {
+        toast.error("Can't process your request now, Try again later");
+      }
     } catch (error) {
       // Promise rejected
 
@@ -57,6 +60,15 @@ const SigniN = () => {
 
     // onSearch(query);
   };
+
+  const handleNavigateSignUp = (type) => {
+    navigate("/user_signup", {
+      state: { type: type },
+    });
+  };
+
+ 
+
   return (
     <div>
       <ToastContainer />
@@ -65,25 +77,33 @@ const SigniN = () => {
           <img
             src={Logo}
             alt=""
-            width={100}
+            width={80}
             // style={{backgroundColor:"black"}}
           />
           <div className="mt-5 space-y-2 flex flex-col justify-start items-start">
             <h3 className="text-gray-800 text-2xl font-bold sm:text-3xl">
-              Log Into Your Candidate Account
+              Log Into Your
+              {type === 0
+                ? " Candidate"
+                : type === 1
+                ? " Recruiter"
+                : type === 2
+                ? " Interviewer"
+                : ""}{" "}
+              Account
             </h3>
-            <p className="">
-              Don't have an account?{" "}
-              <a
+            <div className="flex flex-row gap-2">
+              <p className="">Don't have an account? </p>
+              <div
                 style={{
                   color: PRIMARY_COLOR,
                 }}
-                href="/user_signup"
-                className="font-medium  "
+                className="font-medium "
+                onClick={() => handleNavigateSignUp(type)}
               >
                 Sign up
-              </a>
-            </p>
+              </div>
+            </div>
           </div>
         </div>
 

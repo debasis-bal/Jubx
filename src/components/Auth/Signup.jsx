@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import Logo from "../../../src/assets/images/Logo.png"; // Path to your image file
 import Navbar from "../Navbar";
 import { FiUser } from "react-icons/fi"; // Importing User Icon
@@ -22,7 +22,7 @@ const Signup = () => {
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
   };
-  const { type } = location.state || {};
+  const { type } = location.state || 100;
   // const { setToken } = useAuth();
   const navigate = useNavigate();
   const context = useContext(adminContext);
@@ -32,9 +32,13 @@ const Signup = () => {
     phone: "",
     email: "",
     password: "",
-    is_manager: type,
+    is_manager: type ,
   });
-
+  const handleNavigateSignUp = (type) => {
+    navigate("/user_signup", {
+      state: { type: type },
+    });
+  };
   const handleData = (key, value) => {
     if (key === "phone") {
       if (value.length === 10) {
@@ -76,26 +80,31 @@ const Signup = () => {
   const handleSignUp = async (event) => {
     try {
       if (user.phone.length === 10) {
-        const result = await CreateUser(user);
-        // Promise resolved
+        if (type!==100) {
+          const result = await CreateUser(user);
+          // Promise resolved
 
-        // Set a timeout to delay navigation by 1 second (1000 ms)
-        setTimeout(() => {
-          navigate("/login", { replace: true });
-        }, 2000);
+          // Set a timeout to delay navigation by 1 second (1000 ms)
+          setTimeout(() => {
+            navigate("/login", { replace: true });
+          }, 2000);
+        } else {
+          toast.error("Can't process your request now, Try again later");
+        }
+        
       } else {
         toast.error("Enter a valid phone");
       }
     } catch (error) {
       // Promise rejected
-      console.error("Promise rejected:", error);
-      toast.error("Account creation failed");
+    
     }
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
   };
+ 
 
   return (
     <main className="w-full flex  flex-col px-4">
@@ -173,10 +182,18 @@ const Signup = () => {
                     transformOrigin: "center center",
                   }}
                   // className="bg-transparent"
-                  width={100}
+                  width={80}
                 />
 
-                <h3 className="text-gray-800  ">
+                {/* {type === 0
+                  ? "Candidate"
+                  : type === 1
+                  ? "Recruiter"
+                  : type === 2
+                  ? "Interviewer"
+                  : ""} */}
+
+                <h3 className="text-gray-800">
                   "Unlock your real estate job hunt journey with a seamless
                   sign-up experience!"
                 </h3>
@@ -226,13 +243,13 @@ const Signup = () => {
                     type="email"
                     required
                     placeholder="Your email"
-                   // value={user.email}
+                    // value={user.email}
                     onChange={(e) => handleData("email", e.target.value)}
                     className="w-full   pl-10 pr-3  text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg"
                   />
                 </div>
               </div>
-              
+
               <div>
                 <label className="font-medium">Enter Password</label>
                 <div className="relative flex items-center">

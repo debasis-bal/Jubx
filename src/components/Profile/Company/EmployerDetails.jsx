@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext } from "react";
- 
 
 import {
   Avatar,
@@ -21,11 +20,10 @@ import ImgCrop from "antd-img-crop";
 import { message, Upload } from "antd";
 import { Mail, UserRound } from "lucide-react";
 
- 
 import { SpinnerDotted } from "spinners-react";
- 
+
 import { useLocation, useNavigate } from "react-router-dom";
- 
+
 const EmployerDetails = () => {
   const context = useContext(adminContext);
   const { UpdateEmployer } = context;
@@ -84,10 +82,6 @@ const EmployerDetails = () => {
       if (data && JSON.parse(data.bg_banner)) {
         loadImageBanner(JSON.parse(data.bg_banner));
       }
-
-  
- 
-    
     }
   }, []);
 
@@ -95,7 +89,6 @@ const EmployerDetails = () => {
     event.preventDefault();
   };
 
- 
   const [data, setData] = useState({
     id: 0,
     name: "",
@@ -116,13 +109,8 @@ const EmployerDetails = () => {
     website_url: "",
 
     company_doc: null,
-    bg_banner: JSON.stringify({})
-
+    bg_banner: JSON.stringify({}),
   });
-
- 
-
- 
 
   const handleData = (key, value) => {
     setData((prevItem) => ({
@@ -130,9 +118,6 @@ const EmployerDetails = () => {
       [key]: value,
     }));
   };
-
- 
- 
 
   const [fileList, setFileList] = useState([]);
   const [fileList2, setFileList2] = useState([]);
@@ -289,30 +274,16 @@ const EmployerDetails = () => {
   };
 
   const onDelete = (file) => {
-    setFileList((prevFileList) =>
-      prevFileList.filter((item) => item.uid !== file.uid)
-    );
+    setFileList([]);
   };
   const onDelete2 = (file) => {
-    setFileList2((prevFileList) =>
-      prevFileList.filter((item) => item.uid !== file.uid)
-    );
+    setFileList2([]);
   };
 
   const [spinnerStatus, SetSpinnerStatus] = useState(false);
   const location = useLocation();
   let navigate = useNavigate();
   const { projectDetails } = location.state || {};
-
- 
- 
-
- 
-   
- 
- 
-
- 
 
   const handleUpdateEmp = async (data) => {
     try {
@@ -423,7 +394,8 @@ const EmployerDetails = () => {
                 Profile
               </h2>
               <p className="mt-1 text-sm/6 text-gray-600">
-              This information will be publicly visible. Please ensure that you share only what you're comfortable with.
+                This information will be publicly visible. Please ensure that
+                you share only what you're comfortable with.
               </p>
 
               <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -493,7 +465,7 @@ const EmployerDetails = () => {
                         // onChange={onChange}
                         onPreview={onPreview}
                         maxCount={1}
-                        onRemove={onDelete2}
+                        onRemove={onDelete}
                       >
                         {fileList.length < 1 && "+ Upload"}
                       </Upload>
@@ -1018,8 +990,6 @@ const EmployerDetails = () => {
             </div>
           </div>
         </div>
-
-    
 
         <button
           onClick={() => handleUpdateEmp(data)}

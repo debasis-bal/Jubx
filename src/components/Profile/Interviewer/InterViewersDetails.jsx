@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-
 import {
   Avatar,
   Button,
@@ -21,18 +20,15 @@ import adminContext from "../../../context/AdminContext/AdminContext";
 import ImgCrop from "antd-img-crop";
 import { message, Upload } from "antd";
 import { Mail, UserRound } from "lucide-react";
- 
+
 import { SpinnerDotted } from "spinners-react";
- 
+
 import CreatableSelect from "react-select/creatable";
- 
 
 const InterViewerDetails = () => {
   const [activeTab, setActivetab] = useState("Personal Details");
   const context = useContext(adminContext);
   const { UpdateInterviewer } = context;
-
- 
 
   const [previewUrl, setPreviewUrl] = useState(null);
 
@@ -154,8 +150,6 @@ const InterViewerDetails = () => {
     languages: JSON.stringify({}),
     skills: JSON.stringify({}),
     bg_banner: JSON.stringify({}),
-
-    
   });
 
   const setAllJSON = () => {
@@ -400,14 +394,10 @@ const InterViewerDetails = () => {
   };
 
   const onDelete = (file) => {
-    setFileList((prevFileList) =>
-      prevFileList.filter((item) => item.uid !== file.uid)
-    );
+    setFileList([]);
   };
   const onDelete2 = (file) => {
-    setFileList2((prevFileList) =>
-      prevFileList.filter((item) => item.uid !== file.uid)
-    );
+    setFileList2([]);
   };
 
   const [spinnerStatus, SetSpinnerStatus] = useState(false);
@@ -807,7 +797,7 @@ const InterViewerDetails = () => {
                         // onChange={onChange}
                         onPreview={onPreview}
                         maxCount={1}
-                        onRemove={onDelete2}
+                        onRemove={onDelete}
                       >
                         {fileList.length < 1 && "+ Upload"}
                       </Upload>

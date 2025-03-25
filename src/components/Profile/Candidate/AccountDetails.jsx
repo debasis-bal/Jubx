@@ -422,14 +422,10 @@ const CandidateDetails = () => {
   };
 
   const onDelete = (file) => {
-    setFileList((prevFileList) =>
-      prevFileList.filter((item) => item.uid !== file.uid)
-    );
+    setFileList([]);
   };
   const onDelete2 = (file) => {
-    setFileList2((prevFileList) =>
-      prevFileList.filter((item) => item.uid !== file.uid)
-    );
+    setFileList2([]);
   };
 
   const [spinnerStatus, SetSpinnerStatus] = useState(false);
@@ -576,7 +572,6 @@ const CandidateDetails = () => {
           name: actionMeta.option.value,
         },
       ]);
-
     } else if (actionMeta.action === "remove-value") {
       setSkills(skills.filter((item) => item !== actionMeta.removedValue.name));
 
@@ -880,7 +875,7 @@ const CandidateDetails = () => {
                           // onChange={onChange}
                           onPreview={onPreview}
                           maxCount={1}
-                          onRemove={onDelete2}
+                          onRemove={onDelete}
                         >
                           {fileList.length < 1 && "+ Upload"}
                         </Upload>

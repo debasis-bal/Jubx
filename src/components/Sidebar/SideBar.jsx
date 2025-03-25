@@ -1,8 +1,7 @@
 import AdvancedSidebarCandidate from "./AdvancedSidebarCandidate";
 import AdvancedSidebarEmployer from "./AdvancedSidebarEmployer";
 import AdvancedSidebarInterviewer from "./AdvancedSidebarInterviewer";
-import SimpleBottomNavigation from "./Bottombar";
-
+ 
 const SideBar = ({ children }) => {
   return (
     <>
@@ -26,7 +25,7 @@ const SideBar = ({ children }) => {
         <main className="w-full mb-16 lg:mb-0 overflow-y-auto overflow-x-auto h-screen">
           {children}
         </main>
-        <SimpleBottomNavigation />
+        
       </div>
     </>
   );

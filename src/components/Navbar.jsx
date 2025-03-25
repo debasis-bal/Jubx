@@ -3,9 +3,9 @@ import Logo from "../assets/images/Logo.png";
 import UserDropDown from "./ProfileDropdown";
 import { PRIMARY_COLOR } from "../constant";
 import AnimatedGradientTextDemo from "./Refferal/TextAnimatedButton";
- 
+
 import {
-   CalendarCheck,
+  CalendarCheck,
   Star,
   ShieldCheck,
   Wallet,
@@ -13,15 +13,16 @@ import {
   Brain,
   NotepadTextDashed,
   NotebookPen,
- 
   UserRoundCheck,
   Wrench,
   CalendarClock,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
 
 const Navbarx = () => {
+  
   const [selectedCity, setSelectedCity] = useState("");
+
   // const [projects, setProjects] = useState([]);
 
   useEffect(() => {
@@ -189,6 +190,7 @@ const Navbarx = () => {
       ],
     },
   ];
+
   const servicess = [
     {
       title: "All Available Servicess",
@@ -392,7 +394,7 @@ const Navbarx = () => {
               </button>
             </div>
           </div>
-          
+
           <div
             className={`nav-menu items-center mt-8 md:mt-0 md:flex ${
               state ? "block" : "hidden"
