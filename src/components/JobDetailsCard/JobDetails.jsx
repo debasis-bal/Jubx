@@ -3,6 +3,10 @@ import jubsContext from "../../context/JUBSContext/JUBSContext";
 import companylogo from "../../assets/images/Sobha.png";
 import { IMAGE_PATH, PRIMARY_COLOR } from "../../constant";
 import { useNavigate } from "react-router-dom";
+import { FaHeart } from "react-icons/fa6";
+import { FaRegHeart } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+import LoginImg from "../../assets/images/LoginImage.jpg";
 
 import {
   BriefcaseBusiness,
@@ -20,6 +24,8 @@ import {
   Share2,
   TicketPercent,
   UsersRound,
+  Heart,
+  X,
 } from "lucide-react";
 import { FaBriefcase, FaMapMarkerAlt, FaRegSave } from "react-icons/fa";
 import { MdAttachMoney } from "react-icons/md";
@@ -32,7 +38,7 @@ import "react-toastify/dist/ReactToastify.css";
 const JobDetails = () => {
   const context = useContext(jubsContext);
 
-  const { getJobById, job } = context;
+  const { getJobById, job, deleteBookmark, addToBookmark } = context;
 
   const [selectedDetail, setSelectedDetail] = useState(null);
 
@@ -71,6 +77,31 @@ const JobDetails = () => {
     navigator.clipboard.writeText("https://jubs.in/job_details/" + data);
     toast.success("Copied to clipboard!");
   };
+  const [isSelected, setIsSelected] = useState(false);
+
+  const addBookmark = (job) => {
+    addToBookmark({ jub_id: job.id, page: 0 });
+  };
+
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
+
+  const handleClick = (path) => {
+    // Add your click event logic here
+    // getAvailableFilters();
+
+    navigate(path);
+  };
+
+  const handleCheckLogin = () => {
+    if (JSON.parse(localStorage.getItem("me"))) {
+      console.log("User  ID:", JSON.parse(localStorage.getItem("me")).id);
+      addBookmark(job);
+    } else {
+      console.log("User is not logged in");
+      setShowLoginDialog(true);
+    }
+  };
+
   return (
     <div className="w-full max-w-7xl mx-auto mt-10 h-auto mb-10">
       <ToastContainer position="top-center" />
@@ -89,41 +120,67 @@ const JobDetails = () => {
                       boxShadow: "20px 20px 30px rgba(0, 0, 0, 0.05)",
                     }}
                   >
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "row",
-                        alignItems: "center",
-                      }}
-                    >
-                      {job.c_image ? (
-                        <img
-                          className="rounded-md"
-                          style={{
-                            height: "60px",
-                            width: "60px",
-                          }}
-                          src={IMAGE_PATH + job.c_image}
-                          alt=""
-                        />
-                      ) : null}
+                    <div className="flex flex-row justify-between items-center">
+                      <div
+                        style={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                        }}
+                      >
+                        {job.c_image ? (
+                          <img
+                            className="rounded-md"
+                            style={{
+                              height: "60px",
+                              width: "60px",
+                            }}
+                            src={IMAGE_PATH + job.c_image}
+                            alt=""
+                          />
+                        ) : null}
+                        <div className="ml-2">
+                          <h1
+                            style={{
+                              fontSize: "18px",
+                              fontWeight: "bold",
+                            }}
+                          >
+                            {job.job_title}
+                          </h1>
+                          <h1
+                            style={{
+                              fontSize: "16px",
+                              color: "black",
+                            }}
+                          >
+                            {job.c_name}
+                          </h1>
+                        </div>
+                      </div>
+
                       <div>
-                        <h1
-                          style={{
-                            fontSize: "18px",
-                            fontWeight: "bold",
-                          }}
-                        >
-                          {job.job_title}
-                        </h1>
-                        <h1
-                          style={{
-                            fontSize: "16px",
-                            color: "black",
-                          }}
-                        >
-                          {job.c_name}
-                        </h1>
+                        {job.is_bookmarked === 1 ? (
+                          <div>
+                            <button>
+                              <FaHeart size={22} />
+                            </button>
+                          </div>
+                        ) : (
+                          <div
+                            onClick={() => handleCheckLogin()}
+
+                            // onClick={() => {
+                            //   // setShowLoginDialog(true);
+                            //   // addBookmark(job);
+                            //   handleCheckLogin()
+                            // }}
+                          >
+                            <button>
+                              <FaRegHeart size={22} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -662,15 +719,15 @@ const JobDetails = () => {
                             <img
                               className="rounded-md"
                               style={{
-                                height: "60px",
-                                width: "60px",
+                                height: "50px",
+                                width: "70px",
                               }}
                               src={IMAGE_PATH + job.c_image}
                               alt=""
                             />
                           ) : null}
 
-                          <div>
+                          <div className="ml-2">
                             <h1
                               style={{
                                 fontSize: "18px",
@@ -805,19 +862,23 @@ const JobDetails = () => {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap text-xs text-blue-600 gap-2 mt-2">
-                    {project.skills.skills.length > 0 && (
-                      <div className="w-full   rounded-lg">
-                        <div className="flex flex-wrap text-xs text-blue-600 mt-1 gap-2">
-                          {project.skills.skills.map((itemx, index) => (
-                            <span className="bg-blue-100  text-gray-900 px-3 py-1 rounded-full">
-                              {itemx}
-                            </span>
-                          ))}
+                  {project.skills &&
+                  project.skills.skills &&
+                  project.skills.skills.length > 0 ? (
+                    <div className="flex flex-wrap text-xs text-blue-600 gap-2 mt-2">
+                      {project.skills.skills.length > 0 && (
+                        <div className="w-full   rounded-lg">
+                          <div className="flex flex-wrap text-xs text-blue-600 mt-1 gap-2">
+                            {project.skills.skills.map((itemx, index) => (
+                              <span className="bg-blue-100  text-gray-900 px-3 py-1 rounded-full">
+                                {itemx}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  ) : null}
 
                   <div className="flex justify-between items-center text-gray-500 text-xs mt-3">
                     <TimeAgo timestamp={project.updated_at} />
@@ -833,6 +894,57 @@ const JobDetails = () => {
           ) : null}
         </div>
       </div>
+
+      {showLoginDialog && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50"
+          onClick={() => setShowLoginDialog(false)}
+        >
+          <div
+            className="bg-white shadow-lg rounded-lg flex w-[90%] max-w-4xl overflow-hidden relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+              onClick={() => setShowLoginDialog(false)}
+            >
+              <X size={24} />
+            </button>
+
+            <div className="hidden md:block w-1/2">
+              <img
+                src={LoginImg}
+                alt="Login"
+                className="w-full h-[50vh] object-cover"
+              />
+            </div>
+
+            <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
+              <h2 className="text-xl font-semibold mb-4">
+                Sign in for a personalized and seamless rental experience.
+              </h2>
+
+              <button
+                onClick={() => handleClick("/login-Bookmark")}
+                className="w-full mt-4 p-3 rounded-full bg-gray-300 text-gray-500 font-semibold"
+              >
+                Login
+              </button>
+
+              <div className="flex items-center my-4">
+                <hr className="flex-grow border-gray-300" />
+                <span className="mx-3 text-gray-500">Or</span>
+                <hr className="flex-grow border-gray-300" />
+              </div>
+
+              <button className="w-full flex items-center justify-center p-3 border rounded-full text-gray-700 hover:bg-gray-100">
+                <FcGoogle size={24} className="mr-2" />
+                Sign in with Google
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -207,7 +207,7 @@ const SearchBarWithDropdown = (onDataReceived) => {
         position: "relative",
       }}
     >
-      <div className="   w-full flex flex-col justify-center items-center p-4">
+      <div className="bg-blue-300 rounded-xl w-full flex flex-col justify-center items-center p-4">
         <div
           style={{
             color: "white",

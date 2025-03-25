@@ -350,13 +350,19 @@ function AdvancedSidebarCandidate() {
           </ListItemPrefix>
           My Account
         </ListItem>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/user/bookmark")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <Heart className="h-5 w-5" />
           </ListItemPrefix>
           My Bookmarks
         </ListItem>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/pricingcandidate")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <Wallet className="h-5 w-5" />
           </ListItemPrefix>

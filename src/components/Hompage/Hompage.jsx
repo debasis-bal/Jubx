@@ -355,7 +355,7 @@ const Hompage = () => {
               //  position: "absolute",
               width: "100%",
             }}
-            className=" mt-6 max-w-5xl mx-auto"
+            className=" mt-6 max-w-6xl mx-auto"
           >
             <SearchBarWithDropdown
               style={{ width: "100%", backgroundColor: "black" }}

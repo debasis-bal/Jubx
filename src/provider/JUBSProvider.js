@@ -16,6 +16,9 @@ const JubsState = (propsx) => {
   const [jobsEmployer, setJobsEmployer] = useState([]);
   const [totalJobsEmployer, setTotalJobsEmployer] = useState(0);
 
+  const [jobsFromBucket, setJobsFromBucket] = useState([]);
+  const [totalJobsFromBucket, setTotalJobsFromBucket] = useState(0);
+
   const getAllJOBS = async (props) => {
     const { page } = props;
 
@@ -92,6 +95,9 @@ const JubsState = (propsx) => {
     const offset = page ? (page - 1) * limit : 0;
 
     const queryParams = {
+      uid: JSON.parse(localStorage.getItem("me"))
+        ? JSON.parse(localStorage.getItem("me")).id
+        : 0,
       category: category,
       emp_type: emp_type,
       work_mode: work_mode,
@@ -101,13 +107,12 @@ const JubsState = (propsx) => {
       job_title: job_title,
       min_pay: min_pay,
       max_pay: max_pay,
-
       limit: limit,
       offset: offset,
     };
-    console.log(
-      `${BASE_URL}/jubs/search/getall?${new URLSearchParams(queryParams)}`
-    );
+    // console.log(
+    //   `${BASE_URL}/jubs/search/getall?${new URLSearchParams(queryParams)}`
+    // );
     // API Call
 
     try {
@@ -167,7 +172,7 @@ const JubsState = (propsx) => {
     };
 
     // API Call
-    console.log(mid)
+    console.log(mid);
 
     try {
       const response = await fetch(
@@ -189,7 +194,6 @@ const JubsState = (propsx) => {
           ...item,
           // official_notification: JSON.parse(item.official_notification),
           // skills: JSON.parse(item.skills),
- 
         }));
 
         if (json.data.length > 0) {
@@ -211,17 +215,82 @@ const JubsState = (propsx) => {
     }
   };
 
+  const getAllJobsOfUserFromBucket = async (props) => {
+    const { page, uid } = props;
+
+    const limit = 12;
+    const offset = page ? (page - 1) * limit : 0;
+
+    const queryParams = {
+      uid: uid,
+      limit: limit,
+      offset: offset,
+    };
+
+    // API Call
+    // console.log(uid);
+    // https://api.jubs.in/api/bucket/getall?uid=10102&limit=10&offset=0
+    try {
+      const response = await fetch(
+        `${BASE_URL}/bucket/getall?${new URLSearchParams(queryParams)}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const json = await response.json();
+        const parsedData = json.data.map((item) => ({
+          ...item,
+          // official_notification: JSON.parse(item.official_notification),
+          // skills: JSON.parse(item.skills),
+        }));
+
+        if (json.data.length > 0) {
+          setJobsFromBucket(parsedData);
+
+          setTotalJobsFromBucket(json.total);
+        } else {
+          setJobsFromBucket([]);
+          setTotalJobsFromBucket(0);
+        }
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        //console.log("FAILED WITH STATUS CODE " + response.status.toString());
+      }
+    } catch (e) {
+      // console.log(e.message);
+      console.log("SERVER DOWN");
+    }
+  };
+
   const getJobById = async (props) => {
     const { id } = props;
 
+    const queryParams = {
+      uid: JSON.parse(localStorage.getItem("me"))
+        ? JSON.parse(localStorage.getItem("me")).id
+        : 0,
+      id: id,
+    };
+
     try {
-      const response = await fetch(`${BASE_URL}/jubs/get/${id}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-      });
+      const response = await fetch(
+        `${BASE_URL}/jubs/get?${new URLSearchParams(queryParams)}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
 
       if (response.status === 200) {
         const json = await response.json();
@@ -277,6 +346,62 @@ const JubsState = (propsx) => {
     }
   };
 
+  const addToBookmark = async (props) => {
+    const { jub_id, page } = props;
+
+    // console.log(jub_id);
+    // console.log(
+    //   JSON.parse(localStorage.getItem("me"))
+    //     ? JSON.parse(localStorage.getItem("me")).id
+    //     : 0
+    // );
+    try {
+      const response = await fetch(`${BASE_URL}/bucket/create`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+        body: JSON.stringify({
+          uid: JSON.parse(localStorage.getItem("me"))
+            ? JSON.parse(localStorage.getItem("me")).id
+            : 0,
+          jub_id: jub_id,
+        }),
+      });
+
+      if (response.status === 200) {
+        if (page === 0) {
+          getJobById({ id: jub_id });
+        } else {
+          getJOBS({
+            job_title: "",
+            page: page,
+            category: [],
+            emp_type: [],
+            work_mode: [],
+            experience_level: [],
+            city: [],
+            state: [],
+
+            min_pay: 200000,
+            max_pay: 20000000,
+          });
+        }
+
+        // getInventories({ page: 1 });
+        toast.success("Bookmarked successfully");
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        toast.error("Couldn't Add Bookmark, Try again later");
+      }
+    } catch (e) {
+      toast.error("Couldn't Add Bookmark, Try again later");
+    }
+  };
+
   const deleteJubs = async (props) => {
     const { ids, page } = props;
     // API Call
@@ -293,6 +418,43 @@ const JubsState = (propsx) => {
       if (response.status === 200) {
         // const json = response.json();
         ///  getInventories({ page: page });
+        toast.success("Deleted successfully");
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        toast.error("Couldn't delete assets, Try again later");
+
+        ////console.log("FAILED WITH STATUS CODE " + response.status.toString());
+        //  //  props.showAlert("Unknown error occurred", "danger");
+      }
+    } catch (e) {
+      toast.error("Couldn't delete assets, Try again later");
+
+      // //console.log(e.message);
+    }
+  };
+
+  const deleteBookmark = async (props) => {
+    const { bucket_id } = props;
+    // API Call
+    try {
+      const response = await fetch(`${BASE_URL}/bucket/delete/${bucket_id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+        body: JSON.stringify({}),
+      });
+      if (response.status === 200) {
+        // const json = response.json();
+        getAllJobsOfUserFromBucket({
+          page: 1,
+          uid: JSON.parse(localStorage.getItem("me"))
+            ? JSON.parse(localStorage.getItem("me")).id
+            : 0,
+        });
         toast.success("Deleted successfully");
       } else if (response.status === 403) {
         toast.error("Your access has been revoked, Contact your Admin");
@@ -348,39 +510,39 @@ const JubsState = (propsx) => {
     });
   };
 
-    const registerLead = async (props) => {
-      const { name, phone, email, message,uid} = props;
-  
-      try {
-        const response = await fetch(`${BASE_URL}/lead/jubs/create`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            uid: uid,
-            name:name,
-            phone: phone,
-            email: email,
-            message:message,
-            status: 1,
-            lead_type: 1,
-            is_public: 0
-          }),
-        });
-  
-        if (response.status === 200) {
-          toast.success("Your Enquiry request has been sent successfully");
-        } else if (response.status === 403) {
-          toast.error("Your access has been revoked, Contact your Admin");
-        } else {
-          toast.error("Couldn't Add lead, Try again later");
-        }
-      } catch (e) {
+  const registerLead = async (props) => {
+    const { name, phone, email, message, uid } = props;
+
+    try {
+      const response = await fetch(`${BASE_URL}/lead/jubs/create`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          uid: uid,
+          name: name,
+          phone: phone,
+          email: email,
+          message: message,
+          status: 1,
+          lead_type: 1,
+          is_public: 0,
+        }),
+      });
+
+      if (response.status === 200) {
+        toast.success("Your Enquiry request has been sent successfully");
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
         toast.error("Couldn't Add lead, Try again later");
       }
-    };
+    } catch (e) {
+      toast.error("Couldn't Add lead, Try again later");
+    }
+  };
 
   return (
     <JubsContext.Provider
@@ -405,7 +567,14 @@ const JubsState = (propsx) => {
         deleteJubs,
         UpdateJub,
 
-        registerLead
+        registerLead,
+
+        getAllJobsOfUserFromBucket,
+        jobsFromBucket,
+        totalJobsFromBucket,
+
+        addToBookmark,
+        deleteBookmark,
       }}
     >
       {propsx.children}

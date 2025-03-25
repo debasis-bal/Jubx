@@ -33,7 +33,9 @@ import InterViewerDetails from "../components/Profile/Interviewer/InterViewersDe
 import HelpCenter from "../components/HelpCenter";
 import ApplicationForm from "../components/JobDetailsCard/ApplyForm";
 import AllMessages from "../components/Dashboard/AllMessages";
-const Routes = (props) => {
+import CandidateBookmark from "../components/Bookmark/CandidateBookmark";
+import PricingCandidate from "../components/PricingCandidate";
+ const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
@@ -221,15 +223,37 @@ const Routes = (props) => {
         },
 
         {
+          path: "/login-Bookmark",
+          element: <Login1 />,
+        },
+
+       
+
+        {
           path: "/help-center",
           element: (
             <div>
-              <Navbar />
-              <HelpCenter />
-              <Footer />
+              <SideBar>
+                <Navbar />
+                <HelpCenter />
+                </SideBar>
             </div>
           ),
         },
+
+        {
+          path: "/pricingcandidate",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+                <PricingCandidate />
+                </SideBar>
+            </div>
+          ),
+        },
+      
+
         {
           path: "/applyjob",
           element: (
@@ -240,6 +264,8 @@ const Routes = (props) => {
             </div>
           ),
         },
+
+       
 
         // {
         //   path: "/jobprofile",
@@ -287,6 +313,19 @@ const Routes = (props) => {
             </div>
           ),
         },
+
+        {
+          path: "/user/bookmark",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+                <CandidateBookmark />
+              </SideBar>
+            </div>
+          ),
+        },
+
         {
           path: "/user/my-chat",
           element: (
@@ -375,6 +414,8 @@ const Routes = (props) => {
         </div>
       ),
     },
+
+ 
 
     {
       path: "/login",
