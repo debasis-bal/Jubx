@@ -6,7 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { FaHeart } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import LoginImg from "../../assets/images/LoginImage.jpg";
+import LoginImg from "../../assets/images/LoginImage.png";
+import { IconButton } from "@mui/material";
 
 import {
   BriefcaseBusiness,
