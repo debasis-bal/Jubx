@@ -23,7 +23,7 @@ const Feature = () => {
     {
       name: "Tailored Hiring Solutions",
       description:
-        "Customizable interview plans that fit your hiring needs, from junior roles to senior engineers.",
+        "Customizable interview plans that fit your hiring needs, from junior roles to senior roles",
     },
     {
       name: "Industry-Specific Expertise",
@@ -479,6 +479,7 @@ const Feature = () => {
                   .
                 </Label>
               </Field>
+              
             </div>
             <div className="mt-10">
               {showOTP ? (

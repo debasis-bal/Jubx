@@ -58,9 +58,9 @@ const Footer = () => {
             <div className="flex-1 mt-6 md:mt-4 sm:mr-10">
               <form
                 onSubmit={(e) => e.preventDefault()}
-                className="flex items-center gap-x-3 md:justify-end bg-red-300"
+                className="flex items-center gap-x-3 md:justify-end bg-white"
               >
-                <div className="relative">
+                <div className="relative bg-red-400 z-0">
                   <svg
                     className="w-6 h-6 text-gray-400 absolute left-3 inset-y-0 my-auto"
                     xmlns="http://www.w3.org/2000/svg"

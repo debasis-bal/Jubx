@@ -156,7 +156,7 @@ const SearchBarWithDropdown = (onDataReceived) => {
   });
   const handleSearch = async (filt) => {
     const filtersx = filt;
-     const queryParams = new URLSearchParams({
+      const queryParams = new URLSearchParams({
       page: 1,
 
       job_title: searchQuery,
@@ -207,7 +207,7 @@ const SearchBarWithDropdown = (onDataReceived) => {
         position: "relative",
       }}
     >
-      <div className="bg-blue-300 rounded-xl w-full flex flex-col justify-center items-center p-4">
+      <div className="bg-blue-100 rounded-xl w-full flex flex-col justify-center items-center p-4">
         <div
           style={{
             color: "white",

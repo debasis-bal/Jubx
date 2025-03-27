@@ -385,6 +385,7 @@ const UpdateJob = () => {
                   </div>
                 </div>
               </div>
+
               <div className=" ">
                 <label className="font-bold py-2">Salary Range</label>
 
@@ -414,6 +415,7 @@ const UpdateJob = () => {
                   </div>
                 </div>
               </div>
+              
               <div>
                 <div className="font-bold py-2">Work Mode</div>
                 <div

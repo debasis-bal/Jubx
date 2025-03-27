@@ -5,7 +5,7 @@ import companylogo from "../../assets/images/Sobha.png";
 import { IMAGE_PATH, PRIMARY_COLOR } from "../../constant";
 import { useNavigate, useLocation } from "react-router-dom";
 import Banner from "../../assets/images/banner_.8f9da40726d26082b3d3.png";
-import BgBanner from "../../assets/images/background_banner.png";
+import BgBanner from "../../assets/images/BANNER HORIZANTAL.png";
 
 import { SegmentedControl } from "../ui/segmented-control";
 import { Provider } from "../ui/provider";
@@ -28,8 +28,9 @@ import TimeAgo from "./TimeAgo";
 import { FaHeart } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import { toast, ToastContainer } from "react-toastify";
 
-import LoginImg from "../../assets/images/LoginImage.jpg";
+import LoginImg from "../../assets/images/LoginImage.avif";
 
 const JobList = () => {
   const availableFilters = filtersssss;
@@ -41,6 +42,7 @@ const JobList = () => {
   const [target, setTarget] = useState(false);
 
   const context = useContext(jubsContext);
+
   const [isOpen, setIsOpen] = useState(true);
 
   const { getJOBS, jobsx, totalJobs, addToBookmark, job } = context;
@@ -121,6 +123,7 @@ const JobList = () => {
     const arr = toggleElement(experience_level, element);
     setExperience_level(arr);
   };
+
   function toggleElement(array, element) {
     const index = array.indexOf(element);
 
@@ -134,6 +137,7 @@ const JobList = () => {
 
     return [...array]; // Make sure to return a new array to trigger re-render
   }
+
   const handleValuePrice = (val) => {
     setData((prevItem) => ({
       ...prevItem,
@@ -145,6 +149,7 @@ const JobList = () => {
     min_pay: 200000,
     max_pay: 2000000,
   });
+
   useEffect(() => {
     // getAssets({ page: currentPage });
     handleFilters({
@@ -280,15 +285,19 @@ const JobList = () => {
     console.log(jobsx);
     addToBookmark({ jub_id: jobsx.id, page: currentPage });
   };
-  const handleCheckLogin = () => {
+
+  const handleCheckLogin = (project) => {
     if (JSON.parse(localStorage.getItem("me"))) {
       console.log("User  ID:", JSON.parse(localStorage.getItem("me")).id);
-      addBookmark(job);
+      // console.log(job)
+      // console.log(project)
+      addBookmark(project);
     } else {
       console.log("User is not logged in");
       setShowLoginDialog(true);
     }
   };
+
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const handleClick = (path) => {
     // Add your click event logic here
@@ -298,61 +307,10 @@ const JobList = () => {
   };
   return (
     <div>
+      <ToastContainer position="top-center" />
+
       <div className="bg-white w-full max-w-7xl mx-auto p-4">
-        <div
-          style={{
-            height: "19vh",
-            backgroundImage: `url(${BgBanner})`,
-            display: "flex",
-            objectFit: "cover",
-            borderRadius: 10,
-
-            justifyContent: "space-between",
-            alignItems: "center",
-
-            // backgroundColor:"black",
-          }}
-        >
-          <img
-            src={Banner}
-            alt="Bannerd"
-            style={{
-              objectFit: "cover",
-              paddingLeft: 15,
-            }}
-            className="hidden md:flex  h-[25vh] "
-          />
-          <div
-            className="px-4   w-[100%] flex-col justify-center items-center"
-            // className="w-[100%] flex justify-center items-center"
-          >
-            <div className="flex px-0  justify-center items-center lg:justify-end lg:items-end flex-row ">
-              <h1 className="text-sm   lg:text-xl font-bold  text-white">
-                Explore
-              </h1>
-              <h1 className="text-sm   lg:text-xl mx-2 font-bold  text-white">
-                Limitless Job
-              </h1>
-              <h1 className="text-sm lg:text-xl font-bold  text-white">
-                Opportunities Today!
-              </h1>
-            </div>
-
-            <div className="flex flex-col  justify-center items-center lg:justify-end lg:items-end">
-              {/* <h1 style={{ color: "white" }} className="text-md mt-2 text-end">
-                +91 8884769695
-              </h1> */}
-
-              <h1
-                href="/contact"
-                style={{ color: "white", textDecorationColor: "white" }}
-                className="text-sm underline text-end"
-              >
-                https://jubs.in
-              </h1>
-            </div>
-          </div>
-        </div>
+       <img src={BgBanner} alt="" />
       </div>
 
       <div
@@ -1057,12 +1015,12 @@ const JobList = () => {
                             ) : null}
                           </div>
 
-                          <div >
-                           <button onClick={() => HandleClick(project.id)}>
-                           <h2 className="text-lg font-semibold">
-                              {project.job_title}
-                            </h2>
-                           </button>
+                          <div>
+                            <button onClick={() => HandleClick(project.id)}>
+                              <h2 className="text-lg font-semibold">
+                                {project.job_title}
+                              </h2>
+                            </button>
                           </div>
                           {/* <p className="text-sm text-gray-600">Sikka Realtors</p> */}
                         </div>
@@ -1075,7 +1033,7 @@ const JobList = () => {
                               </button>
                             </div>
                           ) : (
-                            <div onClick={() => handleCheckLogin()}>
+                            <div onClick={() => handleCheckLogin(project)}>
                               <button>
                                 <FaRegHeart size={22} />
                               </button>
@@ -1143,7 +1101,7 @@ const JobList = () => {
 
       {showLoginDialog && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 "
+          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
           onClick={() => setShowLoginDialog(false)}
         >
           <div

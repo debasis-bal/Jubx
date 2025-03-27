@@ -6,7 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { FaHeart } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import LoginImg from "../../assets/images/LoginImage.jpg";
+import LoginImg from "../../assets/images/LoginImage.avif";
+import { IconButton } from "@mui/material";
 
 import {
   BriefcaseBusiness,
@@ -38,7 +39,7 @@ import "react-toastify/dist/ReactToastify.css";
 const JobDetails = () => {
   const context = useContext(jubsContext);
 
-  const { getJobById, job, deleteBookmark, addToBookmark } = context;
+  const { getJobById, job,addToBookmark } = context;
 
   const [selectedDetail, setSelectedDetail] = useState(null);
 
@@ -95,6 +96,7 @@ const JobDetails = () => {
   const handleCheckLogin = () => {
     if (JSON.parse(localStorage.getItem("me"))) {
       console.log("User  ID:", JSON.parse(localStorage.getItem("me")).id);
+      console.log(job)
       addBookmark(job);
     } else {
       console.log("User is not logged in");
@@ -167,18 +169,15 @@ const JobDetails = () => {
                             </button>
                           </div>
                         ) : (
-                          <div
-                            onClick={() => handleCheckLogin()}
-
-                            // onClick={() => {
-                            //   // setShowLoginDialog(true);
-                            //   // addBookmark(job);
-                            //   handleCheckLogin()
-                            // }}
-                          >
-                            <button>
+                          <div>
+                            <IconButton
+                              onClick={() => handleCheckLogin()}
+                              size="small"
+                              type="submit"
+                              edge="start"
+                            >
                               <FaRegHeart size={22} />
-                            </button>
+                            </IconButton>
                           </div>
                         )}
                       </div>
@@ -897,7 +896,7 @@ const JobDetails = () => {
 
       {showLoginDialog && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50"
+          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
           onClick={() => setShowLoginDialog(false)}
         >
           <div
@@ -911,35 +910,30 @@ const JobDetails = () => {
               <X size={24} />
             </button>
 
-            <div className="hidden md:block w-1/2">
+            <div className="hidden md:block w-2/2">
               <img
                 src={LoginImg}
                 alt="Login"
-                className="w-full h-[50vh] object-cover"
+                className="w-full h-[30vh] object-cover"
               />
             </div>
 
             <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
-              <h2 className="text-xl font-semibold mb-4">
-                Sign in for a personalized and seamless rental experience.
-              </h2>
+              <h1 className="text-xl font-semibold mb-4">
+                {" "}
+                Secure Login to Your Account
+              </h1>
+              <p className="text-sm mb-4">
+                {/* Sign in for a personalized and seamless rental experience. */}
+                Sign in to explore job opportunities, manage applications, and
+                stay updated on the latest openings tailored for you.
+              </p>
 
               <button
                 onClick={() => handleClick("/login-Bookmark")}
                 className="w-full mt-4 p-3 rounded-full bg-gray-300 text-gray-500 font-semibold"
               >
                 Login
-              </button>
-
-              <div className="flex items-center my-4">
-                <hr className="flex-grow border-gray-300" />
-                <span className="mx-3 text-gray-500">Or</span>
-                <hr className="flex-grow border-gray-300" />
-              </div>
-
-              <button className="w-full flex items-center justify-center p-3 border rounded-full text-gray-700 hover:bg-gray-100">
-                <FcGoogle size={24} className="mr-2" />
-                Sign in with Google
               </button>
             </div>
           </div>

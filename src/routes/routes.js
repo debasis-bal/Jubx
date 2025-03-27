@@ -35,6 +35,7 @@ import ApplicationForm from "../components/JobDetailsCard/ApplyForm";
 import AllMessages from "../components/Dashboard/AllMessages";
 import CandidateBookmark from "../components/Bookmark/CandidateBookmark";
 import PricingCandidate from "../components/PricingCandidate";
+import ResumeBuilder from "../components/Hompage/ResumeBuilder";
  const Routes = (props) => {
   const { token } = useAuth();
 
@@ -180,6 +181,17 @@ import PricingCandidate from "../components/PricingCandidate";
         <div>
           <Navbar />
           <BookDemo />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/resumecreate",
+      element: (
+        <div>
+          <Navbar />
+          <ResumeBuilder />
           <Footer />
         </div>
       ),

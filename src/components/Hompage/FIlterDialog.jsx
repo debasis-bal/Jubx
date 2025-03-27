@@ -122,7 +122,7 @@ const FilterDialogx = ({ onClose }) => {
         work_mode: work_mode,
         experience_level: experience_level,
         city: citys,
-        state: states,
+        state: states, 
         job_title: "",
 
         min_pay: data.min_pay,
