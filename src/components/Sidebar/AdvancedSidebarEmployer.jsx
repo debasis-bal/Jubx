@@ -265,7 +265,7 @@ function AdvancedSidebarEmployer() {
         variant="small"
         className="mt-5 font-medium text-gray-500 flex justify-center"
       >
-        mt v2.1.2
+        mt v2.1
       </Typography>
     </Card>
   );

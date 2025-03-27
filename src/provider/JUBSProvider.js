@@ -67,7 +67,7 @@ const JubsState = (propsx) => {
 
           setTotalJobs(json.total);
 
-          console.log(parsedData);
+          // console.log(parsedData);
         } else {
           setJobs([]);
           setTotalJobs(0);
@@ -149,7 +149,7 @@ const JubsState = (propsx) => {
 
           setTotalJobs(json.total);
 
-          console.log(parsedData);
+          // console.log(parsedData);
         } else {
           setJobs([]);
           setTotalJobs(0);
@@ -485,7 +485,7 @@ const JubsState = (propsx) => {
 
     // console.log("xxxxxxxxxxxxxxx")
 
-    console.log(data);
+    // console.log(data);
     try {
       const response = await fetch(`${BASE_URL}/jubs/create`, {
         method: "POST",

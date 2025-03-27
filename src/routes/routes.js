@@ -38,7 +38,9 @@ import PricingCandidate from "../components/PricingCandidate";
 import AppliedCandidates from "../components/JUBS/AppliedCandidates";
 import PricingCompany from "../components/PricingCompany";
 import AllInterviewers from "../components/Profile/Interviewer/AllInterviewers";
-const Routes = (props) => {
+ 
+import ResumeBuilder from "../components/Hompage/ResumeBuilder";
+ const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
@@ -183,6 +185,17 @@ const Routes = (props) => {
         <div>
           <Navbar />
           <BookDemo />
+          <Footer />
+        </div>
+      ),
+    },
+
+    {
+      path: "/resumecreate",
+      element: (
+        <div>
+          <Navbar />
+          <ResumeBuilder />
           <Footer />
         </div>
       ),

@@ -71,7 +71,7 @@ const CreateJob = () => {
     }));
   };
 
-  const handleCreateJob = async () => {
+  const  handleCreateJob = async () => {
     try {
       // await addJub({
       //   data: data,
@@ -82,10 +82,8 @@ const CreateJob = () => {
       // Check for errors
       if (errors.length === 0) {
         toast.success("Validation successful!");
-
-        await addJub({
-          data: data,
-        });
+ 
+        await addJub({data: data});
       } else {
         errors.map((error, index) => {
           toast.error(error);
@@ -125,7 +123,7 @@ const CreateJob = () => {
     { id: 10, value: "", name: "Manager CRM", like: "200+ jobs" },
     { id: 11, value: "", name: "Operations Head", like: "300+ jobs" },
     { id: 12, value: "", name: "Digital Marketing", like: "500+ jobs" },
-    
+
     {
       id: 13,
       value: "",
@@ -145,8 +143,7 @@ const CreateJob = () => {
     { id: 19, value: "", name: "Operation Head", like: "100+ jobs" },
     { id: 20, value: "", name: "Chief Operations Officer", like: "200+ jobs" },
     { id: 21, value: "", name: "Manager", like: "100 jobs" },
-    { id: 22, value: "", name: "Civil Engineerimg", like: "100 jobs" },
-
+    { id: 22, value: "", name: "Civil Engineers", like: "100 jobs" },
   ];
 
   const handleDataReceived = (data) => {
@@ -156,6 +153,7 @@ const CreateJob = () => {
       console.log("Data in ParentComponentxx:", data);
     }
   };
+  
   function generateSlug(text) {
     return text
       .toLowerCase() // Convert text to lowercase
@@ -368,8 +366,6 @@ const CreateJob = () => {
                 </div>
               </div>
 
-         
-         
               <div>
                 <div className="font-bold py-2">Employement Type</div>
                 <div
@@ -412,7 +408,6 @@ const CreateJob = () => {
                   ))}
                 </div>
               </div>
-
               Job Type
               <div className="flex flex-row gap-4">
                 <div className="w-full gap-2">
@@ -485,7 +480,6 @@ const CreateJob = () => {
                   />
                 </div>
               </div>
-
               <div className=" ">
                 <label className="font-bold py-2">Job Description</label>
                 <div>
@@ -498,7 +492,6 @@ const CreateJob = () => {
                   ></textarea>
                 </div>
               </div>
-
               <div className=" ">
                 <label className="font-bold py-2">Job Benifits</label>
                 <div>
@@ -511,7 +504,6 @@ const CreateJob = () => {
                   ></textarea>
                 </div>
               </div>
-
               <div style={{ flex: 1, marginRight: "10px" }}>
                 <label className="font-bold py-2">Required Skills</label>
 
@@ -562,7 +554,6 @@ const CreateJob = () => {
                   }))}
                 />
               </div>
-
               <div className=" ">
                 <label className="font-bold py-2"> Official Notification</label>
 
@@ -580,7 +571,6 @@ const CreateJob = () => {
                   onDataReceived={handleDataReceived}
                 />
               </div>
-
               <div className="">
                 <div className="border-none border-gray-900/10">
                   <h2 className="text-base/7 font-semibold text-gray-900">
@@ -680,7 +670,6 @@ const CreateJob = () => {
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>

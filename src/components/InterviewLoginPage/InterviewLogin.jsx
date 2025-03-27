@@ -16,7 +16,7 @@ const Content = () => {
           fontSize:"26px",
           fontWeight:"bold",
           marginBottom:"10px"
-        }}>Become an Interview Engineer</h1>
+        }}>Become an Interview Specialist</h1>
         <p style={{
           marginBottom:"10px"
         }}>Get instantly paid for every interview that you take & offer more services to candidates</p>

@@ -96,12 +96,12 @@ const Hompage = () => {
     max_pay: 20000000,
   }).toString();
 
-  const handleCivilEngineerimg = new URLSearchParams({
+  const handleCivilEngineering = new URLSearchParams({
     page: 1,
 
     job_title: "",
     page: 1,
-    category: ["Civil Engineerimg"],
+    category: ["Civil Engineering"],
     emp_type: [],
     work_mode: [],
     experience_level: [],
@@ -135,7 +135,7 @@ const Hompage = () => {
     },
     {
       id: 5,
-      search: handleCivilEngineerimg,
+      search: handleCivilEngineering,
       image: IMG5,
     },
   ];

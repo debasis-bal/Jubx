@@ -18,6 +18,7 @@ import {
   CalendarClock,
   ChevronRight,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Navbarx = () => {
   
@@ -52,7 +53,7 @@ const Navbarx = () => {
           title: "AI Resume Builder",
           desc: "A tool that helps candidates create professional resumes optimized for ATS (Applicant Tracking Systems)",
           icon: <NotepadTextDashed />,
-          path: "/",
+          path: "/resumecreate",
         },
         {
           title: "Mock Interviews",
@@ -272,6 +273,7 @@ const Navbarx = () => {
       // navs: dropdownNavs,
     },
   ];
+  let navigate = useNavigate();
 
   useEffect(() => {
     document.onclick = (e) => {
@@ -318,6 +320,13 @@ const Navbarx = () => {
         setDrapdownState({ isActive: false, idx: null });
     };
   }, []);
+
+  const handleClick1 = (path) => {
+    // Add your click event logic here
+    // getAvailableFilters();
+
+    navigate(path);
+  };
   return (
     <>
       <nav
@@ -505,7 +514,14 @@ const Navbarx = () => {
                                           }}
                                           className="text-gray  duration-200 group-hover:text-indigo-600 text-sm font-medium "
                                         >
-                                          {navItem.title}
+                                          <button
+                                            onClick={() =>
+                                              handleClick1("/resumecreate")
+                                            }
+                                          >
+                                            {" "}
+                                            {navItem.title}
+                                          </button>
                                         </span>
                                         <p className="text-xs text-gray-600 group-hover:text-gray-800  hover:cursor-default">
                                           {navItem.desc}
