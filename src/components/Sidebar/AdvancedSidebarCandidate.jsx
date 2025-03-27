@@ -14,14 +14,14 @@ import {
 } from "@heroicons/react/24/outline";
 
 import {
-  PencilRuler,
+  LaptopMinimalCheck,
   UserRound,
   Heart,
   Wallet,
   MessageCircle,
   Bell,
   LayoutDashboard,
-  Building2,
+  FileCheck2,
 } from "lucide-react";
 
 // import Logo from "../../assets/images/only-n-white.png";
@@ -255,6 +255,13 @@ function AdvancedSidebarCandidate() {
     navigate(path);
   };
 
+  // { title: "My Account", path: "/user/my-account" },
+  // { title: "My Bookmarks", path: "/user/my-bookmarks" },
+  // { title: "My Plan", path: "/user/my-plan" },
+  // { title: "My Applications", path: "/user/my-applications" },
+  // { title: "My Chat", path: "/user/my-chat" },
+  // { title: "My Notifications", path: "/user/my-notifications" },
+
   const LIST_ITEM_STYLES =
     "select-none hover:bg-gray-100 focus:bg-gray-100 active:bg-gray-100 hover:text-gray-900 focus:text-gray-900 active:text-gray-900 data-[selected=true]:text-gray-900";
 
@@ -351,7 +358,7 @@ function AdvancedSidebarCandidate() {
           My Account
         </ListItem>
         <ListItem
-          onClick={() => handleClick("/user/bookmark")}
+          onClick={() => handleClick("/user/my-bookmarks")}
           className={LIST_ITEM_STYLES}
         >
           <ListItemPrefix>
@@ -360,7 +367,7 @@ function AdvancedSidebarCandidate() {
           My Bookmarks
         </ListItem>
         <ListItem
-          onClick={() => handleClick("/pricingcandidate")}
+          onClick={() => handleClick("/user/my-plan")}
           className={LIST_ITEM_STYLES}
         >
           <ListItemPrefix>
@@ -368,6 +375,27 @@ function AdvancedSidebarCandidate() {
           </ListItemPrefix>
           My Plan
         </ListItem>
+
+        <ListItem
+          onClick={() => handleClick("/user/my-applications")}
+          className={LIST_ITEM_STYLES}
+        >
+          <ListItemPrefix>
+            <FileCheck2 className="h-5 w-5" />
+          </ListItemPrefix>
+          My Applications
+        </ListItem>
+
+        <ListItem
+          onClick={() => handleClick("/user/my-interviewers")}
+          className={LIST_ITEM_STYLES}
+        >
+          <ListItemPrefix>
+            <LaptopMinimalCheck className="h-5 w-5" />
+          </ListItemPrefix>
+          All Interviewers
+        </ListItem>
+
         <ListItem
           onClick={() => handleClick("/user/my-chat")}
           className={LIST_ITEM_STYLES}
@@ -377,7 +405,11 @@ function AdvancedSidebarCandidate() {
           </ListItemPrefix>
           My Chat
         </ListItem>
-        <ListItem className={LIST_ITEM_STYLES}>
+
+        <ListItem
+          onClick={() => handleClick("/user/my-notifications")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <Bell className="h-5 w-5" />
           </ListItemPrefix>

@@ -1,63 +1,25 @@
-import React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import Men1 from "../../assets/images/interviewImg.jpeg";
-import Men2 from "../../assets/images/men2.jpg"
-import Men3 from "../../assets/images/men3.jpg"
-import Men4 from "../../assets/images/men4.jpg"
-import Women1 from "../../assets/images/women1.jpg"
+
 import { Star } from "lucide-react";
+import adminContext from "../../context/AdminContext/AdminContext";
+import { BASE_URL, IMAGE_PATH } from "../../constant";
 
 const SlickSlider = (props) => {
-  const DetailList = [
-    {
-      cover_image: Men1,
-      Name: "Rahul Swain",
-      Rating: "4.5",
-      Company: "Paytm",
-      Role: "Senior Software Engineer",
-    },
-    {
-      cover_image: Men2,
-      Name: "Kajal Kaushik",
-      Rating: "4.70",
-      Company: "Infosys",
-      Role: "Senior Software Engineer",
-    },
-    {
-      cover_image: Men3,
-      Name: "Sumit Nayak",
-      Rating: "4.2",
-      Company: "Accenture",
-      Role: "Front-end Developer",
-    },
-    {
-      cover_image: Women1,
-      Name: "Riya Nayak",
-      Rating: "4.0",
-      Company: "TCS",
-      Role: "Senior Software Engineer",
-    },
-    {
-      cover_image: Men4,
-      Name: "Amresh Parida",
-      Rating: "4.6",
-      Company: "Infosys",
-      Role: "Senior Software Engineer",
-    },
-    {
-      cover_image: Men2,
-      Name: "Sarbeswor Das",
-      Rating: "3.5",
-      Company: "Wipro",
-      Role: "Junior Software Engineer",
-    },
-  
-  ];
+  const context = useContext(adminContext);
+  const [isExpanded2, setIsExpanded2] = useState(false);
 
-  const detailList = props.listData;
+  const { featuredInterviewers, getFeaturedInterviewers } = context;
 
+  useEffect(() => {
+    getFeaturedInterviewers();
+  }, []);
+
+ 
+
+ 
   var settings = {
     //dots: true,
     infinite: false,
@@ -92,6 +54,7 @@ const SlickSlider = (props) => {
       },
     ],
   };
+
   return (
     <div
       className="w-full max-w-7xl mx-auto mt-10 mb-10"
@@ -99,102 +62,118 @@ const SlickSlider = (props) => {
         width: "100%",
       }}
     >
-      <Slider {...settings}>
-        {DetailList.map((project, index) => (
-          <div
-            style={{
-              padding: "5px",
-              margin: "0px 10px",
-              display: "flex",
-              flexDirection: "column",
-              //width:"20vw"
-            }}
-            // onClick={() => HandleClick(project.slug)}
-            key={index}
-          >
+      {featuredInterviewers && featuredInterviewers.length > 0 ? (
+        <Slider {...settings}>
+          {featuredInterviewers.map((interviewer, index) => (
             <div
               style={{
-                marginTop: "20px",
-                marginRight: "10px",
+                padding: "5px",
+                margin: "0px 10px",
+                display: "flex",
+                flexDirection: "column",
+                //width:"20vw"
               }}
+              // onClick={() => HandleClick(project.slug)}
+              key={index}
             >
               <div
                 style={{
-                  position: "relative",
+                  marginTop: "20px",
+                  marginRight: "10px",
                 }}
               >
                 <div
                   style={{
-                    height: "auto",
+                    position: "relative",
                   }}
                 >
-                  <img
+                  <div
                     style={{
-                      borderRadius: "10px",
-                      objectFit: "cover",
-                      height: "300px",
-                      width: "100%",
-                    }}
-                    src={project.cover_image}
-                  />
-                </div>
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: "10px",
-                    left: "10px",
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: "5px",
-                    border: "2px solid black",
-                    borderRadius: "5px",
-                    backgroundColor: "rgba(0, 0, 0, 0.6)",
-                    padding: "5px",
-                    color: "white",
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: "18px",
-                      margin: 0,
+                      height: "auto",
                     }}
                   >
-                    {project.Rating}
-                  </h1>
-                  <Star
+                    {interviewer.image !== "" ? (
+                      <img
+                        style={{
+                          borderRadius: "10px",
+                          objectFit: "cover",
+                          height: "300px",
+                          width: "100%",
+                        }}
+                        src={
+                          IMAGE_PATH +
+                          interviewer.image
+                        }
+                      />
+                    ) : null}
+                  </div>
+                  <div
                     style={{
-                      fontSize: "14px",
-                      color: "yellow",
+                      position: "absolute",
+                      bottom: "10px",
+                      left: "10px",
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: "5px",
+                      border: "2px solid black",
+                      borderRadius: "5px",
+                      backgroundColor: "rgba(0, 0, 0, 0.6)",
+                      padding: "5px",
+                      color: "white",
                     }}
-                  />
+                  >
+                    <h1
+                      style={{
+                        fontSize: "18px",
+                        margin: 0,
+                      }}
+                    >
+                      4.8
+                    </h1>
+                    <Star
+                      style={{
+                        fontSize: "14px",
+                        color: "yellow",
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <h1
+                    style={{
+                      backgroundColor: "transparent",
+                      color: "black",
+                      marginTop: "2px",
+                      fontSize: 16,
+                      fontWeight:"bold"
+                    }}
+                  >
+                    {interviewer.name}
+                  </h1>
+                  <h1
+                    style={{
+                      color: "black",
+                      fontSize: 16,
+                    }}
+                  >
+                    {interviewer.position} 
+                  </h1>
+                  <h1
+                    style={{
+                      color: "black",
+                      fontSize: 16,
+                    }}
+                  >
+                    {interviewer.company}
+                  </h1>
                 </div>
               </div>
-
-              <div>
-                <h1
-                  style={{
-                    backgroundColor: "transparent",
-                    color: "black",
-                    marginTop: "2px",
-                    fontSize: 16,
-                  }}
-                >
-                  {project.Name}
-                </h1>
-                <h1
-                  style={{
-                    color: "black",
-                    fontSize: 16,
-                  }}
-                >
-                  {project.Company},{project.Role}
-                </h1>
-              </div>
             </div>
-          </div>
-        ))}
-      </Slider>
+          ))}
+        </Slider>
+      ) : null}
     </div>
   );
 };

@@ -1,21 +1,56 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Avatar,
- 
-} from "@material-tailwind/react";
+import { Avatar } from "@material-tailwind/react";
 import { IMAGE_PATH } from "../constant";
- 
+
 const AvatarMenue = () => {
   const [state, setState] = useState(false);
   const profileRef = useRef(null);
 
-  const navigationCandidate = [
+  const [navigationRoutes, setNavigationRoutes] = useState([]);
+
+  const userRoute = [
+    { title: "My Account", path: "/user/my-account" },
+    { title: "My Bookmarks", path: "/user/my-bookmarks" },
+    { title: "My Plan", path: "/user/my-plan" },
+    { title: "My Applications", path: "/user/my-applications" },
+    { title: "My Interviewers", path: "/user/my-interviewers" },
+    { title: "My Chat", path: "/user/my-chat" },
+    { title: "My Notifications", path: "/user/my-notifications" },
+  ];
+
+  const employerRoute = [
+    { title: "My Account", path: "/user/my-account" },
+    { title: "My Jobs", path: "/user/my-jobs" },
+    { title: "My Plan", path: "/user/my-plan-employer" },
+    { title: "My Applications", path: "/user/my-applications" },
+    { title: "My Interviewers", path: "/user/my-interviewers" },
+
+    { title: "My Chat", path: "/user/my-chat" },
+    { title: "My Notifications", path: "/user/my-notifications" },
+  ];
+
+  const interviewerRoute = [
     { title: "My Account", path: "/user/my-account" },
     // { title: "My Account", path: "/alltable" },
     { title: "My Bookmarks", path: "/user/my-bookmarks" },
     { title: "My Plan", path: "/user/my-plan" },
     { title: "Chat", path: "/user/chat" },
   ];
+
+  useEffect(() => {
+    updateRoute();
+  }, []);
+
+  const updateRoute = () => {
+    const data = JSON.parse(localStorage.getItem("me"));
+    if (data.is_manager === 0) {
+      setNavigationRoutes(userRoute);
+    } else if (data.is_manager === 1) {
+      setNavigationRoutes(employerRoute);
+    } else {
+      setNavigationRoutes(interviewerRoute);
+    }
+  };
 
   useEffect(() => {
     const handleDropDown = (e) => {
@@ -47,6 +82,7 @@ const AvatarMenue = () => {
               src={IMAGE_PATH + JSON.parse(localStorage.getItem("me")).image}
               alt="avatar"
               variant="rounded"
+              className="rounded-full w-full h-full"
             />
           ) : (
             <img
@@ -63,7 +99,7 @@ const AvatarMenue = () => {
           state ? "" : "lg:hidden sm:hidden md:hidden"
         }`}
       >
-        {navigationCandidate.map((item, idx) => (
+        {navigationRoutes.map((item, idx) => (
           <li key={idx}>
             <a
               className="block text-gray-600 hover:text-gray-900 lg:hover:bg-gray-50 lg:p-3"

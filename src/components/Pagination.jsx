@@ -1,5 +1,5 @@
 import React from "react";
-import { PRIMARY_COLOR } from "../../constant";
+import { PRIMARY_COLOR } from "../constant";
 
 const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   const getPageNumbers = () => {

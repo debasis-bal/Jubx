@@ -3,7 +3,9 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import messageContext from "../../context/MessageContext/MessageContext";
 import { CiSearch } from "react-icons/ci";
 import { IMAGE_PATH } from "../../constant";
+
 import ErrorImage from "../../../src/assets/images/error.png"; // Path to your image file
+
 import { IoMdArrowRoundBack } from "react-icons/io";
 
 import { WEBSOCKET_URL } from "../../constant";
@@ -177,6 +179,11 @@ const AllMessages = () => {
     }
   }, []);
 
+  const handleErrorImage = (event) => {
+    event.target.src = {ErrorImage}; // Provide a fallback error image
+    event.target.onerror = null; // Prevent infinite loop in case the fallback image also fails
+  };
+
   return (
     <div
       style={{
@@ -287,16 +294,14 @@ const AllMessages = () => {
                       border: ".5px solid rgb(194, 190, 190)",
                     }}
                     src={
-                      item.manager_id === me.id && item.agent_image !== ""
+                      item.manager_id === me.id
                         ? IMAGE_PATH + item.agent_image
                         : IMAGE_PATH + item.manager_image
                     }
-                    // src={
-                    //   item.image !== "" ? IMAGE_PATH + item.image : UserImage
-                    // }
+                   
                     alt="error"
 
-                    // onError={handleErrorImage}
+                    //onError={handleErrorImage}
                   />
                 </div>
                 <div
@@ -356,8 +361,7 @@ const AllMessages = () => {
                         overflow: "hidden",
                       }}
                     >
-                      {item.last_msg === ""
-                        ? "Say Hii"
+                      {item.last_msg ===null ? "Say Hii"
                         : item.last_msg.slice(0, 40) +
                           (item.last_msg.length > 40 ? "..." : "")}
                     </div>

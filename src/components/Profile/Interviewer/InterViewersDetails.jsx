@@ -31,6 +31,7 @@ const InterViewerDetails = () => {
   const { UpdateInterviewer } = context;
 
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [isExpanded2, setIsExpanded2] = useState(false);
 
   const props = {
     name: "file",
@@ -709,12 +710,26 @@ const InterViewerDetails = () => {
                   </Button>
                 </div>
               </div>
-              <Typography
-                variant="small"
-                className="font-normal text-gray-600 mt-6"
+
+              <p
+                className="whitespace-pre-line font-normal text-gray-600 mt-6"
+               
               >
-                {JSON.parse(localStorage.getItem("me")).about}
-              </Typography>
+                {isExpanded2
+                  ? JSON.parse(localStorage.getItem("me")).about
+                  : JSON.parse(localStorage.getItem("me")).about.slice(0, 400) +
+                    (JSON.parse(localStorage.getItem("me")).about.length > 400 ? "..." : "")}
+                {JSON.parse(localStorage.getItem("me")).about.length > 400 && (
+                  <button
+                    onClick={() => setIsExpanded2(!isExpanded2)}
+                    className="text-blue-500 hover:underline ml-2"
+                  >
+                    {isExpanded2 ? "Show Less" : "Show More"}
+                  </button>
+                )}
+              </p>
+              
+            
             </CardBody>
           </Card>
         </section>

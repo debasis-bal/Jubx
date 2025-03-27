@@ -43,6 +43,8 @@ import { MdOutlineCancel } from "react-icons/md";
 const CandidateDetails = () => {
   const [activeTab, setActivetab] = useState("Personal Details");
   const context = useContext(adminContext);
+  const [isExpanded2, setIsExpanded2] = useState(false);
+
   const { UpdateUser } = context;
 
   const tabItems = [
@@ -737,12 +739,22 @@ const CandidateDetails = () => {
                   </Button>
                 </div>
               </div>
-              <Typography
-                variant="small"
-                className="font-normal text-gray-600 mt-6"
-              >
-                {JSON.parse(localStorage.getItem("me")).about}
-              </Typography>
+              <p className="whitespace-pre-line font-normal text-gray-600 mt-6">
+                {isExpanded2
+                  ? JSON.parse(localStorage.getItem("me")).about
+                  : JSON.parse(localStorage.getItem("me")).about.slice(0, 400) +
+                    (JSON.parse(localStorage.getItem("me")).about.length > 400
+                      ? "..."
+                      : "")}
+                {JSON.parse(localStorage.getItem("me")).about.length > 400 && (
+                  <button
+                    onClick={() => setIsExpanded2(!isExpanded2)}
+                    className="text-blue-500 hover:underline ml-2"
+                  >
+                    {isExpanded2 ? "Show Less" : "Show More"}
+                  </button>
+                )}
+              </p>
             </CardBody>
           </Card>
         </section>
@@ -1455,7 +1467,6 @@ const CandidateDetails = () => {
                                         color: "white",
                                         display: "flex",
                                         flexDirection: "row",
-
                                         borderRadius: "8px",
                                         marginBottom: 15,
                                         border: "1px solid #ccc",

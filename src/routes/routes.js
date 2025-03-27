@@ -35,7 +35,10 @@ import ApplicationForm from "../components/JobDetailsCard/ApplyForm";
 import AllMessages from "../components/Dashboard/AllMessages";
 import CandidateBookmark from "../components/Bookmark/CandidateBookmark";
 import PricingCandidate from "../components/PricingCandidate";
- const Routes = (props) => {
+import AppliedCandidates from "../components/JUBS/AppliedCandidates";
+import PricingCompany from "../components/PricingCompany";
+import AllInterviewers from "../components/Profile/Interviewer/AllInterviewers";
+const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
@@ -227,8 +230,6 @@ import PricingCandidate from "../components/PricingCandidate";
           element: <Login1 />,
         },
 
-       
-
         {
           path: "/help-center",
           element: (
@@ -236,26 +237,13 @@ import PricingCandidate from "../components/PricingCandidate";
               <SideBar>
                 <Navbar />
                 <HelpCenter />
-                </SideBar>
+              </SideBar>
             </div>
           ),
         },
 
         {
-          path: "/pricingcandidate",
-          element: (
-            <div>
-              <SideBar>
-                <Navbar />
-                <PricingCandidate />
-                </SideBar>
-            </div>
-          ),
-        },
-      
-
-        {
-          path: "/applyjob",
+          path: "/apply-job",
           element: (
             <div>
               <Navbar />
@@ -265,7 +253,17 @@ import PricingCandidate from "../components/PricingCandidate";
           ),
         },
 
-       
+        {
+          path: "/user/my-interviewers",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+                <AllInterviewers />
+              </SideBar>
+            </div>
+          ),
+        },
 
         // {
         //   path: "/jobprofile",
@@ -315,12 +313,34 @@ import PricingCandidate from "../components/PricingCandidate";
         },
 
         {
-          path: "/user/bookmark",
+          path: "/user/my-bookmarks",
           element: (
             <div>
               <SideBar>
                 <Navbar />
                 <CandidateBookmark />
+              </SideBar>
+            </div>
+          ),
+        },
+        {
+          path: "/user/my-plan",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+                <PricingCandidate />
+              </SideBar>
+            </div>
+          ),
+        },
+        {
+          path: "/user/my-plan-employer",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+                <PricingCompany />
               </SideBar>
             </div>
           ),
@@ -333,6 +353,27 @@ import PricingCandidate from "../components/PricingCandidate";
               <SideBar>
                 <Navbar />
                 <AllMessages />
+              </SideBar>
+            </div>
+          ),
+        },
+        {
+          path: "/user/my-notifications",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+              </SideBar>
+            </div>
+          ),
+        },
+        {
+          path: "/user/my-applications",
+          element: (
+            <div>
+              <SideBar>
+                <Navbar />
+                <AppliedCandidates />
               </SideBar>
             </div>
           ),
@@ -414,8 +455,6 @@ import PricingCandidate from "../components/PricingCandidate";
         </div>
       ),
     },
-
- 
 
     {
       path: "/login",

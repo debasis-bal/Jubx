@@ -21,7 +21,7 @@ const NotFoundPage = () => {
       ),
       title: "Resources",
       desc: "Your one stop destination for all your real estate job hunt needs",
-      href: "/",
+      href: "/contact-us",
     },
   
     {
@@ -42,8 +42,8 @@ const NotFoundPage = () => {
         </svg>
       ),
       title: "Support",
-      desc: "Feeling lost? We are around the corner.",
-      href: "/",
+      desc: "Feeling lost? Help is around the corner.",
+      href: "/contact-us",
     },
     {
       icon: (
@@ -63,7 +63,7 @@ const NotFoundPage = () => {
         </svg>
       ),
       title: "Go to Homepage",
-      desc: "Real estate made easy with Homznoffiz",
+      desc: "Real estate made easy with JUBS",
       href: "/",
     },
   ];

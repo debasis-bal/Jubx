@@ -23,7 +23,7 @@ import { IoDocumentTextOutline } from "react-icons/io5";
 import { IoChevronUpOutline, IoChevronDownOutline } from "react-icons/io5";
 import filtersssss from "../../assets/filters.json";
 import { Slider } from "../ui/slider";
-import Pagination from "./Pagination";
+import Pagination from "../Pagination";
 import TimeAgo from "./TimeAgo";
 import { FaHeart } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
@@ -36,6 +36,7 @@ const JobList = () => {
 
   const navigate = useNavigate();
   const searchQuery = useLocation();
+  
   const queryParams = new URLSearchParams(searchQuery.search);
 
   const [target, setTarget] = useState(false);

@@ -1,17 +1,35 @@
 // src/components/ApplicationForm.jsx
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useContext } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import SelectResumeDialog from "./SelectResumeDialog";
+import { BASE_URL } from "../../constant";
+import jubsContext from "../../context/JUBSContext/JUBSContext";
+import { useNavigate, useLocation } from "react-router-dom";
+
 function ApplicationForm({ onBack }) {
+  const searchQuery = useLocation();
+
+  const queryParams = new URLSearchParams(searchQuery.search);
+
+  const context = useContext(jubsContext);
+  const { applyJub, getJobById, job } = context;
+
   const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    resume: null,
-    linkedIn: "",
+    name: JSON.parse(localStorage.getItem("me")).name,
+    email: JSON.parse(localStorage.getItem("me")).email,
+    phone: JSON.parse(localStorage.getItem("me")).phone,
+    docs: null,
+    linkedin: "",
     portfolio: "",
   });
+
+  useEffect(() => {
+    getJobById({
+      id: queryParams.get("job_id") ? queryParams.get("job_id") : 1,
+    });
+  }, []);
+
   const navigate = useNavigate();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,14 +37,8 @@ function ApplicationForm({ onBack }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    console.log("Form submitted:", formData);
+    handleApplyJob();
     setIsSubmitting(false);
-    toast.success("Job details submitted successfully!");
-    setTimeout(() => {
-      navigate(-1);  
-    }, 2000);
   };
 
   const handleInputChange = (e) => {
@@ -38,13 +50,122 @@ function ApplicationForm({ onBack }) {
   };
 
   const handleFileChange = (e) => {
-    const { name } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: e.target.files[0],
-    }));
-  };  
+    console.log(e.target.files);
+    // const { name } = e.target;
+    // setFormData((prev) => ({
+    //   ...prev,
+    //   [name]: e.target.files[0],
+    // }));
+  };
 
+  const [docsx, setDocsx] = useState([]);
+  // const [docs, setDocs] = useState([]); // Assuming you need this for extracted docs
+
+  // useEffect to update docs when docsx changes
+  useEffect(() => {
+    if (docsx.length > 0) {
+      const extractedDocs = docsx.map((item) => item.document).filter(Boolean);
+
+      setFormData((prevItem) => ({
+        ...prevItem,
+        docs: extractedDocs,
+      }));
+    } else {
+      setFormData((prevItem) => ({
+        ...prevItem,
+        docs: null,
+      }));
+    }
+  }, [docsx]);
+
+  const handleFilters = async (filtersx) => {
+    if (filtersx?.docs?.length > 0) {
+      setDocsx(filtersx.docs); // Update docsx, which triggers useEffect
+    }
+  };
+
+  const handleUpload = async (selectedFiles) => {
+    try {
+      if (selectedFiles.length > 0) {
+        const formData = new FormData();
+
+        for (let i = 0; i < selectedFiles.length; i++) {
+          formData.append("profilex", selectedFiles[i]);
+        }
+
+        const queryParams = { folderName: "default" };
+
+        const response = await fetch(
+          `${BASE_URL}/uploadx?${new URLSearchParams(queryParams)}`,
+          {
+            method: "POST",
+            headers: {
+              // "Content-Type": "application/json",
+              // Accept: "application/json",
+            },
+            body: formData,
+          }
+        );
+
+        if (response.status === 200) {
+          const json = await response.json();
+          console.log(json.data);
+          if(formData.docs){
+            setFormData((prevItem) => ({
+              ...prevItem,
+              docs: [...prevItem.docs, ...json.data],
+            }));
+  
+          }else{
+            setFormData((prevItem) => ({
+              ...prevItem,
+              docs: json.data,
+            }));
+          }
+
+         } else {
+          // toast.error("Couldn't upload media(s), Try again later");
+          console.log(response.status);
+        }
+      }
+    } catch (e) {
+      console.log(e);
+      // toast.error("Couldn't upload media(s), Try again later");
+    }
+  };
+
+  const handleUploadImages = (event) => {
+    const files = Array.from(event.target.files);
+
+    handleUpload(files);
+  };
+
+  const handleApplyJob = async () => {
+    try {
+      if (job && job.id > 0) {
+ 
+        await applyJub({
+          applicants: job.applicants ,
+          data: {
+            jub_id: queryParams.get("job_id") ? queryParams.get("job_id") : 1,
+            mid: job.mid,
+
+            uid: JSON.parse(localStorage.getItem("me"))
+              ? JSON.parse(localStorage.getItem("me")).id
+              : 0,
+            name: formData.name,
+            phone: formData.phone,
+            email: formData.email,
+            linkedin: formData.linkedin,
+            portfolio: formData.portfolio,
+            docs: formData.docs ? JSON.stringify(formData.docs) : null,
+          },
+        });
+      }
+    } catch (error) {
+      // Perform operations based on rejected error
+    }
+  };
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <ToastContainer position="top-center" />
@@ -74,8 +195,8 @@ function ApplicationForm({ onBack }) {
                 </label>
                 <input
                   type="text"
-                  name="fullName"
-                  value={formData.fullName}
+                  name="name"
+                  value={formData.name}
                   onChange={handleInputChange}
                   className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
                   required
@@ -131,16 +252,28 @@ function ApplicationForm({ onBack }) {
             {/* Files Upload */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Resume (PDF) *
-                </label>
+                <div className="flex flex-row gap-6 justify-start items-center">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Resume (PDF) *
+                  </label>
+
+                  <SelectResumeDialog onClose={handleFilters} />
+                </div>
+
+                {formData.docs && formData.docs.length > 0 ? (
+                  <label className="block text-sm font-medium text-blue-700 mb-1 flex-wrap">
+                    {formData.docs.map((cv) => cv.originalname).join(", ") ||
+                      "None"}
+                  </label>
+                ) : null}
+
                 <input
                   type="file"
                   name="resume"
-                  onChange={handleFileChange}
+                  multiple={true}
+                  onChange={handleUploadImages}
                   className="w-full px-4 py-2 text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 transition-colors duration-200"
                   accept=".pdf"
-                  required
                 />
               </div>
               {/* <div>
@@ -165,8 +298,8 @@ function ApplicationForm({ onBack }) {
                 </label>
                 <input
                   type="url"
-                  name="linkedIn"
-                  value={formData.linkedIn}
+                  name="linkedin"
+                  value={formData.linkedin}
                   onChange={handleInputChange}
                   className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
                   placeholder="https://linkedin.com/in/username"
@@ -187,26 +320,6 @@ function ApplicationForm({ onBack }) {
               </div>
             </div>
 
-            {/* <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Years of Experience *
-              </label>
-              <select
-                name="experience"
-                value={formData.experience}
-                onChange={handleInputChange}
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
-                required
-              >
-                <option value="">Select experience level</option>
-                <option value="0-1">0-1 years</option>
-                <option value="1-3">1-3 years</option>
-                <option value="3-5">3-5 years</option>
-                <option value="5+">5+ years</option>
-              </select>
-            </div> */}
-
-            {/* Buttons */}
             <div className="flex justify-end space-x-4 pt-4 border-t border-gray-200">
               <button
                 type="button"

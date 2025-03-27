@@ -5,7 +5,7 @@ import { Search, CirclePlus } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 import jubsContext from "../../context/JUBSContext/JUBSContext";
-import Pagination from "../JobDetailsCard/Pagination";
+import Pagination from "../Pagination";
 
 const JobCard = ({ job, jobs }) => {
   let navigate = useNavigate();

@@ -7,6 +7,7 @@ import { FaHeart } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import LoginImg from "../../assets/images/LoginImage.jpg";
+import { IconButton } from "@mui/material";
 
 import {
   BriefcaseBusiness,
@@ -21,7 +22,7 @@ import {
   MessageCircleMore,
   MoonStar,
   PencilLine,
-  Share2,
+  Send,
   TicketPercent,
   UsersRound,
   Heart,
@@ -31,10 +32,11 @@ import { FaBriefcase, FaMapMarkerAlt, FaRegSave } from "react-icons/fa";
 import { MdAttachMoney } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { useParams } from "react-router-dom";
-import Pagination from "./Pagination";
+import Pagination from "../Pagination";
 import TimeAgo from "./TimeAgo";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
 const JobDetails = () => {
   const context = useContext(jubsContext);
 
@@ -70,13 +72,15 @@ const JobDetails = () => {
     if (projectData) {
       // console.log(JSON.parse(projectData))
       setjobsx(JSON.parse(projectData));
-      //localStorage.removeItem('projectData'); // Optionally remove it after retrieving
+      // localStorage.removeItem('projectData'); // Optionally remove it after retrieving
     }
   }, []);
+
   const handleCopy = (data) => {
     navigator.clipboard.writeText("https://jubs.in/job_details/" + data);
     toast.success("Copied to clipboard!");
   };
+
   const [isSelected, setIsSelected] = useState(false);
 
   const addBookmark = (job) => {
@@ -102,11 +106,29 @@ const JobDetails = () => {
     }
   };
 
+  const handleApply = async (jub_id) => {
+    if (
+      Array.isArray(job.applicants) &&
+      job.applicants.includes(JSON.parse(localStorage.getItem("me")).id)
+    ) {
+    } else {
+      if (JSON.parse(localStorage.getItem("me")).is_manager === 0) {
+        const queryParams = new URLSearchParams({
+          job_id: jub_id,
+        }).toString();
+
+        navigate(`/apply-job?${queryParams}`);
+      } else {
+        toast.error("Only candidate can apply to job");
+      }
+    }
+  };
+
   return (
     <div className="w-full max-w-7xl mx-auto mt-10 h-auto mb-10">
       <ToastContainer position="top-center" />
       <div className="flex flex-row relative gap-4">
-        <div className="w-full  ">
+        <div className="w-full">
           <div className="sticky top-20">
             {job ? (
               <div>
@@ -159,26 +181,39 @@ const JobDetails = () => {
                         </div>
                       </div>
 
-                      <div>
+                      <div className="flex flex-row justify-center items-center gap-4">
+                        <div className="border border-gray-400 border-2   rounded-full p-1 flex justify-center items-center">
+                          <IconButton
+                            type="submit"
+                            color="black"
+                            onClick={() => handleCopy(job.id)}
+                          >
+                            <Send size={24} />
+                          </IconButton>
+                        </div>
+
                         {job.is_bookmarked === 1 ? (
-                          <div>
-                            <button>
-                              <FaHeart size={22} />
-                            </button>
+                          <div className="border border-gray-400 border-2   rounded-full p-1 flex justify-center items-center">
+                            <IconButton
+                              type="submit"
+                              color="black"
+                              onClick={() => handleCopy(job.id)}
+                            >
+                              <FaHeart size={22} color="red" />
+                            </IconButton>
                           </div>
                         ) : (
                           <div
                             onClick={() => handleCheckLogin()}
-
-                            // onClick={() => {
-                            //   // setShowLoginDialog(true);
-                            //   // addBookmark(job);
-                            //   handleCheckLogin()
-                            // }}
+                            className="border border-gray-400 border-2   rounded-full p-1 flex justify-center items-center"
                           >
-                            <button>
+                            <IconButton
+                              type="submit"
+                              color="black"
+                              onClick={() => handleCopy(job.id)}
+                            >
                               <FaRegHeart size={22} />
-                            </button>
+                            </IconButton>
                           </div>
                         )}
                       </div>
@@ -326,39 +361,26 @@ const JobDetails = () => {
                       }}
                     >
                       <button
-                        onClick={() => navigate("/applyjob")}
+                        onClick={() => handleApply(job.id)}
                         style={{
-                          width: "25vw",
-                          backgroundColor: PRIMARY_COLOR,
+                          backgroundColor:
+                            Array.isArray(job.applicants) &&
+                            job.applicants.includes(
+                              JSON.parse(localStorage.getItem("me")).id
+                            )
+                              ? "gray"
+                              : PRIMARY_COLOR,
                           borderRadius: "5px",
                           color: "white",
                         }}
+                        className="text-md font-semibold px-6 py-2 mt-6"
                       >
-                        Apply for job
-                      </button>
-
-                      <button
-                        onClick={() => handleCopy(job.id)}
-                        style={{
-                          fontSize: "0.75rem",
-                          lineHeight: "1rem",
-                          border: `1px solid ${PRIMARY_COLOR}`,
-                          // backgroundColor: "rgb(17, 24, 39)",
-                          fontWeight: 500,
-                          borderRadius: "0.5rem",
-                          color: PRIMARY_COLOR,
-                          fontWeight: "bold",
-                          padding: "0.625rem 1rem",
-                          // border: "none",
-
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          gap: "5px",
-                        }}
-                      >
-                        <Share2 size={16} />
-                        Share
+                        {Array.isArray(job.applicants) &&
+                        job.applicants.includes(
+                          JSON.parse(localStorage.getItem("me")).id
+                        )
+                          ? "Already applied"
+                          : "Apply"}
                       </button>
                     </div>
                   </div>
@@ -405,7 +427,12 @@ const JobDetails = () => {
                         }}
                       >
                         <UsersRound size={18} />
-                        <h1>170 applicants</h1>
+                        <h1>
+                          {Array.isArray(job.applicants)
+                            ? job.applicants.length
+                            : 0}{" "}
+                          applicants
+                        </h1>
                       </div>
 
                       <div
@@ -503,7 +530,7 @@ const JobDetails = () => {
                   />
 
                   <div className="bg-[#f4f2f6] rounded-lg p-2">
-                    <div className="bg-white shadow-lg rounded-xl p-6 max-w-4xl mx-auto border border-gray-200">
+                    <div className="bg-white shadow-lg rounded-xl p-6 max-w-7xl mx-auto border border-gray-200">
                       <h1 className="text-xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 w-fit">
                         Job Role
                       </h1>
@@ -519,7 +546,7 @@ const JobDetails = () => {
                               Department
                             </h2>
                             <p className="text-gray-900 font-semibold">
-                              {job.job_title}
+                              {job.category}
                             </p>
                           </div>
                         </div>
@@ -561,10 +588,10 @@ const JobDetails = () => {
                           </div>
                           <div>
                             <h2 className="text-gray-500 text-sm font-medium">
-                              Shift
+                              Mode
                             </h2>
                             <p className="text-gray-900 font-semibold">
-                              Night/Day
+                              {job.work_mode}
                             </p>
                           </div>
                         </div>
@@ -581,7 +608,7 @@ const JobDetails = () => {
                         // maxWidth: "650px",
                         border: "1px solid #e5e7eb",
                       }}
-                      className="max-w-4xl mx-auto"
+                      className="max-w-7xl mx-auto"
                     >
                       <h1 className="text-xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 w-fit">
                         Job Requirement

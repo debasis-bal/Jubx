@@ -10,9 +10,9 @@ import {
 } from "@heroicons/react/24/outline";
 
 import {
-  PencilRuler,
+  FileCheck2,
   UserRound,
-  Heart,
+  LaptopMinimalCheck,
   Wallet,
   MessageCircle,
   Bell,
@@ -53,6 +53,10 @@ function AdvancedSidebarEmployer() {
     navigate(path);
   };
 
+  // { title: "My Plan", path: "/user/my-plan-employer" },
+  // { title: "My Applications", path: "/user/my-applications" },
+  // { title: "My Chat", path: "/user/my-chat" },
+  // { title: "My Notifications", path: "/user/my-notifications" },
   const LIST_ITEM_STYLES =
     "select-none hover:bg-gray-100 focus:bg-gray-100 active:bg-gray-100 hover:text-gray-900 focus:text-gray-900 active:text-gray-900 data-[selected=true]:text-gray-900";
 
@@ -148,12 +152,7 @@ function AdvancedSidebarEmployer() {
           </ListItemPrefix>
           My Account
         </ListItem>
-        <ListItem className={LIST_ITEM_STYLES}>
-          <ListItemPrefix>
-            <Heart className="h-5 w-5" />
-          </ListItemPrefix>
-          My Candidates
-        </ListItem>
+
         <ListItem
           className={LIST_ITEM_STYLES}
           onClick={() => handleClick("/user/my-jobs")}
@@ -163,12 +162,33 @@ function AdvancedSidebarEmployer() {
           </ListItemPrefix>
           My Jobs
         </ListItem>
-        {/* <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/user/my-applications")}
+          className={LIST_ITEM_STYLES}
+        >
+          <ListItemPrefix>
+            <FileCheck2 className="h-5 w-5" />
+          </ListItemPrefix>
+          My Applications
+        </ListItem>
+        <ListItem
+          onClick={() => handleClick("/user/my-plan-employer")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <Wallet className="h-5 w-5" />
           </ListItemPrefix>
           My Plan
-        </ListItem> */}
+        </ListItem>
+        <ListItem
+          onClick={() => handleClick("/user/my-interviewers")}
+          className={LIST_ITEM_STYLES}
+        >
+          <ListItemPrefix>
+            <LaptopMinimalCheck className="h-5 w-5" />
+          </ListItemPrefix>
+          All Interviewers
+        </ListItem>
         <ListItem
           onClick={() => handleClick("/user/my-chat")}
           className={LIST_ITEM_STYLES}
@@ -178,7 +198,10 @@ function AdvancedSidebarEmployer() {
           </ListItemPrefix>
           My Chat{" "}
         </ListItem>
-        <ListItem className={LIST_ITEM_STYLES}>
+        <ListItem
+          onClick={() => handleClick("/user/my-notifications")}
+          className={LIST_ITEM_STYLES}
+        >
           <ListItemPrefix>
             <Bell className="h-5 w-5" />
           </ListItemPrefix>

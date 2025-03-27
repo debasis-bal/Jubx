@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { BASE_URL } from "../constant";
 import AdminContext from "../context/AdminContext/AdminContext";
 import { toast } from "react-toastify";
@@ -6,11 +7,18 @@ import { useAuth } from "../provider/AuthProvider";
 
 const AdminState = (propsx) => {
   const { setToken } = useAuth();
+  const [user, setUser] = useState(null);
+
+  const [featuredInterviewers, setFeaturedInterviewers] = useState([]);
+  const [totalFeaturedInterviewers, setTotalFeaturedInterviewers] = useState(0);
+
+  const [interviewers, setInterviewers] = useState([]);
+
+  const [totalInterviewers, setTotalInterviewers] = useState(0);
 
   const CreateUser = async (props) => {
     const { name, phone, email, password, is_manager } = props;
 
- 
     return new Promise(async (resolve, reject) => {
       try {
         const response = await fetch(`${BASE_URL}/users/create`, {
@@ -121,19 +129,14 @@ const AdminState = (propsx) => {
           },
           body: JSON.stringify(data),
         });
-       
+
         if (response.status === 200) {
           const json = await response.json();
-         
-          if (json.data.length > 0) {
 
+          if (json.data.length > 0) {
             const jsonString = JSON.stringify(json.data[0]);
 
-          
             localStorage.setItem("me", jsonString);
-
-           
-       
           }
           toast.success("Profile updated successfully");
 
@@ -146,7 +149,6 @@ const AdminState = (propsx) => {
           reject("Update Failed");
         }
       } catch (error) {
-       
         toast.error("Couldn't update user, Try again later");
         reject(error);
       }
@@ -168,19 +170,14 @@ const AdminState = (propsx) => {
           },
           body: JSON.stringify(data),
         });
-       
+
         if (response.status === 200) {
           const json = await response.json();
-         
-          if (json.data.length > 0) {
 
+          if (json.data.length > 0) {
             const jsonString = JSON.stringify(json.data[0]);
 
-          
             localStorage.setItem("me", jsonString);
-
-           
-       
           }
           toast.success("Profile updated successfully");
 
@@ -193,7 +190,6 @@ const AdminState = (propsx) => {
           reject("Update Failed");
         }
       } catch (error) {
-       
         toast.error("Couldn't update user, Try again later");
         reject(error);
       }
@@ -215,10 +211,10 @@ const AdminState = (propsx) => {
           },
           body: JSON.stringify(data),
         });
-       
+
         if (response.status === 200) {
           const json = await response.json();
-         
+
           if (json.data.length > 0) {
             const jsonString = JSON.stringify(json.data[0]);
 
@@ -235,11 +231,68 @@ const AdminState = (propsx) => {
           reject("Update Failed");
         }
       } catch (error) {
-       
         toast.error("Couldn't update user, Try again later");
         reject(error);
       }
     });
+  };
+
+  const getAllInterviewers = async (props) => {
+    const { query_string, page } = props;
+
+    const limit = 12;
+    const offset = page ? (page - 1) * limit : 0;
+
+    const queryParams = {
+      query_string: query_string,
+      limit: limit,
+      offset: offset,
+    };
+
+    // API Call
+    // console.log(queryParams)
+
+    try {
+      const response = await fetch(
+        `${BASE_URL}/users/search/interviewers/getall?${new URLSearchParams(
+          queryParams
+        )}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const json = await response.json();
+        // console.log(json.data)
+        const parsedData = json.data.map((item) => ({
+          ...item,
+
+          languages: JSON.parse(item.languages),
+          skills: JSON.parse(item.skills),
+          bg_banner: JSON.parse(item.bg_banner),
+        }));
+ 
+        if (json.data.length > 0) {
+          setInterviewers(parsedData);
+          setTotalInterviewers(json.total);
+        } else {
+          setInterviewers([]);
+          setTotalInterviewers(0);
+        }
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        //console.log("FAILED WITH STATUS CODE " + response.status.toString());
+      }
+    } catch (e) {
+      // console.log(e.message);
+      console.log("SERVER DOWN");
+    }
   };
 
   const getAUserByID = async (props) => {
@@ -270,6 +323,83 @@ const AdminState = (propsx) => {
       console.log("SERVER DOWN");
     }
   };
+
+  const getInterviewerById = async (props) => {
+    const { id } = props;
+
+    return new Promise(async (resolve, reject) => {
+      try {
+        const response = await fetch(`${BASE_URL}/users/interviewer/${id}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        });
+
+        if (response.status === 200) {
+          const json = await response.json();
+          const parsedData = json.data.map((item) => ({
+            ...item,
+
+            languages: JSON.parse(item.languages),
+            skills: JSON.parse(item.skills),
+            bg_banner: JSON.parse(item.bg_banner),
+         
+          }));
+
+          if (json.data.length > 0) {
+            setUser(parsedData[0]);
+            // console.log(parsedData);
+            resolve(true);
+          }
+        } else {
+          reject(response.status.toString());
+
+          //console.log("FAILED WITH STATUS CODE " + response.status.toString());
+        }
+      } catch (error) {
+        // console.error(error);
+        toast.error("Couldn't update user's status, Try again later");
+        reject(error);
+      }
+    });
+  };
+
+  const getFeaturedInterviewers = async () => {
+    try {
+      const response = await fetch(
+        `${BASE_URL}/users/featured/interviewers/getall`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const json = await response.json();
+
+        const parsedData = json.data.map((item) => ({
+          ...item,
+          bg_banner: JSON.parse(item.bg_banner),
+        }));
+
+        setFeaturedInterviewers(parsedData);
+        console.log(parsedData);
+      } else if (response.status === 403) {
+        toast.error("Your access has been revoked, Contact your Admin");
+      } else {
+        //console.log("FAILED WITH STATUS CODE " + response.status.toString());
+      }
+    } catch (e) {
+      // console.log(e.message);
+      console.log("SERVER DOWN");
+    }
+  };
+
   // Delete bulk admins
   const deleteAdmins = async (props) => {
     const { ids, page } = props;
@@ -314,6 +444,17 @@ const AdminState = (propsx) => {
         UpdateInterviewer,
 
         deleteAdmins,
+
+        getAllInterviewers,
+        interviewers,
+        totalInterviewers,
+
+        featuredInterviewers,
+        getFeaturedInterviewers,
+
+        getInterviewerById,
+        user
+
       }}
     >
       {propsx.children}
