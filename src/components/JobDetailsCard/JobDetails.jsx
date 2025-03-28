@@ -40,13 +40,14 @@ import "react-toastify/dist/ReactToastify.css";
 const JobDetails = () => {
   const context = useContext(jubsContext);
 
-  const { getJobById, job,addToBookmark } = context;
+  const { getJobById, job, addToBookmark } = context;
 
   const [selectedDetail, setSelectedDetail] = useState(null);
 
   const { slug } = useParams();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isExpanded2, setIsExpanded2] = useState(false);
+  const [isExpanded3, setIsExpanded3] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -99,7 +100,7 @@ const JobDetails = () => {
   const handleCheckLogin = () => {
     if (JSON.parse(localStorage.getItem("me"))) {
       console.log("User  ID:", JSON.parse(localStorage.getItem("me")).id);
-      console.log(job)
+      console.log(job);
       addBookmark(job);
     } else {
       console.log("User is not logged in");
@@ -194,11 +195,11 @@ const JobDetails = () => {
                         </div>
 
                         {job.is_bookmarked === 1 ? (
-                          <div className="border border-gray-400 border-2   rounded-full p-1 flex justify-center items-center">
+                          <div className="  rounded-full p-1 flex justify-center items-center">
                             <IconButton
                               type="submit"
                               color="black"
-                              onClick={() => handleCopy(job.id)}
+                              // onClick={() => handleCopy(job.id)}
                             >
                               <FaHeart size={22} color="red" />
                             </IconButton>
@@ -354,74 +355,10 @@ const JobDetails = () => {
                         </div>
                       </div>
                     </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "row",
-                        justifyContent: "space-between",
-                        marginTop: "10px",
-                      }}
-                    >
-                      <button
-                        onClick={() => handleApply(job.id)}
-                        style={{
-                          backgroundColor:
-                            Array.isArray(job.applicants) &&
-                            job.applicants.includes(
-                              JSON.parse(localStorage.getItem("me")).id
-                            )
-                              ? "gray"
-                              : PRIMARY_COLOR,
-                          borderRadius: "5px",
-                          color: "white",
-                        }}
-                        className="text-md font-semibold px-6 py-2 mt-6"
-                      >
-                        {Array.isArray(job.applicants) &&
-                        job.applicants.includes(
-                          JSON.parse(localStorage.getItem("me")).id
-                        )
-                          ? "Already applied"
-                          : "Apply"}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    height: "auto",
-                    // backgroundColor: "#f4f2f6",
-
-                    // backgroundColor: "#f5f9fe",
-                    marginTop: "40px",
-                    borderRadius: "10px",
-                    padding: "20px",
-                  }}
-                >
-                  <div className="bg-[#f4f2f6] rounded-lg">
-                    <div
-                      style={{
-                        height: "auto",
-                        borderRadius: "10px",
-                        // backgroundColor: "#f5f9fe",
-
-                        // backgroundColor: "#f4f2f6",
-                        padding: "20px",
-                      }}
-                    >
-                      <h1
-                        style={{
-                          fontSize: "18px",
-                          fontWeight: "bold",
-                        }}
-                      >
-                        Job highlights
-                      </h1>
-
+                    <div className="flex flex-row mt-2 gap-1 justify-between mt-6">
                       <div
+                        className=""
                         style={{
-                          paddingTop: "20px",
                           display: "flex",
                           flexDirection: "row",
                           gap: "10px",
@@ -437,44 +374,92 @@ const JobDetails = () => {
                         </h1>
                       </div>
 
+                      <div style={{}}>
+                        <button
+                          onClick={() => handleApply(job.id)}
+                          style={{
+                            backgroundColor:
+                              Array.isArray(job.applicants) &&
+                              job.applicants.includes(
+                                JSON.parse(localStorage.getItem("me")).id
+                              )
+                                ? "gray"
+                                : PRIMARY_COLOR,
+                            borderRadius: "5px",
+                            color: "white",
+                          }}
+                          className="text-md font-semibold px-6 py-2 "
+                        >
+                          {Array.isArray(job.applicants) &&
+                          job.applicants.includes(
+                            JSON.parse(localStorage.getItem("me")).id
+                          )
+                            ? "Already applied"
+                            : "Apply"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    height: "auto",
+                    // backgroundColor: "#f4f2f6",
+
+                    // backgroundColor: "#f5f9fe",
+                    marginTop: "40px",
+                    borderRadius: "10px",
+                    padding: "20px",
+                  }}
+                >
+                  <div className="bg-[#f4f2f6] rounded-lg p-4">
+                    <div
+                      style={{
+                        height: "auto",
+                        borderRadius: "10px",
+                        // backgroundColor: "#f5f9fe",
+
+                        // backgroundColor: "#f4f2f6",
+                    
+                      }}
+                    >
                       <div
                         style={{
-                          marginTop: "20px",
-                          display: "flex",
+                          height: "auto",
+                          borderRadius: "10px",
+                          // backgroundColor: "#f5f9fe",
+
+                          // backgroundColor: "#f4f2f6",
                         }}
                       >
-                        <div
+                        <h1
                           style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "5px",
+                            fontSize: "18px",
+                            fontWeight: "bold",
                           }}
                         >
-                          <div className="flex flex-row">
-                            <Check />
-                            <h1>Benefits include:</h1>
-                          </div>
-                          <p
-                            className="whitespace-pre-line"
-                            // style={{
-                            //   display: "flex",
-                            //   flexDirection: "column",
-                            // }}
-                          >
-                            {isExpanded2
-                              ? job.benifits
-                              : job.benifits.slice(0, 400) +
-                                (job.benifits.length > 400 ? "..." : "")}
-                            {job.benifits.length > 400 && (
-                              <button
-                                onClick={() => setIsExpanded2(!isExpanded2)}
-                                className="text-blue-500 hover:underline ml-2"
-                              >
-                                {isExpanded2 ? "Show Less" : "Show More"}
-                              </button>
-                            )}
-                          </p>
-                        </div>
+                          Job Description
+                        </h1>
+                        <p
+                          className="whitespace-pre-line"
+                          style={{
+                            paddingTop: "10px",
+                          }}
+                        >
+                          {isExpanded
+                            ? job.jd
+                            : job.jd.slice(0, 400) +
+                              (job.jd.length > 400 ? "..." : "")}
+                          {job.jd.length > 400 && (
+                            <button
+                              onClick={() => setIsExpanded(!isExpanded)}
+                              className="text-blue-500 hover:underline ml-2"
+                            >
+                              {isExpanded ? "Show Less" : "Show More"}
+                            </button>
+                          )}
+                        </p>
                       </div>
                     </div>
 
@@ -487,41 +472,50 @@ const JobDetails = () => {
 
                     <div
                       style={{
-                        height: "auto",
-                        borderRadius: "10px",
-                        // backgroundColor: "#f5f9fe",
-
-                        // backgroundColor: "#f4f2f6",
-                        padding: "20px",
+                        marginTop: "20px",
+                        display: "flex",
                       }}
                     >
-                      <h1
+                      <div
                         style={{
-                          fontSize: "18px",
-                          fontWeight: "bold",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "5px",
                         }}
                       >
-                        Job Description
-                      </h1>
-                      <p
-                        className="whitespace-pre-line"
-                        style={{
-                          paddingTop: "10px",
-                        }}
-                      >
-                        {isExpanded
-                          ? job.jd
-                          : job.jd.slice(0, 400) +
-                            (job.jd.length > 400 ? "..." : "")}
-                        {job.jd.length > 400 && (
-                          <button
-                            onClick={() => setIsExpanded(!isExpanded)}
-                            className="text-blue-500 hover:underline ml-2"
+                        <div className="flex flex-row">
+                          <Check />
+
+                          <h1
+                            style={{
+                              fontSize: "18px",
+                              fontWeight: "bold",
+                            }}
                           >
-                            {isExpanded ? "Show Less" : "Show More"}
-                          </button>
-                        )}
-                      </p>
+                            Benefits include:{" "}
+                          </h1>
+                        </div>
+                        <p
+                          className="whitespace-pre-line"
+                          // style={{
+                          //   display: "flex",
+                          //   flexDirection: "column",
+                          // }}
+                        >
+                          {isExpanded2
+                            ? job.benifits
+                            : job.benifits.slice(0, 400) +
+                              (job.benifits.length > 400 ? "..." : "")}
+                          {job.benifits.length > 400 && (
+                            <button
+                              onClick={() => setIsExpanded2(!isExpanded2)}
+                              className="text-blue-500 hover:underline ml-2"
+                            >
+                              {isExpanded2 ? "Show Less" : "Show More"}
+                            </button>
+                          )}
+                        </p>
+                      </div>
                     </div>
                   </div>
                   <hr
@@ -829,7 +823,18 @@ const JobDetails = () => {
                           >
                             <u>About us</u>
                           </h1>
-                          <p>{job.jd}</p>
+                          {isExpanded3
+                            ? job.c_about
+                            : job.c_about.slice(0, 400) +
+                              (job.c_about.length > 400 ? "..." : "")}
+                          {job.c_about.length > 400 && (
+                            <button
+                              onClick={() => setIsExpanded3(!isExpanded3)}
+                              className="text-blue-500 hover:underline ml-2"
+                            >
+                              {isExpanded3 ? "Show Less" : "Show More"}
+                            </button>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -840,7 +845,7 @@ const JobDetails = () => {
           </div>
         </div>
 
-        <div className=" hidden md:block ">
+        <div className=" hidden lg:block ">
           {jobsx && jobsx.length > 0 ? (
             <div className="w-full ">
               {jobsx.map((project, index) => (

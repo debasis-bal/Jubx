@@ -561,7 +561,7 @@ const EmployerDetails = () => {
                   </div>
                 </div>
                 <div className="mt-6">
-                  <label className="font-medium">First Name</label>
+                  <label className="font-medium">Name</label>
 
                   <div className="mt-2.5">
                     <div className="flex   rounded-md bg-white outline outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-600">
@@ -578,7 +578,7 @@ const EmployerDetails = () => {
                     </div>
                   </div>
                 </div>
-                <div className="mt-6">
+                {/* <div className="mt-6">
                   <label className="font-medium">Last Name</label>
 
                   <div className="mt-2.5">
@@ -597,7 +597,7 @@ const EmployerDetails = () => {
                       />
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               <div className="  border-gray-900/10 py-8">

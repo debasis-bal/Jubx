@@ -88,6 +88,15 @@ const AllInterviewers = () => {
      }
   };
 
+  const [showAll1, setShowAll1] = useState({});
+
+  const toggleShowMore = (id) => {
+    setShowAll1((prevState) => ({
+      ...prevState,
+      [id]: !prevState[id], // Toggle state for the specific section
+    }));
+  };
+
   return (
     <div
       style={{
@@ -237,6 +246,7 @@ const AllInterviewers = () => {
                           {showAll
                             ? "Show less"
                             : `Show all ${interview.skills?.skills.length} skills`}
+                    
                         </button>
                       )}
                     </div>
