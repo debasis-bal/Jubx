@@ -45,6 +45,7 @@ const JobDetails = () => {
   const [selectedDetail, setSelectedDetail] = useState(null);
 
   const { slug } = useParams();
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [isExpanded2, setIsExpanded2] = useState(false);
   const [isExpanded3, setIsExpanded3] = useState(false);
@@ -421,7 +422,6 @@ const JobDetails = () => {
                         // backgroundColor: "#f5f9fe",
 
                         // backgroundColor: "#f4f2f6",
-                    
                       }}
                     >
                       <div

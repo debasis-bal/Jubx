@@ -40,7 +40,7 @@ import CreatableSelect from "react-select/creatable";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MdOutlineCancel } from "react-icons/md";
 
-const CandidateDetails = () => {
+const  CandidateDetails = () => {
   const [activeTab, setActivetab] = useState("Personal Details");
   const context = useContext(adminContext);
   const [isExpanded2, setIsExpanded2] = useState(false);

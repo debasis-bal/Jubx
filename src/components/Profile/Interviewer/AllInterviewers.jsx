@@ -74,18 +74,17 @@ const AllInterviewers = () => {
   const drawerRef = useRef(null);
 
   const handleOpenDrawer = async (id) => {
-   // setSelectedItem(item); 
+    // setSelectedItem(item);
 
     try {
-     const result = await getInterviewerById({ id: id });
+      const result = await getInterviewerById({ id: id });
 
       if (drawerRef.current) {
         drawerRef.current.openDrawer();
       }
     } catch (error) {
- 
       console.error("Promise rejected:", error);
-     }
+    }
   };
 
   const [showAll1, setShowAll1] = useState({});
@@ -107,7 +106,7 @@ const AllInterviewers = () => {
       }}
       className="text-xs lg:p-6 w-full"
     >
-      <PublicProfileDrawer ref={drawerRef}   />
+      <PublicProfileDrawer ref={drawerRef} />
 
       <div
         style={{
@@ -229,24 +228,27 @@ const AllInterviewers = () => {
                     <div className="flex flex-wrap text-xs text-blue-600 mt-1 gap-2">
                       {showAll
                         ? interview.skills?.skills
-                        : interview.skills?.skills.slice(0, 3).map((itemx, index) => (
-                            <span
-                              key={index}
-                              className="bg-blue-100 text-gray-900 px-3 py-1 rounded-full"
-                            >
-                              {itemx}
-                            </span>
-                          ))}
+                        : interview.skills?.skills
+                            .slice(0, 3)
+                            .map((itemx, index) => (
+                              <span
+                                key={index}
+                                className="bg-blue-100 text-gray-900 px-3 py-1 rounded-full"
+                              >
+                                {itemx}
+                              </span>
+                            ))}
 
                       {interview.skills?.skills.length > 3 && (
                         <button
                           onClick={() => setShowAll(!showAll)}
-                          className="text-blue-600 mt-2 underline"
+                          className="text-blue-600 bg mt-2 underline"
+
+                          // className="bg-blue-100 text-gray-900 px-3 py-1 rounded-full"
                         >
                           {showAll
                             ? "Show less"
                             : `Show all ${interview.skills?.skills.length} skills`}
-                    
                         </button>
                       )}
                     </div>

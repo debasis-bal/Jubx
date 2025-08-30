@@ -56,7 +56,7 @@ const Pricing = () => {
                   </div>
                 </div>
 
-                <div>
+                <div> 
                   <MoveRight />
                 </div>
               </div>

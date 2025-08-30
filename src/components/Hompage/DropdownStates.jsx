@@ -27,7 +27,7 @@ const SearchBarWithDropdown = (onDataReceived) => {
   const [searchQuery, setSearchQuery] = useState("");
 
   const menuItems = ["Bengaluru", "Bhubaneswar"];
-  const [currentPage, setCurrentPage] = useState(1);
+      const [currentPage, setCurrentPage] = useState(1);
 
   // const handleFilters = async () => {
   //   const filtersx = await ApplyFilters();
@@ -154,9 +154,11 @@ const SearchBarWithDropdown = (onDataReceived) => {
     min_pay: 200000,
     max_pay: 2000000,
   });
+
   const handleSearch = async (filt) => {
     const filtersx = filt;
-      const queryParams = new URLSearchParams({
+    // console.log(filtersx); 
+    const queryParams = new URLSearchParams({
       page: 1,
 
       job_title: searchQuery,
@@ -176,7 +178,6 @@ const SearchBarWithDropdown = (onDataReceived) => {
   };
 
   const handleFilters = async (filtersx) => {
-
     handleSearch(filtersx);
     // console.log(filtersx);
     // if (filtersx) {
@@ -358,7 +359,7 @@ const SearchBarWithDropdown = (onDataReceived) => {
               style={{ borderRadius: 7, backgroundColor: PRIMARY_COLOR }}
               className=" hover:bg-blue-800 text-white font-bold py-2 px-20 focus:outline-none focus:shadow-outline"
             >
-              Search
+              Search11
             </button>
           </div>
         </div>
@@ -371,7 +372,7 @@ const SearchBarWithDropdown = (onDataReceived) => {
           background: "rgba(209, 189, 189, 0.1)"  
 
           backdropFilter: "blur(10px)" 
-          WebkitBackdropFilter: "blur(10px)" 
+          WebkitBackdropFilter: "blur(10px)"   
           border: "1px solid rgba(255, 255, 255, 0.3)" 
           boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
           borderBottomLeftRadius: "10px",

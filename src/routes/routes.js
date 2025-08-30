@@ -38,9 +38,9 @@ import PricingCandidate from "../components/PricingCandidate";
 import AppliedCandidates from "../components/JUBS/AppliedCandidates";
 import PricingCompany from "../components/PricingCompany";
 import AllInterviewers from "../components/Profile/Interviewer/AllInterviewers";
- 
+
 import ResumeBuilder from "../components/Hompage/ResumeBuilder";
- const Routes = (props) => {
+const Routes = (props) => {
   const { token } = useAuth();
 
   // Define public routes accessible to all users
@@ -89,16 +89,16 @@ import ResumeBuilder from "../components/Hompage/ResumeBuilder";
       ),
     },
 
-    {
-      path: "/job_details",
-      element: (
-        <div>
-          <Navbar />
-          <JubDeatils />
-          <Footer />
-        </div>
-      ),
-    },
+    // {
+    //   path: "/job_details",
+    //   element: (
+    //     <div>
+    //       <Navbar />
+    //       <JubDeatils />
+    //       <Footer />
+    //     </div>
+    //   ),
+    // },
 
     {
       path: "/alltable",
@@ -391,6 +391,7 @@ import ResumeBuilder from "../components/Hompage/ResumeBuilder";
             </div>
           ),
         },
+        
         {
           path: "/user/my-account",
           element: (
@@ -398,12 +399,13 @@ import ResumeBuilder from "../components/Hompage/ResumeBuilder";
               <div>
                 {(() => {
                   const me = JSON.parse(localStorage.getItem("me")) || {}; // Ensure parsing doesn't fail
+                
                   if (me.is_manager === 0) {
                     return (
                       <div>
                         <Navbar />
                         {/* <SideBar> */}
-                        <CandidateDetails />
+                        <CandidateDetails /> 
                         {/* </SideBar> */}
                         {/* <div className="block lg:hidden">
                           <CandidateDetails />

@@ -14,6 +14,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
 import { PRIMARY_COLOR } from "../../constant";
 const Signup = () => {
+  
   const [emailError, setEmailError] = useState("");
   const location = useLocation();
 

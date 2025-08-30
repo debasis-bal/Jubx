@@ -6,13 +6,13 @@ import { IMAGE_PATH, PRIMARY_COLOR } from "../../constant";
 import { useNavigate, useLocation } from "react-router-dom";
 import Banner from "../../assets/images/banner_.8f9da40726d26082b3d3.png";
 import BgBanner from "../../assets/images/BANNER HORIZANTAL.png";
+import { FaFilter } from "react-icons/fa";
 
 import { SegmentedControl } from "../ui/segmented-control";
 import { Provider } from "../ui/provider";
 
-import { Filter, TicketPercent, X } from "lucide-react";
 import RangeSlider from "./Slider";
-
+import { TicketPercent, X } from "lucide-react";
 import SearchBarWithDropdown from "./SearchDropdown";
 import { MdAdd } from "react-icons/md";
 import { IconButton } from "@mui/material";
@@ -37,7 +37,7 @@ const JobList = () => {
 
   const navigate = useNavigate();
   const searchQuery = useLocation();
-  
+
   const queryParams = new URLSearchParams(searchQuery.search);
 
   const [target, setTarget] = useState(false);
@@ -283,7 +283,7 @@ const JobList = () => {
   };
 
   const addBookmark = (jobsx) => {
-    console.log(jobsx);
+    // console.log(jobsx);
     addToBookmark({ jub_id: jobsx.id, page: currentPage });
   };
 
@@ -300,18 +300,20 @@ const JobList = () => {
   };
 
   const [showLoginDialog, setShowLoginDialog] = useState(false);
+
   const handleClick = (path) => {
     // Add your click event logic here
     // getAvailableFilters();
 
     navigate(path);
   };
+
   return (
     <div>
       <ToastContainer position="top-center" />
 
       <div className="bg-white w-full max-w-7xl mx-auto p-4">
-       <img src={BgBanner} alt="" />
+        <img src={BgBanner} alt="" />
       </div>
 
       <div
@@ -356,7 +358,8 @@ const JobList = () => {
                   color: "white",
                 }}
               >
-                <Filter />
+                <FaFilter />
+
                 <h1>All filters</h1>
               </div>
             </button>
@@ -367,6 +370,7 @@ const JobList = () => {
               } md:hidden`}
               onClick={toggleDrawer}
             ></div>
+
             <div
               className={`fixed top-0 left-0 w-[60vw] h-full bg-[#eaf8f4] p-4 md:hidden ${
                 isDrawerOpen ? "block" : "hidden"
