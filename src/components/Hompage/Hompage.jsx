@@ -140,7 +140,7 @@ const Hompage = () => {
     },
   ];
 
-  const handleFilters = async (queryParams) => {
+  const  handleFilters = async (queryParams) => {
     navigate(`/all_jobs?${queryParams}`);
   };
 
@@ -357,7 +357,7 @@ const Hompage = () => {
             }}
             className=" mt-6 max-w-6xl mx-auto"
           >
-            <SearchBarWithDropdown
+            <SearchBarWithDropdown 
               style={{ width: "100%", backgroundColor: "black" }}
             />
           </div>

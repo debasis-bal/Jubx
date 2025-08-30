@@ -67,7 +67,7 @@ const AvatarMenue = () => {
     return () => {
       document.removeEventListener("click", handleDropDown);
     };
-  }, []);
+  }, []);  
 
   return (
     <div className="relative border-t lg:border-none">

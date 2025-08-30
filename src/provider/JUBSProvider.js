@@ -84,6 +84,7 @@ const JubsState = (propsx) => {
   };
 
   const getJOBS = async (props) => {
+    // console.log(props)
     const {
       page,
 
